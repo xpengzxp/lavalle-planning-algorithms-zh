@@ -291,6 +291,14 @@
 "part2/ch6-combinatorial-motion-planning.html",
 "vcd-cases"
 ],
+"6.4": [
+"part2/ch6-combinatorial-motion-planning.html",
+"cell-decomp"
+],
+"6.5": [
+"part2/ch6-combinatorial-motion-planning.html",
+"cell-decomp"
+],
 "6.6": [
 "part2/ch6-combinatorial-motion-planning.html",
 "cell-decomp"
@@ -303,17 +311,53 @@
 "part2/ch6-combinatorial-motion-planning.html",
 "gvd-pieces"
 ],
+"6.9": [
+"part2/ch6-combinatorial-motion-planning.html",
+"max-clearance"
+],
+"6.10": [
+"part2/ch6-combinatorial-motion-planning.html",
+"visibility"
+],
+"6.11": [
+"part2/ch6-combinatorial-motion-planning.html",
+"visibility"
+],
 "6.12": [
 "part2/ch6-combinatorial-motion-planning.html",
 "visibility"
+],
+"6.13": [
+"part2/ch6-combinatorial-motion-planning.html",
+"visibility"
+],
+"6.14": [
+"part2/ch6-combinatorial-motion-planning.html",
+"left-turn"
 ],
 "6.15": [
 "part2/ch6-combinatorial-motion-planning.html",
 "simplicial"
 ],
+"6.16": [
+"part2/ch6-combinatorial-motion-planning.html",
+"cell-decomp"
+],
+"6.17": [
+"part2/ch6-combinatorial-motion-planning.html",
+"cell-decomp"
+],
 "6.18": [
 "part2/ch6-combinatorial-motion-planning.html",
 "sweep"
+],
+"6.19": [
+"part2/ch6-combinatorial-motion-planning.html",
+"cell-decomp"
+],
+"6.20": [
+"part2/ch6-combinatorial-motion-planning.html",
+"sweep3d"
 ],
 "6.22": [
 "part2/ch6-combinatorial-motion-planning.html",
@@ -343,6 +387,10 @@
 "part2/ch6-combinatorial-motion-planning.html",
 "cad1d"
 ],
+"6.32": [
+"part2/ch6-combinatorial-motion-planning.html",
+"cad1d"
+],
 "6.33": [
 "part2/ch6-combinatorial-motion-planning.html",
 "cad2d"
@@ -362,6 +410,10 @@
 "6.39": [
 "part2/ch6-combinatorial-motion-planning.html",
 "canny"
+],
+"6.42": [
+"part2/ch6-combinatorial-motion-planning.html",
+"ds-envelope"
 ],
 "6.43": [
 "part2/ch6-combinatorial-motion-planning.html",
