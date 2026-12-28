@@ -59,10 +59,14 @@
   <tbody>
     <tr><td><b>机器人学</b></td><td>把人给出的<b>高层任务描述</b>转换成<b>低层的运动描述</b>。常用术语是<b>运动规划</b>（motion planning）和<b>轨迹规划</b>（trajectory planning）。经典的运动规划通常忽略动力学等微分约束，只关心让物体平移和旋转；轨迹规划则是拿到运动规划的解之后，决定如何沿着它运动，使之满足机器人的机械限制。近年的工作也开始考虑不确定性、微分约束、建模误差和最优性。</td><td><b>钢琴搬运工问题</b>（Piano Mover's Problem）：给定房子和钢琴的精确 CAD 模型，算出怎样把钢琴从一个房间搬到另一个房间而不碰到任何东西。</td></tr>
     <tr><td><b>控制论</b></td><td>历史上关注为微分方程描述的物理系统设计输入（机械、电子，甚至化学、经济、社会系统）。经典控制论发展了<b>反馈策略</b>（feedback policy，执行中能自适应地响应），重视<b>稳定性</b>（不让动力学失控），也很强调优化资源消耗（能量、时间）。近年控制文献里，运动规划有时指为非线性动力系统构造输入，使其从初始状态到达目标状态。</td><td>遥控一艘在冰面上滑行的<b>气垫船</b>，让它从静止出发、最后静止在另一个地点。即使在忽略模型误差的理想模拟器里，算出所需输入也已经很难。</td></tr>
-    <tr><td><b>人工智能</b></td><td>「规划」和「AI 规划」更偏<b>离散</b>：不是在连续空间里搬钢琴，而是解谜题、或完成离散建模的任务。很自然地定义有限动作集，作用在离散状态集上，解是一个合适的动作序列。AI 里还花了大量精力研究表示语言（本书不是重点），近年也把决策论引入规划来建模不确定性、对抗和优化（Part III）。</td><td>魔方、滑块拼图（图 1.1）、搭积木。</td></tr>
+    <tr><td><b>人工智能</b></td><td>「规划」和「AI 规划」更偏<b>离散</b>：不是在连续空间里搬钢琴，而是解谜题、或完成离散建模的任务。很自然地定义有限动作集，作用在离散状态集上，解是一个合适的动作序列。AI 里还花了大量精力研究表示语言（本书不是重点），近年也把决策论引入规划来建模不确定性、对抗和优化（Part III）。</td><td>魔方、滑块拼图（<a class="figref" href="#fig-1-1">图 1.1</a>）、搭积木。</td></tr>
   </tbody>
 </table>
 </div>
+<!-- bookfig 1.1 -->
+<figure class="bookfig" id="fig-1-1"><svg viewBox="0 0 560 230" role="img" aria-label="魔方与 15 数码滑块拼图" xmlns="http://www.w3.org/2000/svg"><polygon class="bf-famb bf-cell" points="150,16 174.2,30 150,44 125.8,30"/><polygon class="bf-famb bf-cell" points="125.8,30 150,44 125.8,58 101.5,44"/><polygon class="bf-famb bf-cell" points="101.5,44 125.8,58 101.5,72 77.3,58"/><polygon class="bf-famb bf-cell" points="174.2,30 198.5,44 174.2,58 150,44"/><polygon class="bf-famb bf-cell" points="150,44 174.2,58 150,72 125.8,58"/><polygon class="bf-famb bf-cell" points="125.8,58 150,72 125.8,86 101.5,72"/><polygon class="bf-famb bf-cell" points="198.5,44 222.7,58 198.5,72 174.2,58"/><polygon class="bf-famb bf-cell" points="174.2,58 198.5,72 174.2,86 150,72"/><polygon class="bf-famb bf-cell" points="150,72 174.2,86 150,100 125.8,86"/><polygon class="bf-fred bf-cell" points="77.3,58 101.5,72 101.5,100 77.3,86"/><polygon class="bf-fred bf-cell" points="77.3,86 101.5,100 101.5,128 77.3,114"/><polygon class="bf-fred bf-cell" points="77.3,114 101.5,128 101.5,156 77.3,142"/><polygon class="bf-fred bf-cell" points="101.5,72 125.8,86 125.8,114 101.5,100"/><polygon class="bf-fred bf-cell" points="101.5,100 125.8,114 125.8,142 101.5,128"/><polygon class="bf-fred bf-cell" points="101.5,128 125.8,142 125.8,170 101.5,156"/><polygon class="bf-fred bf-cell" points="125.8,86 150,100 150,128 125.8,114"/><polygon class="bf-fred bf-cell" points="125.8,114 150,128 150,156 125.8,142"/><polygon class="bf-fred bf-cell" points="125.8,142 150,156 150,184 125.8,170"/><polygon class="bf-fblue bf-cell" points="150,100 174.2,86 174.2,114 150,128"/><polygon class="bf-fblue bf-cell" points="150,128 174.2,114 174.2,142 150,156"/><polygon class="bf-fblue bf-cell" points="150,156 174.2,142 174.2,170 150,184"/><polygon class="bf-fblue bf-cell" points="174.2,86 198.5,72 198.5,100 174.2,114"/><polygon class="bf-fblue bf-cell" points="174.2,114 198.5,100 198.5,128 174.2,142"/><polygon class="bf-fblue bf-cell" points="174.2,142 198.5,128 198.5,156 174.2,170"/><polygon class="bf-fblue bf-cell" points="198.5,72 222.7,58 222.7,86 198.5,100"/><polygon class="bf-fblue bf-cell" points="198.5,100 222.7,86 222.7,114 198.5,128"/><polygon class="bf-fblue bf-cell" points="198.5,128 222.7,114 222.7,142 198.5,156"/><text class="bf-tm" x="150" y="212" text-anchor="middle" dominant-baseline="middle">(a) 魔方</text><rect class="bf-box bf-w2" x="327" y="19" width="182" height="182"/><rect class="bf-sblue" x="332" y="24" width="40" height="40" rx="4"/><text class="bf-t" x="352" y="45" text-anchor="middle" dominant-baseline="middle" style="font-size:17px">1</text><rect class="bf-sblue" x="376" y="24" width="40" height="40" rx="4"/><text class="bf-t" x="396" y="45" text-anchor="middle" dominant-baseline="middle" style="font-size:17px">2</text><rect class="bf-sblue" x="420" y="24" width="40" height="40" rx="4"/><text class="bf-t" x="440" y="45" text-anchor="middle" dominant-baseline="middle" style="font-size:17px">3</text><rect class="bf-sblue" x="464" y="24" width="40" height="40" rx="4"/><text class="bf-t" x="484" y="45" text-anchor="middle" dominant-baseline="middle" style="font-size:17px">4</text><rect class="bf-sblue" x="332" y="68" width="40" height="40" rx="4"/><text class="bf-t" x="352" y="89" text-anchor="middle" dominant-baseline="middle" style="font-size:17px">5</text><rect class="bf-sblue" x="376" y="68" width="40" height="40" rx="4"/><text class="bf-t" x="396" y="89" text-anchor="middle" dominant-baseline="middle" style="font-size:17px">6</text><rect class="bf-sblue" x="420" y="68" width="40" height="40" rx="4"/><text class="bf-t" x="440" y="89" text-anchor="middle" dominant-baseline="middle" style="font-size:17px">7</text><rect class="bf-sblue" x="464" y="68" width="40" height="40" rx="4"/><text class="bf-t" x="484" y="89" text-anchor="middle" dominant-baseline="middle" style="font-size:17px">8</text><rect class="bf-sblue" x="332" y="112" width="40" height="40" rx="4"/><text class="bf-t" x="352" y="133" text-anchor="middle" dominant-baseline="middle" style="font-size:17px">9</text><rect class="bf-sblue" x="376" y="112" width="40" height="40" rx="4"/><text class="bf-t" x="396" y="133" text-anchor="middle" dominant-baseline="middle" style="font-size:17px">10</text><rect class="bf-sblue" x="420" y="112" width="40" height="40" rx="4"/><text class="bf-t" x="440" y="133" text-anchor="middle" dominant-baseline="middle" style="font-size:17px">11</text><rect class="bf-sblue" x="464" y="112" width="40" height="40" rx="4"/><text class="bf-t" x="484" y="133" text-anchor="middle" dominant-baseline="middle" style="font-size:17px">12</text><rect class="bf-sblue" x="332" y="156" width="40" height="40" rx="4"/><text class="bf-t" x="352" y="177" text-anchor="middle" dominant-baseline="middle" style="font-size:17px">13</text><rect class="bf-sblue" x="376" y="156" width="40" height="40" rx="4"/><text class="bf-t" x="396" y="177" text-anchor="middle" dominant-baseline="middle" style="font-size:17px">14</text><rect class="bf-sblue" x="420" y="156" width="40" height="40" rx="4"/><text class="bf-t" x="440" y="177" text-anchor="middle" dominant-baseline="middle" style="font-size:17px">15</text><text class="bf-tm" x="418" y="212" text-anchor="middle" dominant-baseline="middle">(b) 15 数码滑块拼图</text></svg><figcaption><b>图 1.1</b>（据原书重绘）：魔方 (a)、滑块拼图 (b) 等智力玩具都是离散规划问题：状态有限，每一步的动作也有限。</figcaption></figure>
+<!-- /bookfig 1.1 -->
+
 <p>那「规划」到底有没有特定含义？不然什么都能算规划了。书的态度是：先把规划看成<b>算法的一个分支</b>——所以书名叫 <i>Planning Algorithms</i>。重点是各学科里规划问题的<b>算法与计算</b>问题；但它不局限于组合数学和渐近复杂度分析（纯算法领域的主要关注点），还包括很多本身不一定是算法、但有助于建模、求解和分析规划问题的概念。</p>
 
 <div class="box intuition">
@@ -79,12 +83,22 @@
 <div class="box">
   <div class="box-title">读这一节时值得注意的几条线索</div>
   <ul style="margin:0">
-    <li><b>离散 vs 连续</b>：魔方和滑块拼图因为运动部件的规则性和对称性，很容易离散化；Alpha 1.0 拼图（图 1.2）没有这些性质，只能在连续空间里规划——它是专门设计来同时为难人类和运动规划算法的基准。</li>
-    <li><b>从「玩」到「产业」</b>：看起来纯属游戏的拼图问题，在汽车装配中真实存在（图 1.3），用软件直接操作 CAD 模型可以省掉昂贵、耗时的实体样机。</li>
-    <li><b>感知多就好吗？</b>移动机器人可以装很多传感器来精确估计环境和自身位姿（图 1.7 的建图），也可以做成低成本、几乎不感知却能可靠完成特定任务的机器人——这种取舍在第 11、12 章仔细讨论。</li>
+    <li><b>离散 vs 连续</b>：魔方和滑块拼图因为运动部件的规则性和对称性，很容易离散化；Alpha 1.0 拼图（<a class="figref" href="#fig-1-2">图 1.2</a>）没有这些性质，只能在连续空间里规划——它是专门设计来同时为难人类和运动规划算法的基准。</li>
+    <li><b>从「玩」到「产业」</b>：看起来纯属游戏的拼图问题，在汽车装配中真实存在（<a class="figref" href="#fig-1-3">图 1.3</a>），用软件直接操作 CAD 模型可以省掉昂贵、耗时的实体样机。</li>
+    <li><b>感知多就好吗？</b>移动机器人可以装很多传感器来精确估计环境和自身位姿（<a class="figref" href="#fig-1-7">图 1.7</a> 的建图），也可以做成低成本、几乎不感知却能可靠完成特定任务的机器人——这种取舍在第 11、12 章仔细讨论。</li>
     <li><b>约束越来越多</b>：泊车引入<b>微分约束</b>（车只能沿后轮方向运动，nonholonomic）；高速驾驶还要考虑<b>动量</b>；越野高速驾驶同时涉及动力学、不确定性和避障，仍有大量未解的研究问题。</li>
   </ul>
 </div>
+<!-- bookfig 1.2 -->
+<figure class="bookfig" id="fig-1-2"><div class="bf-photo"><p>原书这张图是三维渲染：两根像拧在一起的回形针那样相互缠绕的金属弯管（Alpha 1.0 拼图），配一串分解动作，展示怎样一步步把两根管子分开。目标是让两根管子彻底分离，管子不能变形，只能整体平移和转动。</p><a href="https://lavalle.pl/planning/par1.pdf#page=3" target="_blank" rel="noopener">在原书 PDF 里看这张图（par1.pdf 第 3 页）↗</a></div><figcaption><b>图 1.2</b>（原书照片，未重绘）：Alpha 1.0 拼图：把缠在一起的两根弯管分开。它没有魔方那样规则的结构，必须在连续空间里规划；5.5 节的方法在普通 PC 上几分钟就能解出。</figcaption></figure>
+<!-- /bookfig 1.2 -->
+<!-- bookfig 1.3 -->
+<figure class="bookfig" id="fig-1-3"><div class="bf-photo"><p>原书这张图是一组六幅 CAD 渲染图：雨刮器电机（绿色）在汽车车身的空腔里一步步移进、移出，周围是灰色的车身钣金。规划软件算出的就是这条不碰车身的移动路线。</p><a href="https://lavalle.pl/planning/par1.pdf#page=4" target="_blank" rel="noopener">在原书 PDF 里看这张图（par1.pdf 第 4 页）↗</a></div><figcaption><b>图 1.3</b>（原书照片，未重绘）：汽车装配：把雨刮器电机装进（或取出）车身空腔，由 Kineo CAM 的运动规划软件解出。</figcaption></figure>
+<!-- /bookfig 1.3 -->
+<!-- bookfig 1.7 -->
+<figure class="bookfig" id="fig-1-7"><div class="bf-photo"><p>原书这张图是六幅灰度地图，(a)→(f) 是同一次建图的不同阶段。白色是已经确认为空的区域，黑线是检测到的墙。机器人在 Intel 研究实验室里边走边用激光测距，地图从一小块逐渐扩展到整层楼，最后得到一张完整的平面图。</p><a href="https://lavalle.pl/planning/par1.pdf#page=5" target="_blank" rel="noopener">在原书 PDF 里看这张图（par1.pdf 第 5 页）↗</a></div><figcaption><b>图 1.7</b>（原书照片，未重绘）：移动机器人一边定位一边建图（Intel Research Lab），靠激光扫描和在信息空间上的贝叶斯计算完成。</figcaption></figure>
+<!-- /bookfig 1.7 -->
+
 
 <h2 id="s1-3">1.3 规划的基本要素 <span class="en">Basic Ingredients of Planning</span></h2>
 <p>虽然本书覆盖的模型和问题很广，但几乎所有主题里都会出现以下几个基本要素：</p>
@@ -114,14 +128,22 @@
 <h2 id="s1-4">1.4 算法、规划器与计划 <span class="en">Algorithms, Planners, and Plans</span></h2>
 
 <h3 id="s1-4-1">1.4.1 算法</h3>
-<p>什么是规划算法？这是个难题，书中<b>不给精确的数学定义</b>，而是解释大意并给出很多例子。更基本的问题是：什么是算法？理论计算机科学的经典回答是 <b>Turing 机</b>：一个有限状态机加一个读写头，可以在一条无限长的纸带上读写（图 1.15）。<b>Church–Turing 论题</b>说：算法就是 Turing 机。输入被编码成符号串（通常是二进制）写在纸带上，Turing 机读取、计算，然后决定接受还是拒绝——这个版本只解决判定问题，但很容易扩展出其他输出，比如一个计划。</p>
+<p>什么是规划算法？这是个难题，书中<b>不给精确的数学定义</b>，而是解释大意并给出很多例子。更基本的问题是：什么是算法？理论计算机科学的经典回答是 <b>Turing 机</b>：一个有限状态机加一个读写头，可以在一条无限长的纸带上读写（<a class="figref" href="#fig-1-15">图 1.15</a>）。<b>Church–Turing 论题</b>说：算法就是 Turing 机。输入被编码成符号串（通常是二进制）写在纸带上，Turing 机读取、计算，然后决定接受还是拒绝——这个版本只解决判定问题，但很容易扩展出其他输出，比如一个计划。</p>
+<!-- bookfig 1.15 -->
+<figure class="bookfig" id="fig-1-15"><svg viewBox="0 0 520 150" role="img" aria-label="图灵机：一个有限状态机加一条无限长的纸带" xmlns="http://www.w3.org/2000/svg"><rect class="bf-box" x="40" y="18" width="96" height="44"/><text class="bf-t" x="88" y="40" text-anchor="middle" dominant-baseline="middle">状态机</text><polyline class="bf-ln" points="136,40 190,40"/><line class="bf-ln" x1="190" y1="40" x2="190" y2="87.2"/><polygon class="bf-head" points="190,92 186,85.1 194,85.1"/><text class="bf-tm" x="300" y="82" text-anchor="middle" dominant-baseline="middle">无限长的纸带</text><rect class="bf-box" x="160" y="96" width="30" height="28"/><text class="bf-t" x="175" y="111" text-anchor="middle" dominant-baseline="middle">1</text><rect class="bf-box" x="190" y="96" width="30" height="28"/><text class="bf-t" x="205" y="111" text-anchor="middle" dominant-baseline="middle">0</text><rect class="bf-box" x="220" y="96" width="30" height="28"/><text class="bf-t" x="235" y="111" text-anchor="middle" dominant-baseline="middle">1</text><rect class="bf-box" x="250" y="96" width="30" height="28"/><text class="bf-t" x="265" y="111" text-anchor="middle" dominant-baseline="middle">1</text><rect class="bf-box" x="280" y="96" width="30" height="28"/><text class="bf-t" x="295" y="111" text-anchor="middle" dominant-baseline="middle">0</text><rect class="bf-box" x="310" y="96" width="30" height="28"/><text class="bf-t" x="325" y="111" text-anchor="middle" dominant-baseline="middle">1</text><rect class="bf-box" x="340" y="96" width="30" height="28"/><text class="bf-t" x="355" y="111" text-anchor="middle" dominant-baseline="middle">0</text><rect class="bf-box" x="370" y="96" width="30" height="28"/><text class="bf-t" x="385" y="111" text-anchor="middle" dominant-baseline="middle">1</text><circle class="bf-pt" cx="418" cy="110" r="2.8"/><circle class="bf-pt" cx="431" cy="110" r="2.8"/><circle class="bf-pt" cx="444" cy="110" r="2.8"/><text class="bf-tm" x="260" y="140" text-anchor="middle" dominant-baseline="middle">读写头每次读、写一格，并左右移动一格</text></svg><figcaption><b>图 1.15</b>（据原书重绘）：Church–Turing 论题：「算法」这个概念等价于图灵机，也就是一个有限状态机加一条可以读写的无限长纸带。</figcaption></figure>
+<!-- /bookfig 1.15 -->
+
 <p>Turing 模型对书中很多算法是合理的，但有些并不完全合适，因为<b>计划经常要和物理世界交互</b>：</p>
 <ul>
-  <li>机器与环境之间的<b>边界是一条任意画的线</b>，因问题而异（图 1.16a）。一旦画定，传感器向机器提供环境信息（执行时的输入），机器执行动作对环境施加作用（输出），作用可能改变环境，之后又被传感器测到——机器和环境在执行中紧密耦合。这是机器人学和其他用到规划的领域的根本特征。</li>
+  <li>机器与环境之间的<b>边界是一条任意画的线</b>，因问题而异（<a class="figref" href="#w-plan-use">图 1.16a</a>）。一旦画定，传感器向机器提供环境信息（执行时的输入），机器执行动作对环境施加作用（输出），作用可能改变环境，之后又被传感器测到——机器和环境在执行中紧密耦合。这是机器人学和其他用到规划的领域的根本特征。</li>
   <li>以 Turing 机为基础，通常意味着必须<b>先把物理世界仔细建模、写到纸带上</b>，算法才能做决策。如果执行过程中世界变了（比如有人在机器人周围走动；或者机器人把东西扔到桌上却无法精确预测它停在哪里），就不清楚该怎么办。可以用传感器测量结果，但该把多少信息显式建模写上纸带又成了难题。</li>
   <li><b>在线算法</b>（on-line algorithm）模型更适合这类问题，但它仍不足以涵盖本书所有主题。</li>
-  <li>物理世界中的过程比「状态机 + 一条符号纸带」复杂得多。甚至可以用一个机器人和一排无限长的开关来模拟纸带（图 1.17）——机器人携带的计算机模拟有限状态机。机器人与环境之间允许的复杂交互，可能产生许多别的计算模型。</li>
+  <li>物理世界中的过程比「状态机 + 一条符号纸带」复杂得多。甚至可以用一个机器人和一排无限长的开关来模拟纸带（<a class="figref" href="#fig-1-17">图 1.17</a>）——机器人携带的计算机模拟有限状态机。机器人与环境之间允许的复杂交互，可能产生许多别的计算模型。</li>
 </ul>
+<!-- bookfig 1.17 -->
+<figure class="bookfig" id="fig-1-17"><svg viewBox="0 0 540 190" role="img" aria-label="用一个机器人和一排无限长的开关来模拟图灵机" xmlns="http://www.w3.org/2000/svg"><rect class="bf-box" x="40" y="26" width="92" height="50"/><text class="bf-t" x="86" y="44" text-anchor="middle" dominant-baseline="middle">图灵</text><text class="bf-t" x="86" y="62" text-anchor="middle" dominant-baseline="middle">机器人</text><circle class="bf-node" cx="56" cy="84" r="8"/><circle class="bf-node" cx="116" cy="84" r="8"/><polyline class="bf-ln bf-w2" points="132,40 186,40 186,92"/><polyline class="bf-ln" points="176,92 176,108 196,108 196,92"/><rect class="bf-box" x="150" y="118" width="38" height="30"/><line class="bf-ln bf-w2" x1="162" y1="142" x2="176" y2="124"/><circle class="bf-pt" cx="162" cy="142" r="3.4"/><rect class="bf-box" x="188" y="118" width="38" height="30"/><line class="bf-ln bf-w2" x1="200" y1="124" x2="214" y2="142"/><circle class="bf-pt" cx="214" cy="142" r="3.4"/><rect class="bf-box" x="226" y="118" width="38" height="30"/><line class="bf-ln bf-w2" x1="238" y1="142" x2="252" y2="124"/><circle class="bf-pt" cx="238" cy="142" r="3.4"/><rect class="bf-box" x="264" y="118" width="38" height="30"/><line class="bf-ln bf-w2" x1="276" y1="142" x2="290" y2="124"/><circle class="bf-pt" cx="276" cy="142" r="3.4"/><rect class="bf-box" x="302" y="118" width="38" height="30"/><line class="bf-ln bf-w2" x1="314" y1="124" x2="328" y2="142"/><circle class="bf-pt" cx="328" cy="142" r="3.4"/><rect class="bf-box" x="340" y="118" width="38" height="30"/><line class="bf-ln bf-w2" x1="352" y1="124" x2="366" y2="142"/><circle class="bf-pt" cx="366" cy="142" r="3.4"/><rect class="bf-box" x="378" y="118" width="38" height="30"/><line class="bf-ln bf-w2" x1="390" y1="142" x2="404" y2="124"/><circle class="bf-pt" cx="390" cy="142" r="3.4"/><rect class="bf-box" x="416" y="118" width="38" height="30"/><line class="bf-ln bf-w2" x1="428" y1="124" x2="442" y2="142"/><circle class="bf-pt" cx="442" cy="142" r="3.4"/><rect class="bf-box" x="454" y="118" width="38" height="30"/><line class="bf-ln bf-w2" x1="466" y1="142" x2="480" y2="124"/><circle class="bf-pt" cx="466" cy="142" r="3.4"/><circle class="bf-pt" cx="508" cy="133" r="2.8"/><circle class="bf-pt" cx="521" cy="133" r="2.8"/><circle class="bf-pt" cx="534" cy="133" r="2.8"/><text class="bf-tm" x="321" y="172" text-anchor="middle" dominant-baseline="middle">无限长的一排开关（开关的朝向就是纸带上的 0 / 1）</text></svg><figcaption><b>图 1.17</b>（据原书重绘）：用一个机器人和一排无限长的开关也能模拟图灵机。不过机器人和物理世界的交互还能产生很多超出图灵模型的行为。</figcaption></figure>
+<!-- /bookfig 1.17 -->
+
 <p>因此本书对「算法」一词的使用比计算理论更不正式。<b>规划器和计划都被当作算法。</b></p>
 
 <h3 id="s1-4-2">1.4.2 规划器</h3>
@@ -134,11 +156,11 @@
   <li><b>精化</b>（Refinement）：把它改进成一个更好的计划。</li>
   <li><b>层级包含</b>（Hierarchical Inclusion）：把它打包成更高层计划中的一个动作。</li>
 </ol>
-<div class="widget" data-widget="plan-use"></div>
+<div class="widget" data-widget="plan-use" id="w-plan-use"></div>
 <ul>
   <li><b>执行</b>有两种类型。(a) 规划器产生计划，以某种方式编码后输入给机器——机器是<b>可编程</b>的。一般假设计划交出去后机器就<b>自主</b>运行、不再和规划器交互（实践中当然可以更新计划，但本书不提倡：计划本身就应该考虑执行时出现的新信息）。(b) 规划器产生的计划<b>编码了整台机器</b>——计划就是一台为原始任务专门设计的机器。这时可以做一个「极简主义者」，设计足以完成任务的最简单的机器；如果它是有限状态机，有时也可以看作 Turing 意义下的算法。</li>
-  <li><b>精化</b>：规划器接受一个计划作为输入，输出一个（希望是）更好的计划——考虑更多问题因素，或者只是更高效。可以反复精化，最后执行最终版本。机器人学里沿用了几十年的流程（图 1.19）：先算无碰撞路径 → 改成满足车轮微分约束的路径 → 决定以什么速度沿路径走（考虑动量）→ 加入反馈使机器人在不可预测的扰动下尽量贴着路径走。这种做法的取舍在 14.6.1 节进一步讨论。</li>
-  <li><b>层级包含</b>：原计划成为更大计划中的一个动作，就像子程序。为此原计划必须<b>保证终止</b>，这样大计划才能继续执行后面的动作。层级包含可以做任意多次，得到一棵<b>计划树</b>：每个顶点是一个计划，根是主计划，一个顶点的孩子是被当作动作纳入它的那些计划；树的深度和每个顶点的孩子数都不受限制。在层级规划中，机器与环境的分界线被画在多个地方：机器 \(M_1\) 的环境 \(E_1\) 可能包含另一台机器 \(M_2\)，\(M_2\) 又与它自己的环境 \(E_2\) 交互（图 1.20）。层级规划的例子见 7.3.2 和 12.5.1 节。</li>
+  <li><b>精化</b>：规划器接受一个计划作为输入，输出一个（希望是）更好的计划——考虑更多问题因素，或者只是更高效。可以反复精化，最后执行最终版本。机器人学里沿用了几十年的流程（<a class="figref" href="#w-plan-use">图 1.19</a>）：先算无碰撞路径 → 改成满足车轮微分约束的路径 → 决定以什么速度沿路径走（考虑动量）→ 加入反馈使机器人在不可预测的扰动下尽量贴着路径走。这种做法的取舍在 14.6.1 节进一步讨论。</li>
+  <li><b>层级包含</b>：原计划成为更大计划中的一个动作，就像子程序。为此原计划必须<b>保证终止</b>，这样大计划才能继续执行后面的动作。层级包含可以做任意多次，得到一棵<b>计划树</b>：每个顶点是一个计划，根是主计划，一个顶点的孩子是被当作动作纳入它的那些计划；树的深度和每个顶点的孩子数都不受限制。在层级规划中，机器与环境的分界线被画在多个地方：机器 \(M_1\) 的环境 \(E_1\) 可能包含另一台机器 \(M_2\)，\(M_2\) 又与它自己的环境 \(E_2\) 交互（<a class="figref" href="#w-plan-use">图 1.20</a>）。层级规划的例子见 7.3.2 和 12.5.1 节。</li>
 </ul>
 
 <h2 id="s1-5">1.5 全书结构 <span class="en">Organization of the Book</span></h2>
@@ -170,7 +192,7 @@
 </nav>
 
 <footer class="page-foot">
-  内容依据 Steven M. LaValle《Planning Algorithms》（Cambridge University Press, 2006）Part I 第 1 章整理与讲解，原书可在 <a href="https://lavalle.pl/planning/" target="_blank" rel="noopener">lavalle.pl/planning</a> 免费阅读；原书 PDF：<a href="https://lavalle.pl/planning/par1.pdf" target="_blank" rel="noopener">par1.pdf</a>。原书第 1 章大量使用照片（图 1.3–1.14），这里没有转载，请对照 PDF 阅读。
+  内容依据 Steven M. LaValle《Planning Algorithms》（Cambridge University Press, 2006）Part I 第 1 章整理与讲解，原书可在 <a href="https://lavalle.pl/planning/" target="_blank" rel="noopener">lavalle.pl/planning</a> 免费阅读；原书 PDF：<a href="https://lavalle.pl/planning/par1.pdf" target="_blank" rel="noopener">par1.pdf</a>。原书第 1 章大量使用照片（<a class="figref" href="#fig-1-3">图 1.3</a>–1.14），这里没有转载，请对照 PDF 阅读。
 </footer>
 </main>
 </div>

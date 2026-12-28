@@ -392,3 +392,42 @@ svg text { font-family: var(--font); }
 .page-foot { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
 
 .hidden { display: none !important; }
+
+/* ---------- 原书图重绘（由 tools/bookfigs 生成，颜色只用变量，深色模式自动生效） ---------- */
+.bookfig { margin: 18px auto 24px; max-width: 680px; scroll-margin-top: 84px; }
+.bookfig > svg { display: block; width: 100%; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.bookfig figcaption { margin-top: 8px; font-size: 13.5px; line-height: 1.6; color: var(--text-2); }
+.bookfig figcaption b { color: var(--text); }
+.bookfig figcaption .bf-note { color: var(--muted); }
+a.figref { text-decoration: underline dotted; text-underline-offset: 2px; }
+.bookfig svg text { font-family: var(--font); }
+.bf-t { fill: var(--text); font-size: 13px; }
+.bf-tm { fill: var(--muted); font-size: 11.5px; }
+.bf-it { font-style: italic; font-family: var(--font-serif); }
+.bf-ln { fill: none; stroke: var(--text); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.bf-thin { fill: none; stroke: var(--muted); stroke-width: 1; }
+.bf-dash { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.bf-axis { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+.bf-grid { fill: none; stroke: var(--c-grid); stroke-width: 1; }
+.bf-head { fill: var(--text); stroke: none; }
+.bf-obs { fill: var(--c-wall); }
+.bf-obs-l { fill: var(--surface-3); stroke: var(--border-strong); stroke-width: 1.2; }
+.bf-free { fill: var(--surface-2); stroke: var(--border-strong); stroke-width: 1; }
+.bf-node { fill: var(--surface); stroke: var(--text); stroke-width: 1.5; }
+.bf-nofill { fill: none; }
+.bf-pt { fill: var(--text); }
+.bf-path { fill: none; stroke: var(--c-path); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.bf-blue { stroke: var(--c-start); } .bf-grn { stroke: var(--c-path); } .bf-red { stroke: var(--bad); }
+.bf-org { stroke: var(--c-current); } .bf-pur { stroke: var(--c-alive2); } .bf-amb { stroke: var(--c-alive); } .bf-pink { stroke: var(--c-goal); }
+.bf-fblue { fill: var(--c-start); } .bf-fgrn { fill: var(--c-path); } .bf-fred { fill: var(--bad); }
+.bf-forg { fill: var(--c-current); } .bf-fpur { fill: var(--c-alive2); } .bf-famb { fill: var(--c-alive); } .bf-fpink { fill: var(--c-goal); }
+.bf-sblue { fill: var(--accent-soft); stroke: var(--c-start); stroke-width: 1.2; }
+.bf-sgrn { fill: var(--ok-soft); stroke: var(--c-path); stroke-width: 1.2; }
+.bf-sred { fill: var(--bad-soft); stroke: var(--bad); stroke-width: 1.2; }
+.bf-samb { fill: var(--warn-soft); stroke: var(--warn); stroke-width: 1.2; }
+.bf-spur { fill: var(--c-dead2); stroke: var(--c-alive2); stroke-width: 1.2; }
+.bf-w2 { stroke-width: 2.4; } .bf-w3 { stroke-width: 3.2; }
+.bf-cell { stroke: var(--surface); stroke-width: 1.4; stroke-linejoin: round; }
+.bf-box { fill: var(--surface); stroke: var(--text); stroke-width: 1.4; }
+.bookfig .bf-photo { border: 1px dashed var(--border-strong); border-radius: var(--radius); background: var(--surface-2); padding: 14px 16px; font-size: 14px; line-height: 1.65; }
+.bookfig .bf-photo p { margin: 0 0 8px; }

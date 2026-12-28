@@ -154,6 +154,58 @@ footer{margin-top:60px;font-size:13px;color:var(--muted);line-height:1.6}
 window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']],tags:'none'},svg:{fontCache:'global'},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code','canvas'],ignoreHtmlClass:'nomath'}};
 </script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<!-- bookfig-css -->
+<style>
+.bookfig {
+  --text: var(--fg); --text-2: var(--muted); --surface-2: var(--code-bg); --surface-3: var(--grid);
+  --border: var(--line); --border-strong: var(--grid-axis); --c-grid: var(--grid); --radius: 10px;
+  --c-wall: var(--obs); --c-path: var(--obs); --c-start: var(--world); --bad: var(--accent);
+  --c-current: var(--warn); --c-alive: var(--warn); --c-goal: var(--accent); --ok: var(--obs);
+  --c-alive2: #8b5cf6; --c-dead2: rgba(139, 92, 246, .16);
+  --accent-soft: rgba(31, 95, 168, .14); --ok-soft: var(--shade); --bad-soft: var(--shade-robot);
+  --warn-soft: rgba(224, 178, 90, .25);
+  --font: var(--font-body); --font-serif: var(--font-display);
+}
+/* ---------- 原书图重绘（由 tools/bookfigs 生成，颜色只用变量，深色模式自动生效） ---------- */
+.bookfig { margin: 18px auto 24px; max-width: 680px; scroll-margin-top: 84px; }
+.bookfig > svg { display: block; width: 100%; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.bookfig figcaption { margin-top: 8px; font-size: 13.5px; line-height: 1.6; color: var(--text-2); }
+.bookfig figcaption b { color: var(--text); }
+.bookfig figcaption .bf-note { color: var(--muted); }
+a.figref { text-decoration: underline dotted; text-underline-offset: 2px; }
+.bookfig svg text { font-family: var(--font); }
+.bf-t { fill: var(--text); font-size: 13px; }
+.bf-tm { fill: var(--muted); font-size: 11.5px; }
+.bf-it { font-style: italic; font-family: var(--font-serif); }
+.bf-ln { fill: none; stroke: var(--text); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.bf-thin { fill: none; stroke: var(--muted); stroke-width: 1; }
+.bf-dash { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.bf-axis { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+.bf-grid { fill: none; stroke: var(--c-grid); stroke-width: 1; }
+.bf-head { fill: var(--text); stroke: none; }
+.bf-obs { fill: var(--c-wall); }
+.bf-obs-l { fill: var(--surface-3); stroke: var(--border-strong); stroke-width: 1.2; }
+.bf-free { fill: var(--surface-2); stroke: var(--border-strong); stroke-width: 1; }
+.bf-node { fill: var(--surface); stroke: var(--text); stroke-width: 1.5; }
+.bf-nofill { fill: none; }
+.bf-pt { fill: var(--text); }
+.bf-path { fill: none; stroke: var(--c-path); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.bf-blue { stroke: var(--c-start); } .bf-grn { stroke: var(--c-path); } .bf-red { stroke: var(--bad); }
+.bf-org { stroke: var(--c-current); } .bf-pur { stroke: var(--c-alive2); } .bf-amb { stroke: var(--c-alive); } .bf-pink { stroke: var(--c-goal); }
+.bf-fblue { fill: var(--c-start); } .bf-fgrn { fill: var(--c-path); } .bf-fred { fill: var(--bad); }
+.bf-forg { fill: var(--c-current); } .bf-fpur { fill: var(--c-alive2); } .bf-famb { fill: var(--c-alive); } .bf-fpink { fill: var(--c-goal); }
+.bf-sblue { fill: var(--accent-soft); stroke: var(--c-start); stroke-width: 1.2; }
+.bf-sgrn { fill: var(--ok-soft); stroke: var(--c-path); stroke-width: 1.2; }
+.bf-sred { fill: var(--bad-soft); stroke: var(--bad); stroke-width: 1.2; }
+.bf-samb { fill: var(--warn-soft); stroke: var(--warn); stroke-width: 1.2; }
+.bf-spur { fill: var(--c-dead2); stroke: var(--c-alive2); stroke-width: 1.2; }
+.bf-w2 { stroke-width: 2.4; } .bf-w3 { stroke-width: 3.2; }
+.bf-cell { stroke: var(--surface); stroke-width: 1.4; stroke-linejoin: round; }
+.bf-box { fill: var(--surface); stroke: var(--text); stroke-width: 1.4; }
+.bookfig .bf-photo { border: 1px dashed var(--border-strong); border-radius: var(--radius); background: var(--surface-2); padding: 14px 16px; font-size: 14px; line-height: 1.65; }
+.bookfig .bf-photo p { margin: 0 0 8px; }
+</style>
+<!-- /bookfig-css -->
 </head>
 <body>
 <!-- hub-topbar-start -->
@@ -297,7 +349,7 @@ $$H_i=\{(x,y)\in\mathcal W\mid f_i(x,y)\le 0\}, \tag{3.2}$$
 $$\mathcal O=H_1\cap H_2\cap\cdots\cap H_m. \tag{3.3}$$
 
 <div class="lab" id="lab-halfplane">
-  <div class="lab-head"><span class="tag">LAB 1</span><h4>半平面的交 = 凸多边形（对应 Fig 3.1、3.2）</h4>
+  <div class="lab-head"><span class="tag">LAB 1</span><h4>半平面的交 = 凸多边形（对应 <a class="figref" href="#lab-halfplane">Fig 3.1</a>、<a class="figref" href="#lab-halfplane">3.2</a>）</h4>
   <p class="hint">拖动圆点测试任意位置；把鼠标悬停在某条边上，会显示这条边对应的半平面 $H_i$（$f_i\le 0$ 的一侧）。右侧实时给出每个 $f_i$ 的值和谓词 $\alpha=e_1\wedge\cdots\wedge e_5$ 的结果。</p></div>
   <canvas tabindex="0" aria-label="五边形与半平面交互图"></canvas>
   <div class="ctl">
@@ -378,7 +430,7 @@ $$\mathcal O=H_1\cap H_2\cap H_3\cap H_4. \tag{3.12}$$
 <p>$f_2,f_3,f_4$ 前的负号是精髓：圆/椭圆方程本来 $\le0$ 表示「内部」，乘 $-1$ 后 $\le0$ 表示「外部」，于是「与外部求交」就等于「挖掉」。</p>
 
 <div class="lab" id="lab-ginger">
-  <div class="lab-head"><span class="tag">LAB 2</span><h4>姜饼人脸：四个代数原语的交（对应 Fig 3.4b、例 3.1）</h4>
+  <div class="lab-head"><span class="tag">LAB 2</span><h4>姜饼人脸：四个代数原语的交（对应 <a class="figref" href="#lab-ginger">Fig 3.4b</a>、例 3.1）</h4>
   <p class="hint">着色区域是当前的 $\mathcal O$。每个原语可以从交集中「移除」，也可以把它的符号翻转。拖动探针点查看四个 $f_i$ 的取值。</p></div>
   <canvas tabindex="0" aria-label="姜饼人脸半代数模型交互图"></canvas>
   <div class="ctl">
@@ -515,7 +567,7 @@ $$h(x,y)=(x+x_t,\;y+y_t). \tag{3.25}$$
 $$h(H_i)=\{(x,y)\in\mathcal W\mid f(x-x_t,\;y-y_t)\le0\}. \tag{3.27}$$
 <p><strong>例 3.2（平移圆盘）</strong>：单位圆盘 $H=\{x^2+y^2-1\le0\}$ 平移后是 $\{(x-x_t)^2+(y-y_t)^2-1\le0\}$，正是圆心在 $(x_t,y_t)$ 的圆盘方程。注意减号：这就是 $h^{-1}$。</p>
 <p>平移后的机器人记作 $\mathcal A(x_t,y_t)$；$(0,0)$ 是恒等变换。<em class="term">自由度</em>（degrees of freedom，DOF）指完全刻画变换所需的独立参数的最大个数：若 $(x_t,y_t)$ 的取值集合是 $\mathbb R^2$ 的二维子集，自由度为 2。</p>
-<div class="note"><b>每个变换有两种解释（Fig 3.7）</b>
+<div class="note"><b>每个变换有两种解释（<a class="figref" href="#lab-rigid2d">Fig 3.7</a>）</b>
 <p>① 世界系不动，机器人被变换；② 机器人不动，世界系被（反向）变换。前者是从固定世界看变换的效果，后者是从机器人视角看。运动规划默认用第一种，因为它建模的是「机器人在物理世界里移动」。很多坐标变换的书用第二种，导致公式看起来「反过来」。Lab 4 里有一个开关可以切换这两种视角。</p></div>
 
 <h4>旋转</h4>
@@ -542,7 +594,7 @@ $$T=\begin{pmatrix}\cos\theta&-\sin\theta&x_t\\ \sin\theta&\cos\theta&y_t\\ 0&0&
 <p>先转再平移得到 $Rp+t$；先平移再转得到 $R(p+t)=Rp+Rt$。两者仅在 $Rt=t$ 时相同。书中约定 $T$ 永远是「先转再平移」。</p></div>
 
 <div class="lab" id="lab-rigid2d">
-  <div class="lab-head"><span class="tag">LAB 4</span><h4>2D 刚体变换与齐次矩阵（对应 (3.35)、Fig 3.7）</h4>
+  <div class="lab-head"><span class="tag">LAB 4</span><h4>2D 刚体变换与齐次矩阵（对应 (3.35)、<a class="figref" href="#lab-rigid2d">Fig 3.7</a>）</h4>
   <p class="hint">红色 L 形机器人在体坐标系中定义，原点在它的角上。拉动 $x_t, y_t, \theta$，右侧矩阵实时更新；淡色轮廓是未变换的 $\mathcal A$。小圆点是体坐标 $a=(1.5,0.3)$ 的点，用来验证 $w=Ta$。</p></div>
   <canvas tabindex="0" aria-label="二维刚体变换交互图"></canvas>
   <div class="ctl">
@@ -585,7 +637,7 @@ $$\alpha=\operatorname{atan2}(r_{21},r_{11}),\qquad
 <p>此法假定 $r_{11}\ne0,\ r_{33}\ne0$（$\beta=\pm\pi/2$ 时失效，即万向节死锁，见习题 2）。</p>
 
 <div class="lab" id="lab-ypr">
-  <div class="lab-head"><span class="tag">LAB 5</span><h4>Yaw-Pitch-Roll：顺序与世界轴（对应 Fig 3.8、(3.42)）</h4>
+  <div class="lab-head"><span class="tag">LAB 5</span><h4>Yaw-Pitch-Roll：顺序与世界轴（对应 <a class="figref" href="#lab-ypr">Fig 3.8</a>、(3.42)）</h4>
   <p class="hint">灰色是世界系，彩色三轴是画在飞机上的体坐标系（机头 +x）。拖动画布旋转视角。右侧给出 $R(\alpha,\beta,\gamma)$ 的数值，以及用 atan2 从矩阵反解出的三个角，用来验证 (3.47–3.49)。</p></div>
   <canvas class="orbit" tabindex="0" aria-label="三维 yaw pitch roll 交互图"></canvas>
   <div class="ctl">
@@ -621,7 +673,11 @@ $$T=\begin{pmatrix} R(\alpha,\beta,\gamma) & \begin{matrix}x_t\\y_t\\z_t\end{mat
 <p>每种关节都从这对刚体上<strong>拿掉 2 个自由度</strong>。以转动关节为例：$\mathcal A_2$ 体坐标系的原点 $(0,0)$ 永久固定在 $\mathcal A_1$ 体坐标系中的某点 $(x_a,y_a)$ 上，于是 $\mathcal A_2$ 的平移完全由 $x_a,y_a$ 决定（它们又取决于 $x_1,y_1,\theta_1$）。两杆合计 4 个自由度：$x_1,y_1,\theta_1,\theta_2$。</p>
 
 <h4>体坐标系怎么放</h4>
-<p>单刚体时，体坐标系原点决定旋转轴。对链中的连杆，为了少吃苦头，约定（Fig 3.10）：</p>
+<p>单刚体时，体坐标系原点决定旋转轴。对链中的连杆，为了少吃苦头，约定（<a class="figref" href="#fig-3-10">Fig 3.10</a>）：</p>
+<!-- bookfig 3.10 -->
+<figure class="bookfig" id="fig-3-10"><svg viewBox="0 0 620 300" role="img" aria-label="链中连杆的体坐标系：原点放在与前一根连杆相连的关节上，x 轴穿过本连杆的两个关节" xmlns="http://www.w3.org/2000/svg"><polygon class="bf-sred" points="76.7,267.8 209.4,174.8 196.8,156.8 64.1,249.7"/><polygon class="bf-sred" points="174,186 376,186 376,164 174,164"/><polygon class="bf-sred" points="357.5,194.3 492.6,44.1 476.3,29.4 341.1,179.5"/><text class="bf-t bf-it" x="101.5" y="236.9" text-anchor="middle" dominant-baseline="middle">A<tspan baseline-shift="sub" font-size="72%">i−2</tspan></text><text class="bf-t bf-it" x="275" y="173" text-anchor="middle" dominant-baseline="middle">A<tspan baseline-shift="sub" font-size="72%">i−1</tspan></text><text class="bf-t bf-it" x="417.2" y="86.9" text-anchor="middle" dominant-baseline="middle">A<tspan baseline-shift="sub" font-size="72%">i</tspan></text><circle class="bf-pt" cx="190" cy="175" r="4.2"/><circle class="bf-pt" cx="360" cy="175" r="4.2"/><line class="bf-ln bf-blue" x1="190" y1="175" x2="575.2" y2="175"/><polygon class="bf-fblue" points="580,175 573.1,179 573.1,171"/><text class="bf-t bf-it" x="594" y="175" text-anchor="middle" dominant-baseline="middle">x<tspan baseline-shift="sub" font-size="72%">i−1</tspan></text><line class="bf-ln bf-blue" x1="190" y1="175" x2="190" y2="59.8"/><polygon class="bf-fblue" points="190,55 194,61.9 186,61.9"/><text class="bf-t bf-it" x="190" y="41" text-anchor="middle" dominant-baseline="middle">y<tspan baseline-shift="sub" font-size="72%">i−1</tspan></text><line class="bf-dash bf-blue" x1="360" y1="175" x2="500.7" y2="18.8"/><polygon class="bf-fblue" points="503.9,15.2 502.2,23 496.3,17.7"/><text class="bf-t bf-it" x="513.2" y="4.8" text-anchor="middle" dominant-baseline="middle">x<tspan baseline-shift="sub" font-size="72%">i</tspan></text><line class="bf-dash bf-blue" x1="360" y1="175" x2="259.5" y2="84.5"/><polygon class="bf-fblue" points="256,81.3 263.8,83 258.4,88.9"/><text class="bf-t bf-it" x="245.6" y="72" text-anchor="middle" dominant-baseline="middle">y<tspan baseline-shift="sub" font-size="72%">i</tspan></text><path class="bf-ln" d="M422,175 A62,62 0 0 0 401.5,128.9"/><polygon class="bf-head" points="401.5,128.9 408.2,130.9 403.2,135.7"/><text class="bf-t bf-it" x="431.3" y="143.3" text-anchor="middle" dominant-baseline="middle">θ<tspan baseline-shift="sub" font-size="72%">i</tspan></text><line class="bf-thin" x1="190" y1="188" x2="190" y2="238"/><line class="bf-thin" x1="360" y1="188" x2="360" y2="238"/><line class="bf-ln" x1="275" y1="230" x2="194.2" y2="230"/><polygon class="bf-head" points="190,230 196.1,226.5 196.1,233.5"/><line class="bf-ln" x1="275" y1="230" x2="355.8" y2="230"/><polygon class="bf-head" points="360,230 353.9,233.5 353.9,226.5"/><text class="bf-t bf-it" x="275" y="246" text-anchor="middle" dominant-baseline="middle">a<tspan baseline-shift="sub" font-size="72%">i−1</tspan></text></svg><figcaption><b>图 3.10</b>（据原书重绘）：链中每根连杆 A<sub>i</sub>（1 &lt; i &lt; m）的体坐标系由它和 A<sub>i−1</sub>、A<sub>i+1</sub> 相连的两个关节决定：原点放在与 A<sub>i−1</sub> 相连的关节上，x<sub>i</sub> 轴穿过本连杆的两个关节。θ<sub>i</sub> 是 x<sub>i−1</sub> 轴转到 x<sub>i</sub> 轴的角度，a<sub>i−1</sub> 是 A<sub>i−1</sub> 上两个关节之间的距离。</figcaption></figure>
+<!-- /bookfig 3.10 -->
+
 <ul>
   <li>$\mathcal A_i$（$i>1$）的原点放在它与 $\mathcal A_{i-1}$ 的关节处；</li>
   <li>$x_i$ 轴沿 $\mathcal A_i$ 上两个关节的连线方向；</li>
@@ -642,7 +698,7 @@ $$T_1T_2\cdots T_m\begin{pmatrix}x\\y\\1\end{pmatrix}. \tag{3.53}$$
 <p>转动关节：$a_i$ 是常数，$\theta_i$ 是变量，第 $m$ 杆写成 $\mathcal A_m(x_t,y_t,\theta_1,\dots,\theta_m)$；若第一杆固定在世界中，则只剩 $\mathcal A_m(\theta_1,\dots,\theta_m)$。移动关节则反过来：$a_i$ 是变量、$\theta_i$ 是常数。两种关节可以混在同一条链里。</p>
 
 <div class="lab" id="lab-chain">
-  <div class="lab-head"><span class="tag">LAB 6</span><h4>三连杆：一步一步把 $\mathcal A_3$ 搬进世界（对应例 3.3、Fig 3.11）</h4>
+  <div class="lab-head"><span class="tag">LAB 6</span><h4>三连杆：一步一步把 $\mathcal A_3$ 搬进世界（对应例 3.3、<a class="figref" href="#lab-chain">Fig 3.11</a>）</h4>
   <p class="hint">选择「阶段」观察：$\mathcal A_3$ 在自己的体坐标系里 → 施加 $T_3$ 进入 $\mathcal A_2$ 的坐标系 → 施加 $T_2$ 进入 $\mathcal A_1$ 的坐标系 → 施加 $T_1$ 进入世界。每个阶段里，画布中央的坐标系就是「当前所在的坐标系」。末端点是 $\mathcal A_3$ 体坐标 $(a_3,0)$。</p></div>
   <canvas tabindex="0" aria-label="三连杆运动链分步变换交互图"></canvas>
   <div class="ctl">
@@ -659,7 +715,11 @@ $$T_1T_2\cdots T_m\begin{pmatrix}x\\y\\1\end{pmatrix}. \tag{3.53}$$
 </div>
 
 <h3 id="s332"><span class="num">3.3.2</span>3D 运动链与 DH 参数</h3>
-<p>3D 的难点仍然是旋转，而且关节类型更多。由两个物体之间 2D 面接触产生的关节有六种（Fig 3.12）：</p>
+<p>3D 的难点仍然是旋转，而且关节类型更多。由两个物体之间 2D 面接触产生的关节有六种（<a class="figref" href="#fig-3-12">Fig 3.12</a>）：</p>
+<!-- bookfig 3.12 -->
+<figure class="bookfig" id="fig-3-12"><svg viewBox="0 0 640 360" role="img" aria-label="两个物体以二维面接触形成的六种三维关节及其自由度" xmlns="http://www.w3.org/2000/svg"><circle class="bf-sblue" cx="110" cy="90" r="48"/><circle class="bf-samb" cx="110" cy="90" r="20"/><path class="bf-ln" d="M94.5,63.2 A31,31 0 0 1 136.8,74.5"/><polygon class="bf-head" points="136.8,74.5 130.5,71.7 136.1,67.5"/><rect class="bf-sblue" x="286" y="50" width="68" height="80" rx="4"/><rect class="bf-samb" x="250" y="79" width="140" height="22" rx="3"/><line class="bf-ln" x1="332.2" y1="35" x2="375.8" y2="35"/><polygon class="bf-head" points="380,35 373.9,38.5 373.9,31.5"/><polygon class="bf-head" points="328,35 334.1,31.5 334.1,38.5"/><rect class="bf-samb" x="458" y="78" width="144" height="24" rx="3"/><line class="bf-ln" x1="470" y1="102" x2="480" y2="78"/><line class="bf-ln" x1="490" y1="102" x2="500" y2="78"/><line class="bf-ln" x1="510" y1="102" x2="520" y2="78"/><line class="bf-ln" x1="530" y1="102" x2="540" y2="78"/><line class="bf-ln" x1="550" y1="102" x2="560" y2="78"/><line class="bf-ln" x1="570" y1="102" x2="580" y2="78"/><line class="bf-ln" x1="590" y1="102" x2="600" y2="78"/><rect class="bf-sblue" x="508" y="56" width="44" height="68" rx="4"/><line class="bf-ln" x1="470" y1="38" x2="585.8" y2="38"/><polygon class="bf-head" points="590,38 583.9,41.5 583.9,34.5"/><text class="bf-tm" x="530" y="26" text-anchor="middle" dominant-baseline="middle">转一圈前进固定的距离</text><rect class="bf-sblue" x="76" y="220" width="68" height="60" rx="6"/><rect class="bf-samb" x="34" y="236" width="152" height="28" rx="12"/><line class="bf-ln" x1="124.2" y1="204" x2="171.8" y2="204"/><polygon class="bf-head" points="176,204 169.9,207.5 169.9,200.5"/><polygon class="bf-head" points="120,204 126.1,200.5 126.1,207.5"/><path class="bf-ln" d="M37.1,235.9 A22,22 0 0 0 37.1,264.1"/><polygon class="bf-head" points="37.1,264.1 30.9,261.1 36.7,257.2"/><path class="bf-sblue" d="M264,252 A56,56 0 0 0 376,252 Z"/><circle class="bf-samb" cx="320" cy="244" r="38"/><polygon class="bf-sblue" points="452,274 570,274 608,236 490,236"/><polygon class="bf-samb" points="500,258 544,258 560,242 516,242"/><line class="bf-ln" x1="529.6" y1="224" x2="574.4" y2="224"/><polygon class="bf-head" points="578,224 572.8,227 572.8,221"/><polygon class="bf-head" points="526,224 531.2,221 531.2,227"/><line class="bf-ln" x1="466" y1="245" x2="478" y2="227"/><polygon class="bf-head" points="480,224 479.6,230 474.6,226.7"/><polygon class="bf-head" points="464,248 464.4,242 469.4,245.3"/><text class="bf-t" x="110" y="156" text-anchor="middle" dominant-baseline="middle" style="font-weight:600">转动关节 revolute</text><text class="bf-tm" x="110" y="174" text-anchor="middle" dominant-baseline="middle">1 个自由度</text><text class="bf-t" x="320" y="156" text-anchor="middle" dominant-baseline="middle" style="font-weight:600">移动关节 prismatic</text><text class="bf-tm" x="320" y="174" text-anchor="middle" dominant-baseline="middle">1 个自由度</text><text class="bf-t" x="530" y="156" text-anchor="middle" dominant-baseline="middle" style="font-weight:600">螺旋关节 screw</text><text class="bf-tm" x="530" y="174" text-anchor="middle" dominant-baseline="middle">1 个自由度</text><text class="bf-t" x="110" y="316" text-anchor="middle" dominant-baseline="middle" style="font-weight:600">圆柱关节 cylindrical</text><text class="bf-tm" x="110" y="334" text-anchor="middle" dominant-baseline="middle">2 个自由度</text><text class="bf-t" x="320" y="316" text-anchor="middle" dominant-baseline="middle" style="font-weight:600">球关节 spherical</text><text class="bf-tm" x="320" y="334" text-anchor="middle" dominant-baseline="middle">3 个自由度</text><text class="bf-t" x="530" y="316" text-anchor="middle" dominant-baseline="middle" style="font-weight:600">平面关节 planar</text><text class="bf-tm" x="530" y="334" text-anchor="middle" dominant-baseline="middle">3 个自由度</text></svg><figcaption><b>图 3.12</b>（据原书重绘）：两个物体以二维面接触，可以形成六种三维关节。示意图里蓝色是固定的一方，黄色是相对它运动的一方，箭头是允许的运动。</figcaption></figure>
+<!-- /bookfig 3.12 -->
+
 <div class="tbl-wrap"><table>
 <tr><th>关节</th><th>自由度</th><th>允许的运动</th></tr>
 <tr><td>Revolute 转动</td><td>1</td><td>绕一根轴转</td></tr>
@@ -672,7 +732,11 @@ $$T_1T_2\cdots T_m\begin{pmatrix}x\\y\\1\end{pmatrix}. \tag{3.53}$$
 <p>主思路与 2D 完全一致，四步走：① 为每个 $\mathcal A_i$ 小心放置体坐标系；② 根据关节关系量出几个参数；③ 参数定义齐次矩阵 $T_i$；④ $\mathcal A_m$ 上任意点在世界中的位置是 $T_1T_2\cdots T_m\,p$。</p>
 
 <h4>坐标系的放法：z 轴是转轴，x 轴是公垂线</h4>
-<p>设每对相邻杆由转动关节相连。2D 时坐标系依据「连接点」，3D 时依据「<strong>转动轴</strong>」（它是连接点在 3D 的对应物）。这些轴一般是 $\mathbb R^3$ 中的<em class="term">异面直线</em>（skew lines，Fig 3.14）。</p>
+<p>设每对相邻杆由转动关节相连。2D 时坐标系依据「连接点」，3D 时依据「<strong>转动轴</strong>」（它是连接点在 3D 的对应物）。这些轴一般是 $\mathbb R^3$ 中的<em class="term">异面直线</em>（skew lines，<a class="figref" href="#fig-3-14">Fig 3.14</a>）。</p>
+<!-- bookfig 3.14 -->
+<figure class="bookfig" id="fig-3-14"><svg viewBox="0 0 520 330" role="img" aria-label="一般连杆的转动轴是三维空间里的异面直线，相邻两轴之间的公垂线就是 x 轴" xmlns="http://www.w3.org/2000/svg"><line class="bf-ln bf-blue" x1="120" y1="300" x2="95.5" y2="35.4"/><polygon class="bf-fblue" points="95,30 100.2,37.3 91.2,38.2"/><text class="bf-t bf-it" x="113" y="34" text-anchor="middle" dominant-baseline="middle">z<tspan baseline-shift="sub" font-size="72%">i−1</tspan></text><line class="bf-ln bf-blue" x1="230" y1="290" x2="298.5" y2="45.2"/><polygon class="bf-fblue" points="300,40 302.2,48.7 293.6,46.3"/><text class="bf-t bf-it" x="318" y="44" text-anchor="middle" dominant-baseline="middle">z<tspan baseline-shift="sub" font-size="72%">i</tspan></text><line class="bf-ln bf-blue" x1="440" y1="310" x2="361.6" y2="60.2"/><polygon class="bf-fblue" points="360,55 366.6,61.1 358,63.8"/><text class="bf-t bf-it" x="378" y="59" text-anchor="middle" dominant-baseline="middle">z<tspan baseline-shift="sub" font-size="72%">i+1</tspan></text><line class="bf-ln bf-red" x1="114.5" y1="240.6" x2="244.9" y2="220.7"/><polygon class="bf-fred" points="249.6,220 243.4,225 242.1,217.1"/><text class="bf-t bf-it" x="176.1" y="216.3" text-anchor="middle" dominant-baseline="middle">x<tspan baseline-shift="sub" font-size="72%">i−1</tspan></text><line class="bf-ln bf-red" x1="280.4" y1="110" x2="380.9" y2="135.4"/><polygon class="bf-fred" points="385.6,136.6 377.9,138.8 379.9,131"/><text class="bf-t bf-it" x="333" y="111.3" text-anchor="middle" dominant-baseline="middle">x<tspan baseline-shift="sub" font-size="72%">i</tspan></text><rect class="bf-thin" x="110.5" y="236.6" width="8" height="8"/><rect class="bf-thin" x="245.6" y="216" width="8" height="8"/><rect class="bf-thin" x="276.4" y="106" width="8" height="8"/><rect class="bf-thin" x="381.6" y="132.6" width="8" height="8"/><text class="bf-tm" x="260" y="322" text-anchor="middle" dominant-baseline="middle">小方块表示公垂线和转轴垂直</text></svg><figcaption><b>图 3.14</b>（据原书重绘）：一般连杆的转动轴是 ℝ³ 中的异面直线。相邻两条轴 z<sub>i−1</sub>、z<sub>i</sub> 之间最近的那对点连成的公垂线，就取作 x<sub>i−1</sub> 轴。</figcaption></figure>
+<!-- /bookfig 3.14 -->
+
 <ul>
   <li>$z_i$ 轴：把 $\mathcal A_i$ 连到 $\mathcal A_{i-1}$ 的转动关节的转轴。</li>
   <li>$x_i$ 轴：连接 $z_i$ 与 $z_{i+1}$ 两条轴之间最近的一对点，原点在 $z_i$ 上，方向指向 $z_{i+1}$ 上的最近点。两轴不平行时它唯一确定。</li>
@@ -681,9 +745,9 @@ $$T_1T_2\cdots T_m\begin{pmatrix}x\\y\\1\end{pmatrix}. \tag{3.53}$$
 <p>这个坐标系的原点可能根本不在 $\mathcal A_i$ 的实体上，看起来别扭，但换来的是形式极简的变换矩阵。</p>
 
 <h4>四个 Denavit–Hartenberg 参数</h4>
-<p>2D 的 $T_i$ 只需 $a_{i-1},\theta_i$ 两个参数，3D 需要四个（Fig 3.15）：</p>
+<p>2D 的 $T_i$ 只需 $a_{i-1},\theta_i$ 两个参数，3D 需要四个（<a class="figref" href="#lab-dh">Fig 3.15</a>）：</p>
 <div class="tbl-wrap"><table>
-<tr><th>参数</th><th>量的是</th><th>沿/绕</th><th>Fig 3.15</th></tr>
+<tr><th>参数</th><th>量的是</th><th>沿/绕</th><th><a class="figref" href="#lab-dh">Fig 3.15</a></th></tr>
 <tr><td>$d_i$</td><td>$x_{i-1}$ 轴与 $x_i$ 轴分别和 $z_i$ 轴相交的两点之间的<strong>带符号</strong>距离（$x_i$ 在 $x_{i-1}$「上方」为正）</td><td>沿 $z_i$</td><td>(a)</td></tr>
 <tr><td>$\theta_i$</td><td>$x_{i-1}$ 转到与 $x_i$ 重合所需的角</td><td>绕 $z_i$</td><td>(b)</td></tr>
 <tr><td>$a_{i-1}$</td><td>$z_{i-1}$ 轴与 $z_i$ 轴之间的距离（沿公垂线）</td><td>沿 $x_{i-1}$</td><td>(c)</td></tr>
@@ -710,7 +774,7 @@ $$T_1T_2\cdots T_m\begin{pmatrix}x\\y\\z\\1\end{pmatrix}. \tag{3.57}$$
 <p>转动关节：只有 $\theta_i$ 是变量。移动关节：让 $a_i$ 变。更复杂的关节可拆成一串退化关节（球关节 = 三个零长度转动关节，依次 roll、pitch、yaw），或干脆放弃 DH、直接写齐次矩阵。后者在第 4 章需要保持拓扑性质时可能是必要的。</p>
 
 <div class="lab" id="lab-dh">
-  <div class="lab-head"><span class="tag">LAB 7</span><h4>DH 四参数：从坐标系 $i-1$ 到坐标系 $i$（对应 Fig 3.15、(3.56)）</h4>
+  <div class="lab-head"><span class="tag">LAB 7</span><h4>DH 四参数：从坐标系 $i-1$ 到坐标系 $i$（对应 <a class="figref" href="#lab-dh">Fig 3.15</a>、(3.56)）</h4>
   <p class="hint">实线坐标系是 $i-1$（固定在原点），虚线坐标系是 $i$。拉动四个参数，右侧显示 (3.56) 的数值矩阵。「分步」可以只看 $Q_{i-1}$ 的效果。拖动画布旋转视角。</p></div>
   <canvas class="orbit" tabindex="0" aria-label="DH 参数三维交互图"></canvas>
   <div class="ctl">
@@ -725,7 +789,7 @@ $$T_1T_2\cdots T_m\begin{pmatrix}x\\y\\z\\1\end{pmatrix}. \tag{3.57}$$
 </div>
 
 <h4>例 3.4：PUMA 560</h4>
-<p>经典六轴机械臂。前三个关节让手（末端执行器，end-effector）在 $\mathcal W$ 中大范围移动，后三个决定手的朝向。六个自由度全部来自转动关节，所以每个 $T_i$ 只是 $\theta_i$ 的函数，记 $T_i(\theta_i)$。DH 参数表（Fig 3.17）：</p>
+<p>经典六轴机械臂。前三个关节让手（末端执行器，end-effector）在 $\mathcal W$ 中大范围移动，后三个决定手的朝向。六个自由度全部来自转动关节，所以每个 $T_i$ 只是 $\theta_i$ 的函数，记 $T_i(\theta_i)$。DH 参数表（<a class="figref" href="#lab-puma">Fig 3.17</a>）：</p>
 <div class="tbl-wrap"><table>
 <tr><th>矩阵</th><th>$\alpha_{i-1}$</th><th>$a_{i-1}$</th><th>$\theta_i$</th><th>$d_i$</th></tr>
 <tr><td>$T_1(\theta_1)$</td><td>0</td><td>0</td><td>$\theta_1$</td><td>0</td></tr>
@@ -741,7 +805,7 @@ T_4(\theta_4)=\begin{pmatrix}\cos\theta_4&-\sin\theta_4&0&a_3\\0&0&-1&-d_4\\ \si
 <p>（$\alpha=-\pi/2$ 使 $\cos\alpha=0,\sin\alpha=-1$，于是第二、三行交换并变号，自己代一遍是很好的练习。）末端连杆 $\mathcal A_6$ 上的点在世界中的位置为 $T_1(\theta_1)\cdots T_6(\theta_6)\,(x,y,z,1)^{\mathsf T}$（3.64）。</p>
 
 <div class="lab" id="lab-puma">
-  <div class="lab-head"><span class="tag">LAB 8</span><h4>PUMA 560：六个 $\theta$，一次矩阵连乘（对应例 3.4、Fig 3.16）</h4>
+  <div class="lab-head"><span class="tag">LAB 8</span><h4>PUMA 560：六个 $\theta$，一次矩阵连乘（对应例 3.4、<a class="figref" href="#lab-puma">Fig 3.16</a>）</h4>
   <p class="hint">直接用上面的 DH 表和 (3.56) 算出 $T_1\cdots T_6$，把每个坐标系的原点连成线就是「火柴棍」机械臂。小坐标系是各 $\mathcal A_i$ 的体坐标系，大的是末端坐标系。杆长数值为示意（$a_2=0.43,\ a_3=-0.02,\ d_2=0.15,\ d_3=-0.13,\ d_4=0.43$）。</p></div>
   <canvas class="orbit" tabindex="0" aria-label="PUMA 560 机械臂三维交互图"></canvas>
   <div class="ctl">
@@ -766,11 +830,11 @@ T_4(\theta_4)=\begin{pmatrix}\cos\theta_4&-\sin\theta_4&0&a_3\\0&0&-1&-d_4\\ \si
   <li>$\alpha_i$ = 相邻两轴的夹角，必须保持不变，化学上叫<strong>键角</strong>（bond angle）；</li>
   <li>$\theta_i$ 是变量，即扭转角（dihedral/torsion angle）。</li>
 </ul>
-<p>因为 $a_i=0$，$x_i$ 轴的方向本来是不确定的（退化），但不碍事。每根键看作一个连杆 $\mathcal A_i$，原点取在 $z_i$ 与 $z_{i+1}$ 的交点（即一个原子），所以 $\mathcal A_i$ 的大部分点落在 $-z_i$ 方向（Fig 3.20）。世界系贴在第一根键上，第二个原子在原点，键沿 $-z$ 方向。$T_1=R_1$，取 $d_1=0$；其余 $i\in\{2,\dots,7\}$ 用 (3.56) 并代 $a_{i-1}=0$：</p>
+<p>因为 $a_i=0$，$x_i$ 轴的方向本来是不确定的（退化），但不碍事。每根键看作一个连杆 $\mathcal A_i$，原点取在 $z_i$ 与 $z_{i+1}$ 的交点（即一个原子），所以 $\mathcal A_i$ 的大部分点落在 $-z_i$ 方向（<a class="figref" href="#lab-octane">Fig 3.20</a>）。世界系贴在第一根键上，第二个原子在原点，键沿 $-z$ 方向。$T_1=R_1$，取 $d_1=0$；其余 $i\in\{2,\dots,7\}$ 用 (3.56) 并代 $a_{i-1}=0$：</p>
 $$T_i(\theta_i)=\begin{pmatrix}\cos\theta_i&-\sin\theta_i&0&0\\ \sin\theta_i\cos\alpha_{i-1}&\cos\theta_i\cos\alpha_{i-1}&-\sin\alpha_{i-1}&-\sin\alpha_{i-1}d_i\\ \sin\theta_i\sin\alpha_{i-1}&\cos\theta_i\sin\alpha_{i-1}&\cos\alpha_{i-1}&\cos\alpha_{i-1}d_i\\0&0&0&1\end{pmatrix}. \tag{3.66}$$
 
 <div class="lab" id="lab-octane">
-  <div class="lab-head"><span class="tag">LAB 9</span><h4>辛烷骨架：$a_i=0$ 的运动链（对应例 3.5、Fig 3.19/3.20）</h4>
+  <div class="lab-head"><span class="tag">LAB 9</span><h4>辛烷骨架：$a_i=0$ 的运动链（对应例 3.5、<a class="figref" href="#lab-octane">Fig 3.19</a>/<a class="figref" href="#lab-octane">3.20</a>）</h4>
   <p class="hint">8 个碳原子就是 8 个坐标系原点，7 根键沿各 $z_i$ 轴。键长 $d=1.54$ Å，键角 109.5°（对应 DH 的 $\alpha=70.5°$）。拉动扭转角看构象变化。</p></div>
   <canvas class="orbit" tabindex="0" aria-label="辛烷分子骨架三维交互图"></canvas>
   <div class="ctl">
@@ -790,7 +854,11 @@ $$T_i(\theta_i)=\begin{pmatrix}\cos\theta_i&-\sin\theta_i&0&0\\ \sin\theta_i\cos
 <!-- ============================ 3.4 ============================ -->
 <section id="s34">
 <h2><span class="num">3.4</span>运动树的变换 Transforming Kinematic Trees</h2>
-<p>很多有趣的系统不是一条链，而是一棵<strong>树</strong>（Fig 3.21a）：人体的四肢和头都挂在躯干上，膝、肘是转动关节，肩近似球关节；大多数有机分子也是树状的。本节假定<strong>没有环</strong>（Fig 3.21b 的情形推到第 4.4 节，本节末尾略谈）。</p>
+<p>很多有趣的系统不是一条链，而是一棵<strong>树</strong>（<a class="figref" href="#fig-3-21">Fig 3.21a</a>）：人体的四肢和头都挂在躯干上，膝、肘是转动关节，肩近似球关节；大多数有机分子也是树状的。本节假定<strong>没有环</strong>（<a class="figref" href="#fig-3-21">Fig 3.21b</a> 的情形推到第 4.4 节，本节末尾略谈）。</p>
+<!-- bookfig 3.21 -->
+<figure class="bookfig" id="fig-3-21"><svg viewBox="0 0 640 280" role="img" aria-label="一般连杆：(a) 刚体组成的树；(b) 有环时，参数必须让环保持闭合" xmlns="http://www.w3.org/2000/svg"><path class="bf-sred" d="M156.2,225 L116.2,175 A8,8 0 0 0 103.8,185 L143.8,235 A8,8 0 0 0 156.2,225 Z"/><path class="bf-sred" d="M105.2,173.6 L65.2,203.6 A8,8 0 0 0 74.8,216.4 L114.8,186.4 A8,8 0 0 0 105.2,173.6 Z"/><path class="bf-sred" d="M158,230 L158,150 A8,8 0 0 0 142,150 L142,230 A8,8 0 0 0 158,230 Z"/><path class="bf-sred" d="M156.2,145 L116.2,95 A8,8 0 0 0 103.8,105 L143.8,155 A8,8 0 0 0 156.2,145 Z"/><path class="bf-sred" d="M116,105.3 L156,60.3 A8,8 0 0 0 144,49.7 L104,94.7 A8,8 0 0 0 116,105.3 Z"/><path class="bf-sred" d="M153.8,157 L208.8,127 A8,8 0 0 0 201.2,113 L146.2,143 A8,8 0 0 0 153.8,157 Z"/><path class="bf-sred" d="M199.7,126 L244.7,166 A8,8 0 0 0 255.3,154 L210.3,114 A8,8 0 0 0 199.7,126 Z"/><path class="bf-sred" d="M211.6,124.6 L246.6,74.6 A8,8 0 0 0 233.4,65.4 L198.4,115.4 A8,8 0 0 0 211.6,124.6 Z"/><path class="bf-sred" d="M107,92.6 L57,112.6 A8,8 0 0 0 63,127.4 L113,107.4 A8,8 0 0 0 107,92.6 Z"/><path class="bf-sred" d="M256.6,164.6 L291.6,114.6 A8,8 0 0 0 278.4,105.4 L243.4,155.4 A8,8 0 0 0 256.6,164.6 Z"/><circle class="bf-pt" cx="150" cy="230" r="3"/><circle class="bf-pt" cx="110" cy="180" r="3"/><circle class="bf-pt" cx="70" cy="210" r="3"/><circle class="bf-pt" cx="150" cy="150" r="3"/><circle class="bf-pt" cx="110" cy="100" r="3"/><circle class="bf-pt" cx="150" cy="55" r="3"/><circle class="bf-pt" cx="205" cy="120" r="3"/><circle class="bf-pt" cx="250" cy="160" r="3"/><circle class="bf-pt" cx="240" cy="70" r="3"/><circle class="bf-pt" cx="60" cy="120" r="3"/><circle class="bf-pt" cx="285" cy="110" r="3"/><text class="bf-tm" x="170" y="268" text-anchor="middle" dominant-baseline="middle">(a) 树：没有环</text><path class="bf-sred" d="M397,217.4 L447,237.4 A8,8 0 0 0 453,222.6 L403,202.6 A8,8 0 0 0 397,217.4 Z"/><path class="bf-sred" d="M451.3,237.9 L511.3,227.9 A8,8 0 0 0 508.7,212.1 L448.7,222.1 A8,8 0 0 0 451.3,237.9 Z"/><path class="bf-sred" d="M516.9,224.1 L546.9,174.1 A8,8 0 0 0 533.1,165.9 L503.1,215.9 A8,8 0 0 0 516.9,224.1 Z"/><path class="bf-sred" d="M547.5,167.3 L527.5,112.3 A8,8 0 0 0 512.5,117.7 L532.5,172.7 A8,8 0 0 0 547.5,167.3 Z"/><path class="bf-sred" d="M523,107.6 L473,87.6 A8,8 0 0 0 467,102.4 L517,122.4 A8,8 0 0 0 523,107.6 Z"/><path class="bf-sred" d="M466.4,87.8 L416.4,112.8 A8,8 0 0 0 423.6,127.2 L473.6,102.2 A8,8 0 0 0 466.4,87.8 Z"/><path class="bf-sred" d="M413,116.1 L388,161.1 A8,8 0 0 0 402,168.9 L427,123.9 A8,8 0 0 0 413,116.1 Z"/><path class="bf-sred" d="M387,165.9 L392,210.9 A8,8 0 0 0 408,209.1 L403,164.1 A8,8 0 0 0 387,165.9 Z"/><path class="bf-sred" d="M477.8,96.6 L487.8,46.6 A8,8 0 0 0 472.2,43.4 L462.2,93.4 A8,8 0 0 0 477.8,96.6 Z"/><path class="bf-sred" d="M482.3,37.3 L432.3,22.3 A8,8 0 0 0 427.7,37.7 L477.7,52.7 A8,8 0 0 0 482.3,37.3 Z"/><path class="bf-sred" d="M541.4,177.9 L596.4,167.9 A8,8 0 0 0 593.6,152.1 L538.6,162.1 A8,8 0 0 0 541.4,177.9 Z"/><path class="bf-sred" d="M393.6,205.2 L363.6,245.2 A8,8 0 0 0 376.4,254.8 L406.4,214.8 A8,8 0 0 0 393.6,205.2 Z"/><circle class="bf-pt" cx="400" cy="210" r="3"/><circle class="bf-pt" cx="450" cy="230" r="3"/><circle class="bf-pt" cx="510" cy="220" r="3"/><circle class="bf-pt" cx="540" cy="170" r="3"/><circle class="bf-pt" cx="520" cy="115" r="3"/><circle class="bf-pt" cx="470" cy="95" r="3"/><circle class="bf-pt" cx="420" cy="120" r="3"/><circle class="bf-pt" cx="395" cy="165" r="3"/><circle class="bf-pt" cx="480" cy="45" r="3"/><circle class="bf-pt" cx="430" cy="30" r="3"/><circle class="bf-pt" cx="595" cy="160" r="3"/><circle class="bf-pt" cx="370" cy="250" r="3"/><text class="bf-tm" x="470" y="268" text-anchor="middle" dominant-baseline="middle">(b) 带环：参数必须让环闭合</text></svg><figcaption><b>图 3.21</b>（据原书重绘）：一般的连杆机构：(a) 不再是一条链，而是刚体组成的一棵树；(b) 如果有环，参数必须仔细选取，保证环始终闭合（推迟到 4.4 节）。</figcaption></figure>
+<!-- /bookfig 3.21 -->
+
 <div class="why"><b>为什么要在意分子</b>
 <p>药物设计要判断一个候选分子能否扭成合适的形状，低能量地「停靠」进蛋白质的空腔；蛋白质折叠问题的分子又比药物大几个数量级。两者都要在构象空间里搜索，而构象空间正是用运动树参数化的（7.5 节）。</p></div>
 
@@ -798,23 +866,31 @@ $$T_i(\theta_i)=\begin{pmatrix}\cos\theta_i&-\sin\theta_i&0&0\\ \sin\theta_i\cos
 <p>2D 树，每个连杆最多两个关节：指定一个连杆为根 $\mathcal A_1$。要变换任意 $\mathcal A_i$，沿着从 $\mathcal A_i$ 到根的那条链，直接用 3.3.1 节的方法，忽略其他连杆。每个连杆贡献一个 $\theta_i$。</p>
 
 <h4>分叉点：一个连杆挂着多个关节</h4>
-<p>麻烦出在有三个或更多关节的连杆，叫<em class="term">分叉点</em>（junction，Fig 3.22 的 $\mathcal A_7$）。</p>
+<p>麻烦出在有三个或更多关节的连杆，叫<em class="term">分叉点</em>（junction，<a class="figref" href="#fig-3-22">Fig 3.22</a> 的 $\mathcal A_7$）。</p>
+<!-- bookfig 3.22 -->
+<figure class="bookfig" id="fig-3-22"><svg viewBox="0 0 620 240" role="img" aria-label="一根连杆上可以有两个以上的关节，例如 A7，这样的连杆叫分叉点" xmlns="http://www.w3.org/2000/svg"><polygon class="bf-sred" points="84.5,198.1 165.6,141.3 154.1,124.9 73,181.7"/><text class="bf-t bf-it" x="119.3" y="161.5" text-anchor="middle" dominant-baseline="middle" style="font-size:12px">A<tspan baseline-shift="sub" font-size="72%">5</tspan></text><polygon class="bf-sred" points="139.6,151.7 263.4,133.1 260.4,113.3 136.6,131.9"/><text class="bf-t bf-it" x="200" y="132.5" text-anchor="middle" dominant-baseline="middle" style="font-size:12px">A<tspan baseline-shift="sub" font-size="72%">6</tspan></text><polygon class="bf-sred" points="242,125 338,67 338,183"/><text class="bf-t bf-it" x="298" y="125" text-anchor="middle" dominant-baseline="middle">A<tspan baseline-shift="sub" font-size="72%">7</tspan></text><polygon class="bf-sred" points="321.1,87.8 434.2,56.4 428.9,37.2 315.8,68.6"/><text class="bf-t bf-it" x="375" y="62.5" text-anchor="middle" dominant-baseline="middle" style="font-size:12px">A<tspan baseline-shift="sub" font-size="72%">12</tspan></text><polygon class="bf-sred" points="406.7,58.2 519.6,74.1 522.4,54.3 409.5,38.4"/><text class="bf-t bf-it" x="464.6" y="56.3" text-anchor="middle" dominant-baseline="middle" style="font-size:12px">A<tspan baseline-shift="sub" font-size="72%">13</tspan></text><polygon class="bf-sred" points="315.8,181.4 428.9,212.8 434.2,193.6 321.1,162.2"/><text class="bf-t bf-it" x="375" y="187.5" text-anchor="middle" dominant-baseline="middle" style="font-size:12px">A<tspan baseline-shift="sub" font-size="72%">8</tspan></text><polygon class="bf-sred" points="406.2,207.3 517.7,231 521.9,211.4 410.3,187.7"/><text class="bf-t bf-it" x="464" y="209.4" text-anchor="middle" dominant-baseline="middle" style="font-size:12px">A<tspan baseline-shift="sub" font-size="72%">9</tspan></text><circle class="bf-pt" cx="150" cy="140" r="4"/><circle class="bf-pt" cx="250" cy="125" r="4"/><circle class="bf-pt" cx="330" cy="75" r="4"/><circle class="bf-pt" cx="330" cy="175" r="4"/><circle class="bf-pt" cx="420" cy="50" r="4"/><circle class="bf-pt" cx="420" cy="200" r="4"/><text class="bf-tm" x="300" y="228" text-anchor="middle" dominant-baseline="middle">A₇ 上有三个关节：它是一个分叉点（junction）</text></svg><figcaption><b>图 3.22</b>（据原书重绘）：一根连杆上可以有两个以上的关节，比如 A<sub>7</sub>。这样的连杆叫分叉点（junction）。</figcaption></figure>
+<!-- /bookfig 3.22 -->
+
 <ul>
   <li><strong>只有一个分叉点</strong>：把它选作根就基本没事了。人形模型里躯干就是分叉点，让它当根（而不是右脚），四肢和头各是一条独立的链。唯一要处理的是各链第一杆不挂在躯干同一点上：插入一个<strong>固定的、虚拟的连杆</strong>，从躯干原点连到肢体的挂点即可。</li>
-  <li><strong>多个分叉点</strong>：以 Fig 3.22 为例，根 $\mathcal A_1$ 经一条链连到 $\mathcal A_5$。变换 $\mathcal A_9$ 用
-  $T_1\cdots T_5T_6T_7T_8T_9$ (3.68)，变换 $\mathcal A_{13}$ 用 $T_1\cdots T_5T_6T_7T_{12}T_{13}$ (3.69)。看似没问题，但 $\mathcal A_7$ 的体坐标系被<strong>定义了两次</strong>（Fig 3.23）：走上链时 $x_7$ 指向 $\mathcal A_8$ 的关节，走下链时指向 $\mathcal A_{12}$ 的关节。要强迫两者用同一个坐标系，至少一条链得放弃 3.3.1 节漂亮的坐标系约定；3D 时意味着放弃 DH。</li>
+  <li><strong>多个分叉点</strong>：以 <a class="figref" href="#fig-3-22">Fig 3.22</a> 为例，根 $\mathcal A_1$ 经一条链连到 $\mathcal A_5$。变换 $\mathcal A_9$ 用
+  $T_1\cdots T_5T_6T_7T_8T_9$ (3.68)，变换 $\mathcal A_{13}$ 用 $T_1\cdots T_5T_6T_7T_{12}T_{13}$ (3.69)。看似没问题，但 $\mathcal A_7$ 的体坐标系被<strong>定义了两次</strong>（<a class="figref" href="#lab-tree">Fig 3.23</a>）：走上链时 $x_7$ 指向 $\mathcal A_8$ 的关节，走下链时指向 $\mathcal A_{12}$ 的关节。要强迫两者用同一个坐标系，至少一条链得放弃 3.3.1 节漂亮的坐标系约定；3D 时意味着放弃 DH。</li>
 </ul>
 
 <h4>解法：允许两个坐标系，但加一个约束</h4>
-<p>用两个坐标系没问题，只是需要一条额外信息。想象变换整棵树，$\theta_7$ 会出现两次：上链里的 $\theta_{7u}$ 和下链里的 $\theta_{7l}$。它们能独立取值吗？不能，否则相当于 $\mathcal A_7$ 被劈成两个独立转动的连杆 $\mathcal A_{7u},\mathcal A_{7l}$（Fig 3.24），忘记了它是刚体。所以把 $\theta_{7l}$ 当独立变量，并强制</p>
+<p>用两个坐标系没问题，只是需要一条额外信息。想象变换整棵树，$\theta_7$ 会出现两次：上链里的 $\theta_{7u}$ 和下链里的 $\theta_{7l}$。它们能独立取值吗？不能，否则相当于 $\mathcal A_7$ 被劈成两个独立转动的连杆 $\mathcal A_{7u},\mathcal A_{7l}$（<a class="figref" href="#fig-3-24">Fig 3.24</a>），忘记了它是刚体。所以把 $\theta_{7l}$ 当独立变量，并强制</p>
+<!-- bookfig 3.24 -->
+<figure class="bookfig" id="fig-3-24"><svg viewBox="0 0 620 240" role="img" aria-label="如果上链和下链各自独立选取 θ7，相当于把刚体 A7 劈成两根独立转动的连杆 A7u 和 A7l" xmlns="http://www.w3.org/2000/svg"><polygon class="bf-sred" points="84.5,198.1 165.6,141.3 154.1,124.9 73,181.7"/><text class="bf-t bf-it" x="119.3" y="161.5" text-anchor="middle" dominant-baseline="middle" style="font-size:12px">A<tspan baseline-shift="sub" font-size="72%">5</tspan></text><polygon class="bf-sred" points="139.6,151.7 263.4,133.1 260.4,113.3 136.6,131.9"/><text class="bf-t bf-it" x="200" y="132.5" text-anchor="middle" dominant-baseline="middle" style="font-size:12px">A<tspan baseline-shift="sub" font-size="72%">6</tspan></text><polygon class="bf-sred" points="244.1,138.1 344.4,75.4 335.9,61.9 235.6,124.6"/><text class="bf-t bf-it" x="290" y="100" text-anchor="middle" dominant-baseline="middle" style="font-size:12px">A<tspan baseline-shift="sub" font-size="72%">7u</tspan></text><polygon class="bf-sred" points="235.6,125.4 335.9,188.1 344.4,174.6 244.1,111.9"/><text class="bf-t bf-it" x="290" y="150" text-anchor="middle" dominant-baseline="middle" style="font-size:12px">A<tspan baseline-shift="sub" font-size="72%">7l</tspan></text><polygon class="bf-sred" points="321.1,87.8 434.2,56.4 428.9,37.2 315.8,68.6"/><text class="bf-t bf-it" x="375" y="62.5" text-anchor="middle" dominant-baseline="middle" style="font-size:12px">A<tspan baseline-shift="sub" font-size="72%">12</tspan></text><polygon class="bf-sred" points="406.7,58.2 519.6,74.1 522.4,54.3 409.5,38.4"/><text class="bf-t bf-it" x="464.6" y="56.3" text-anchor="middle" dominant-baseline="middle" style="font-size:12px">A<tspan baseline-shift="sub" font-size="72%">13</tspan></text><polygon class="bf-sred" points="315.8,181.4 428.9,212.8 434.2,193.6 321.1,162.2"/><text class="bf-t bf-it" x="375" y="187.5" text-anchor="middle" dominant-baseline="middle" style="font-size:12px">A<tspan baseline-shift="sub" font-size="72%">8</tspan></text><polygon class="bf-sred" points="406.2,207.3 517.7,231 521.9,211.4 410.3,187.7"/><text class="bf-t bf-it" x="464" y="209.4" text-anchor="middle" dominant-baseline="middle" style="font-size:12px">A<tspan baseline-shift="sub" font-size="72%">9</tspan></text><circle class="bf-pt" cx="150" cy="140" r="4"/><circle class="bf-pt" cx="250" cy="125" r="4"/><circle class="bf-pt" cx="330" cy="75" r="4"/><circle class="bf-pt" cx="330" cy="175" r="4"/><circle class="bf-pt" cx="420" cy="50" r="4"/><circle class="bf-pt" cx="420" cy="200" r="4"/><text class="bf-tm" x="300" y="228" text-anchor="middle" dominant-baseline="middle">两个独立的 θ₇ 相当于把刚体 A₇ 劈成了两根各自转动的连杆</text></svg><figcaption><b>图 3.24</b>（据原书重绘）：如果沿上链和下链各自独立地选 θ<sub>7</sub>，得到的树就忽略了 A<sub>7</sub> 是一个刚体：它被劈成了两根独立转动的连杆 A<sub>7u</sub>、A<sub>7l</sub>。</figcaption></figure>
+<!-- /bookfig 3.24 -->
+
 $$\theta_{7u}=\theta_{7l}+\phi,$$
-<p>$\phi$ 是两个坐标系 $x$ 轴之间的固定夹角（Fig 3.23），由连杆形状决定。</p>
+<p>$\phi$ 是两个坐标系 $x$ 轴之间的固定夹角（<a class="figref" href="#lab-tree">Fig 3.23</a>），由连杆形状决定。</p>
 <p><strong>例 3.6（2D 树）</strong>：六个连杆，$\mathcal A_2$ 是分叉点，$\phi=\pi/4$。变换 $\mathcal A_6$ 走下链：$T_1T_{2l}T_5T_6$ (3.70)；变换 $\mathcal A_4$ 走上链：$T_1T_{2u}T_3T_4$ (3.75)，其中有趣的是</p>
 $$T_{2u}=\begin{pmatrix}\cos\theta_{2u}&-\sin\theta_{2u}&a_1\\ \sin\theta_{2u}&\cos\theta_{2u}&0\\0&0&1\end{pmatrix}=\begin{pmatrix}\cos(\theta_{2l}+\pi/4)&-\sin(\theta_{2l}+\pi/4)&a_1\\ \sin(\theta_{2l}+\pi/4)&\cos(\theta_{2l}+\pi/4)&0\\0&0&1\end{pmatrix}, \tag{3.78}$$
 <p>约束 $\theta_{2u}=\theta_{2l}+\pi/4$ 体现了 $\mathcal A_2$ 是一个刚体。</p>
 
 <div class="lab" id="lab-tree">
-  <div class="lab-head"><span class="tag">LAB 10</span><h4>带分叉的树：一个连杆、两个坐标系、一条约束（对应例 3.6、Fig 3.23/3.25）</h4>
+  <div class="lab-head"><span class="tag">LAB 10</span><h4>带分叉的树：一个连杆、两个坐标系、一条约束（对应例 3.6、<a class="figref" href="#lab-tree">Fig 3.23</a>/<a class="figref" href="#lab-tree">3.25</a>）</h4>
   <p class="hint">三角形的 $\mathcal A_2$ 是分叉点。实线坐标系是走下链（→$\mathcal A_5$→$\mathcal A_6$）时的 $x_{2l}$，虚线是走上链（→$\mathcal A_3$→$\mathcal A_4$）时的 $x_{2u}$，两者夹角固定为 $\phi=45°$。你只能控制 $\theta_2=\theta_{2l}$，$\theta_{2u}$ 由约束自动算出。为了看得清楚，这里取 $a_3=1$（书中为 0）。</p></div>
   <canvas tabindex="0" aria-label="二维运动树交互图"></canvas>
   <div class="ctl">
@@ -824,25 +900,29 @@ $$T_{2u}=\begin{pmatrix}\cos\theta_{2u}&-\sin\theta_{2u}&a_1\\ \sin\theta_{2u}&\
     <label><span>θ₄ (上)</span><input type="range" data-k="t4" min="-180" max="180" step="1" value="40" data-unit="deg"><output></output></label>
     <label><span>θ₅ (下)</span><input type="range" data-k="t5" min="-180" max="180" step="1" value="20" data-unit="deg"><output></output></label>
     <label><span>θ₆ (下)</span><input type="range" data-k="t6" min="-180" max="180" step="1" value="-50" data-unit="deg"><output></output></label>
-    <div class="row"><label class="chk"><input type="checkbox" data-k="break"> 忘记约束：让 θ₂ᵤ 独立（Fig 3.24 的错误）</label></div>
+    <div class="row"><label class="chk"><input type="checkbox" data-k="break"> 忘记约束：让 θ₂ᵤ 独立（<a class="figref" href="#fig-3-24">Fig 3.24</a> 的错误）</label></div>
     <label><span>θ₂ᵤ 独立值</span><input type="range" data-k="t2u" min="-180" max="180" step="1" value="25" data-unit="deg" disabled><output></output></label>
     <div class="readout" data-k="out"></div>
-    <div class="sub">试一试：① 拉 $\theta_2$：两条链一起转，三角形保持刚性。② 勾选「忘记约束」再拉 $\theta_{2u}$：三角形被撕开成两块，这就是 Fig 3.24 里多出一个假自由度的错误。③ 数一数自由度：6 个 $\theta$，正好 6 个连杆，分叉点并没有多给自由度。</div>
+    <div class="sub">试一试：① 拉 $\theta_2$：两条链一起转，三角形保持刚性。② 勾选「忘记约束」再拉 $\theta_{2u}$：三角形被撕开成两块，这就是 <a class="figref" href="#fig-3-24">Fig 3.24</a> 里多出一个假自由度的错误。③ 数一数自由度：6 个 $\theta$，正好 6 个连杆，分叉点并没有多给自由度。</div>
   </div>
 </div>
 
 <p>3D 树遵循同样的原则。有些情况完全不需要特殊处理，例如柔性分子：相邻转轴都相交，分叉点正好落在交点上。一般情况下，对每条链用 DH，再确定并施加适当的约束来表达树的真实自由度。Khalil–Kleinfinger 参数化是 DH 的优雅扩展，系统地解决了树（和环）的坐标系分配问题。</p>
 
 <h4>如果有环呢？</h4>
-<p>最一般的情形是连杆连成<em class="term">闭合运动链</em>（closed kinematic chain，Fig 3.26）。例子很多：人形机器人双脚着地；两台 PUMA 一起抬一个物体；移动机器人们合力搬钢琴（Fig 1.5）；大量有机分子含柔性环。</p>
-<p>难点不在变换本身，而在<strong>哪些参数值能保证环是闭的</strong>。给定一组合法的参数，变换和树一样做：假装忘掉某个关节（比如 $\mathcal A_5$–$\mathcal A_6$ 之间的），环就断成两条链（Fig 3.27）：上链 $\mathcal A_1\to\mathcal A_5$，下链 $\mathcal A_{10}\to\mathcal A_6$，从同一个最左关节出发。那个被忘掉的关节，用两条链各算一次位置：</p>
+<p>最一般的情形是连杆连成<em class="term">闭合运动链</em>（closed kinematic chain，<a class="figref" href="#lab-loop">Fig 3.26</a>）。例子很多：人形机器人双脚着地；两台 PUMA 一起抬一个物体；移动机器人们合力搬钢琴（<a class="figref" href="#fig-1-5">Fig 1.5</a>）；大量有机分子含柔性环。</p>
+<!-- bookfig 1.5 -->
+<figure class="bookfig" id="fig-1-5"><div class="bf-photo"><p>原书这张图是三维渲染：房间里三个带机械臂的移动机器人一起抬着一架三角钢琴，在家具之间移动；上方两幅是俯视图，下方是透视图。机器人、钢琴和地板构成闭合运动链，所以比单个机器人难得多。</p><a href="https://lavalle.pl/planning/par1.pdf#page=5" target="_blank" rel="noopener">在原书 PDF 里看这张图（par1.pdf 第 5 页）↗</a></div><figcaption><b>图 1.5</b>（原书照片，未重绘）：用三个移动机器人搬钢琴：这就是「钢琴搬运工问题」（Piano Mover’s Problem）名字的由来。<span class="bf-note">（第 1 章的图，放在这里方便对照）</span></figcaption></figure>
+<!-- /bookfig 1.5 -->
+
+<p>难点不在变换本身，而在<strong>哪些参数值能保证环是闭的</strong>。给定一组合法的参数，变换和树一样做：假装忘掉某个关节（比如 $\mathcal A_5$–$\mathcal A_6$ 之间的），环就断成两条链（<a class="figref" href="#lab-loop">Fig 3.27</a>）：上链 $\mathcal A_1\to\mathcal A_5$，下链 $\mathcal A_{10}\to\mathcal A_6$，从同一个最左关节出发。那个被忘掉的关节，用两条链各算一次位置：</p>
 $$T_1(\theta_1)T_2(\theta_2)T_3(\theta_3)T_4(\theta_4)T_5(\theta_5)\begin{pmatrix}a_5\\0\\1\end{pmatrix}
 =T_{10}(\theta_{10})T_9(\theta_9)T_8(\theta_8)T_7(\theta_7)T_6(\theta_6)\begin{pmatrix}a_6\\0\\1\end{pmatrix}. \tag{3.81}$$
 <p>这是一团非线性三角方程，解集可能非常复杂。不要求闭合时有 10 个自由度；要求闭合则减 2（公共关节是转动关节，只去掉 2 个），剩 <strong>8</strong>；若 $\mathcal A_5,\mathcal A_6$ 必须刚性连接则只剩 7。对大多数带环问题，解集没有漂亮的参数化。这是经典的<em class="term">逆运动学</em>（inverse kinematics）问题的一种形式。</p>
 <p>多个环就迭代地「忘掉」关节，每忘一个少一个环，直到变成树；每个被忘掉的关节贡献一条形如 (3.81) 的方程，必须同时满足。实践中的困难是：用动作捕捉得到某一时刻的参数很容易，但模型一动，就很难保证新参数仍满足闭合约束。数字演员的脚会穿过地板。更多讨论见 4.4 节。</p>
 
 <div class="lab" id="lab-loop">
-  <div class="lab-head"><span class="tag">LAB 11</span><h4>把环断成两条链：闭合约束 (3.81)（对应 Fig 3.26/3.27）</h4>
+  <div class="lab-head"><span class="tag">LAB 11</span><h4>把环断成两条链：闭合约束 (3.81)（对应 <a class="figref" href="#lab-loop">Fig 3.26</a>/<a class="figref" href="#lab-loop">3.27</a>）</h4>
   <p class="hint">十根等长连杆，在 $\mathcal A_5$–$\mathcal A_6$ 处断开。蓝色是上链 $\mathcal A_1\ldots\mathcal A_5$，绿色是下链 $\mathcal A_{10}\ldots\mathcal A_6$。两条链末端之间的红色虚线是「闭合误差」。初始为正十边形（闭合）。</p></div>
   <canvas tabindex="0" aria-label="闭环连杆机构交互图"></canvas>
   <div class="ctl">
@@ -875,7 +955,7 @@ $$\begin{pmatrix}m_{11}&m_{12}\\m_{21}&m_{22}\end{pmatrix}\begin{pmatrix}x\\y\en
 <p>$M$ 是旋转矩阵时大小形状不变。若允许变形：</p>
 <ul>
   <li><strong>缩放</strong>：$\operatorname{diag}(m_{11},m_{22})$，沿 $x$ 放大 $m_{11}$ 倍、沿 $y$ 放大 $m_{22}$ 倍（均为正）；其中一个取负就得到<strong>镜像</strong>。(3.83)</li>
-  <li><strong>剪切</strong>：$\begin{pmatrix}1&m_{12}\\0&1\end{pmatrix}$，$m_{12}\ne0$；Fig 3.28 画的是 $m_{12}=1$。(3.84)</li>
+  <li><strong>剪切</strong>：$\begin{pmatrix}1&m_{12}\\0&1\end{pmatrix}$，$m_{12}\ne0$；<a class="figref" href="#lab-linear">Fig 3.28</a> 画的是 $m_{12}=1$。(3.84)</li>
 </ul>
 <p>缩放、剪切、旋转矩阵可以相乘，得到显式参数化各效果的一般矩阵；也可以升维到 $(n+1)\times(n+1)$ 加入平移，并直接推广到 $\mathbb R^3$。这样 3.2–3.4 节的框架就能顺带包含缩放和剪切。</p>
 
@@ -971,13 +1051,17 @@ $$\begin{pmatrix}m_{11}&m_{12}\\m_{21}&m_{22}\end{pmatrix}\begin{pmatrix}x\\y\en
   <li><strong>12 种欧拉角</strong>。三个轴位置各选一轴，但相邻两次不能用同一轴：$3\times2\times2=12$。其中 6 种三轴互异（Tait–Bryan，如 ZYX），6 种首尾同轴（真欧拉角，如 ZYZ）。同轴连用等于一次旋转，自由度不够三。</li>
   <li><strong>单位圆盘旋转不变</strong>。原语要用 $h^{-1}=R(-\theta)$：$f(R(-\theta)w)=\|R(-\theta)w\|^2-1=\|w\|^2-1$，因为旋转保长度。所以 $H$ 不变。</li>
   <li><strong>三根 12×2 的杆</strong>。用 (3.51)(3.52)：$a_1=a_2=10$（关节间距），$T_1=R(\theta_1)$，$T_2=\begin{pmatrix}R(\theta_2)&(10,0)^{\mathsf T}\\0&1\end{pmatrix}$，$T_3$ 同理。杆上任意点先写成体坐标（杆沿 $x$ 轴，宽 2，所以 $y\in[-1,1]$，$x\in[-1,11]$），再乘 $T_1T_2T_3$。(b) 末端 $(10,0)\in\mathcal A_3$ 回到原点，等价于三根长 10 的连杆首尾相接构成等边三角形：$\theta_2=\theta_3=\pm2\pi/3$（两种绕向），$\theta_1$ 任意。</li>
-  <li><strong>Fig 3.30 的链</strong>。$a_1=1,\ a_2=2$，点 $(4,0)$ 在 $\mathcal A_3$ 体坐标中是 $(1,0)$。$T_1T_2T_3(1,0,1)^{\mathsf T}$ 在 $(\pi/4,\pi/2,\pi/4)$ 处等于 $\big(-1-\tfrac{\sqrt2}{2},\ \tfrac{3\sqrt2}{2}\big)\approx(-1.707,\ 2.121)$。Lab 6 可以直接验证。</li>
+  <li><strong><a class="figref" href="#fig-3-30">Fig 3.30</a> 的链</strong>。$a_1=1,\ a_2=2$，点 $(4,0)$ 在 $\mathcal A_3$ 体坐标中是 $(1,0)$。$T_1T_2T_3(1,0,1)^{\mathsf T}$ 在 $(\pi/4,\pi/2,\pi/4)$ 处等于 $\big(-1-\tfrac{\sqrt2}{2},\ \tfrac{3\sqrt2}{2}\big)\approx(-1.707,\ 2.121)$。Lab 6 可以直接验证。</li>
   <li><strong>球关节 ≈ 三个零长转动关节</strong>。令三根短杆的转轴互相垂直，写出三个 $T_i$（$a\to0$），乘积的旋转部分趋向 $R_zR_yR_x$ 形式；对比 (3.42) 直接放一个 $3\times3$ 旋转矩阵。前者用 DH 统一处理，后者参数化更直接但要自己选旋转的参数化（又回到欧拉角 vs 四元数的问题）。</li>
   <li><strong>线接触、点接触的关节</strong>。线接触：沿线滑（1）、绕线转（1）、绕法线转（1）等组合；点接触：三个转动 + 两个滑动 + 滚动与滑动的区分。关键是把「允许的相对运动」数出来。</li>
   <li><strong>螺旋关节</strong>。沿 $x$ 轴转 $\theta$ 的同时前进 $d\theta/(2\pi)$：$T=\begin{pmatrix}1&0&0&d\theta/2\pi\\0&\cos\theta&-\sin\theta&0\\0&\sin\theta&\cos\theta&0\\0&0&0&1\end{pmatrix}$，只有 1 个自由度。半径 $r$ 决定螺纹上点的体坐标，不进矩阵。</li>
-  <li><strong>让例 3.6 的零构型长成 Fig 3.25 的样子</strong>。在每个 $T_i$ 的 $\theta_i$ 上加一个常数偏置 $\theta_i+\theta_i^{0}$，$\theta_i^0$ 由图中连杆方向算出；分叉点的 $\phi$ 也体现为这样的常数偏置。</li>
+  <li><strong>让例 3.6 的零构型长成 <a class="figref" href="#lab-tree">Fig 3.25</a> 的样子</strong>。在每个 $T_i$ 的 $\theta_i$ 上加一个常数偏置 $\theta_i+\theta_i^{0}$，$\theta_i^0$ 由图中连杆方向算出；分叉点的 $\phi$ 也体现为这样的常数偏置。</li>
   <li><strong>3D 剪切</strong>。$\begin{pmatrix}1&m_{12}&m_{13}\\0&1&m_{23}\\0&0&1\end{pmatrix}$，上三角、对角为 1，$\det=1$，体积不变。</li>
 </ol>
+<!-- bookfig 3.30 -->
+<figure class="bookfig" id="fig-3-30"><svg viewBox="0 0 600 390" role="img" aria-label="由杆 A1、圆环 A2、杆 A3 组成的链，A1 在原点处可以转动" xmlns="http://www.w3.org/2000/svg"><line class="bf-axis" x1="20" y1="188" x2="583.8" y2="188"/><polygon class="bf-head" points="588,188 581.9,191.5 581.9,184.5"/><line class="bf-axis" x1="64.8" y1="356" x2="64.8" y2="16.2"/><polygon class="bf-head" points="64.8,12 68.3,18.1 61.3,18.1"/><text class="bf-t bf-it" x="592" y="188" text-anchor="start" dominant-baseline="middle">x</text><text class="bf-t bf-it" x="64.8" y="4" text-anchor="middle" dominant-baseline="middle">y</text><polygon class="bf-sred" points="55.8,200.3 185.8,200.3 185.8,175.7 55.8,175.7"/><polygon class="bf-sred" points="391.8,200.3 521.8,200.3 521.8,175.7 391.8,175.7"/><path class="bf-sred" d="M414.24,188.0 A125.44000000000001,125.44000000000001 0 1 0 163.36,188.0 A125.44000000000001,125.44000000000001 0 1 0 414.24,188.0 Z M387.36,188.0 A98.55999999999999,98.55999999999999 0 1 1 190.24,188.0 A98.55999999999999,98.55999999999999 0 1 1 387.36,188.0 Z"/><circle class="bf-pt" cx="64.8" cy="188" r="4.2"/><text class="bf-t" x="64.8" y="172" text-anchor="middle" dominant-baseline="middle">(0,0)</text><circle class="bf-pt" cx="176.8" cy="188" r="4.2"/><text class="bf-t" x="176.8" y="172" text-anchor="middle" dominant-baseline="middle">(1,0)</text><circle class="bf-pt" cx="400.8" cy="188" r="4.2"/><text class="bf-t" x="400.8" y="172" text-anchor="middle" dominant-baseline="middle">(3,0)</text><circle class="bf-pt" cx="512.8" cy="188" r="4.2"/><text class="bf-t" x="512.8" y="172" text-anchor="middle" dominant-baseline="middle">(4,0)</text><text class="bf-t bf-it" x="120.8" y="160" text-anchor="middle" dominant-baseline="middle">A<tspan baseline-shift="sub" font-size="72%">1</tspan></text><text class="bf-t bf-it" x="288.8" y="44.6" text-anchor="middle" dominant-baseline="middle">A<tspan baseline-shift="sub" font-size="72%">2</tspan></text><text class="bf-t bf-it" x="456.8" y="160" text-anchor="middle" dominant-baseline="middle">A<tspan baseline-shift="sub" font-size="72%">3</tspan></text><text class="bf-tm" x="288.8" y="223.8" text-anchor="middle" dominant-baseline="middle">圆环：圆心 (2,0)，半径 1</text></svg><figcaption><b>图 3.30</b>（据原书重绘）：习题 8 的三连杆链：A<sub>1</sub> 在 (0,0) 处与世界相连、可以转动；A<sub>2</sub> 是刚性圆环；A<sub>3</sub> 是一根杆。图中是零位形。</figcaption></figure>
+<!-- /bookfig 3.30 -->
+
 <p>实现题 14–18（2D 连杆、分子球棍模型、Tinkertoy 编辑器、人体树、PUMA 模拟器）：本页的 Lab 6、9、10、8 分别是它们的最小可用版本，源码就在这个 HTML 文件里，可以当起点改。</p>
 </section>
 
