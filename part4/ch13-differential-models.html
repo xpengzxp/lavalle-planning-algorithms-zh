@@ -228,10 +228,10 @@
 <p>机器人学里最常见的一族例子来自必须沿着它指的方向滚动的轮子。大多数轮子不能侧滑，这就给滚动车辆加上了速度约束。结果，可用的动作通常比自由度少，这类系统称为<b>欠驱动 underactuated</b>。有趣的是，很多时候车辆能做出「绕过」约束的运动：例如汽车可以平行泊车到任何它能到的地方——就像四个轮子都能转向一样。这引出<b>非完整约束 nonholonomic constraints</b> 和<b>小时间局部可控 small-time local controllability</b> 这样的正式概念（15.4 节）。</p>
 
 <h4>简单车 simple car</h4>
-<p>最容易理解的例子之一是图 13.1 的<b>简单车</b>。谁都知道车不能横着开：后轮要滑而不是滚。这就是平行泊车难的原因。如果四个轮子都能同时朝向路边，泊车就很简单；泊车时那些复杂的操作，都源于滚动约束。</p>
-<p>车可以看作在平面上运动的刚体，所以 \(\mathcal{C} = \mathbb{R}^2\times\mathbb{S}^1\)，位形记作 \(q = (x,y,\theta)\)。车身坐标系的原点放在<b>后轴中心</b>，\(x\) 轴沿车的主轴。记 \(s\) 为车的（带符号的）速度<span class="fn">（书中脚注：带符号的速度有点不寻常——倒车时 \(s\) 为负。更准确的名字是「车身坐标系中 \(x\) 方向的速度」，但太啰嗦）</span>，\(\phi\) 为转向角（图 13.1 所示的轮子朝向下 \(\phi\) 为负），\(L\) 为前后轴的距离（轴距）。如果转向角固定为 \(\phi\)，车做圆周运动，后轴中心走过的圆半径为 \(\rho\)；\(\rho\) 由图中两条轴线的交点决定（两轴夹角为 \(|\phi|\)）。</p>
+<p>最容易理解的例子之一是<a class="figref" href="#fig-13-1">图 13.1</a> 的<b>简单车</b>。谁都知道车不能横着开：后轮要滑而不是滚。这就是平行泊车难的原因。如果四个轮子都能同时朝向路边，泊车就很简单；泊车时那些复杂的操作，都源于滚动约束。</p>
+<p>车可以看作在平面上运动的刚体，所以 \(\mathcal{C} = \mathbb{R}^2\times\mathbb{S}^1\)，位形记作 \(q = (x,y,\theta)\)。车身坐标系的原点放在<b>后轴中心</b>，\(x\) 轴沿车的主轴。记 \(s\) 为车的（带符号的）速度<span class="fn">（书中脚注：带符号的速度有点不寻常——倒车时 \(s\) 为负。更准确的名字是「车身坐标系中 \(x\) 方向的速度」，但太啰嗦）</span>，\(\phi\) 为转向角（<a class="figref" href="#fig-13-1">图 13.1</a> 所示的轮子朝向下 \(\phi\) 为负），\(L\) 为前后轴的距离（轴距）。如果转向角固定为 \(\phi\)，车做圆周运动，后轴中心走过的圆半径为 \(\rho\)；\(\rho\) 由图中两条轴线的交点决定（两轴夹角为 \(|\phi|\)）。</p>
 
-<svg class="fig" viewBox="0 0 400 310" role="img" aria-label="图 13.1 的重画：简单车的参数">
+<svg id="fig-13-1" class="fig" viewBox="0 0 400 310" role="img" aria-label="图 13.1 的重画：简单车的参数">
   <defs><marker id="f131a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
   <line x1="22" y1="268" x2="100" y2="268" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#f131a)"/>
   <line x1="22" y1="268" x2="81.8" y2="217.8" stroke="var(--accent)" stroke-width="1.2" marker-end="url(#f131a)"/>
@@ -259,20 +259,20 @@
   <path d="M 92 194 Q 120 192 135 175" fill="none" stroke="var(--accent)" stroke-width="1" marker-end="url(#f131a)"/>
   <text x="250" y="292" font-size="11.5" fill="var(--ok)">转弯中心</text>
 </svg>
-<p class="small muted" style="text-align:center">图 13.1 的重画：简单车有三个自由度，但任何位形处的速度空间只有二维。原点 = 后轴中心；左下角是车身朝向 θ（相对 x 轴）；橙色是前轮（转向角 φ，此处为右转，φ &lt; 0）；两条虚线是后轴与前轴的延长线，交于转弯中心。</p>
+<p class="small muted" style="text-align:center"><a class="figref" href="#fig-13-1">图 13.1</a> 的重画：简单车有三个自由度，但任何位形处的速度空间只有二维。原点 = 后轴中心；左下角是车身朝向 θ（相对 x 轴）；橙色是前轮（转向角 φ，此处为右转，φ &lt; 0）；两条虚线是后轴与前轴的延长线，交于转弯中心。</p>
 
 <p>接下来要把车的运动写成</p>
 <div class="eq">$$\dot x = f_1(x,y,\theta,s,\phi),\qquad \dot y = f_2(x,y,\theta,s,\phi),\qquad \dot\theta = f_3(x,y,\theta,s,\phi). \tag{13.11}$$</div>
 <p>在很短的时间 \(\Delta t\) 内，车必须大致沿后轮的指向运动。令 \(\Delta t\to 0\)，就得到 \(dy/dx = \tan\theta\)。由 \(dy/dx = \dot y/\dot x\)、\(\tan\theta = \sin\theta/\cos\theta\)，这个条件可以写成 Pfaffian 约束（回忆 (13.5)）：</p>
 <div class="eq">$$-\dot x\sin\theta + \dot y\cos\theta = 0. \tag{13.12}$$</div>
 <p>\(\dot x = \cos\theta\)、\(\dot y = \sin\theta\) 满足它；任何标量倍数也满足，缩放因子正对应车的速度 \(s\)。于是前两个分量是 \(\dot x = s\cos\theta\)、\(\dot y = s\sin\theta\)。</p>
-<p>再推 \(\dot\theta\)。记 \(w\) 为车走过的路程（速度的积分）。如图 13.1，\(\rho\) 是转向角固定时后轴中心走的圆半径，\(dw = \rho\,d\theta\)。由三角关系 \(\rho = L/\tan\phi\)，于是</p>
+<p>再推 \(\dot\theta\)。记 \(w\) 为车走过的路程（速度的积分）。如<a class="figref" href="#fig-13-1">图 13.1</a>，\(\rho\) 是转向角固定时后轴中心走的圆半径，\(dw = \rho\,d\theta\)。由三角关系 \(\rho = L/\tan\phi\)，于是</p>
 <div class="eq">$$d\theta = \frac{\tan\phi}{L}\,dw. \tag{13.13}$$</div>
 <p>两边除以 \(dt\)、利用 \(\dot w = s\)：</p>
 <div class="eq">$$\dot\theta = \frac{s}{L}\tan\phi. \tag{13.14}$$</div>
 <p>到这里车的运动已经建好模，但还没指定动作。设速度 \(s\) 与转向角 \(\phi\) 分别由动作变量 \(u_s\)、\(u_\phi\) 直接设定（约定：动作变量记作 \(u\)、下标是原来的变量名，这样在转移方程里一眼就能认出动作）。动作向量 \(u = (u_s,u_\phi)\)，简单车的位形转移方程是</p>
 <div class="eq">$$\dot x = u_s\cos\theta,\qquad \dot y = u_s\sin\theta,\qquad \dot\theta = \frac{u_s}{L}\tan u_\phi. \tag{13.15}$$</div>
-<p>还要指定 \(U\)。先假设 \(u_s\in\mathbb{R}\) 任意。转向角呢？区间 \([-\pi/2, \pi/2]\) 已经够了，其它值都等价于这个区间里的某个值。\(\pm\pi/2\) 有问题：推导 \(\dot x, \dot y\) 时假设车沿后轮方向运动。想象坐在三轮车上，把前轮转到与后轮垂直（\(u_\phi = \pi/2\)）再蹬：三轮车会<b>原地转圈</b>，\(\dot x = \dot y = 0\)，因为后轴中心不平移。普通汽车不允许这样：后驱车大概会把前轮拖着在路面上滑；前驱车试图这样做时应该像三轮车一样，但前轮转到 \(\phi = \pi/2\) 会撞上前轴。所以简单车应该有最大转向角 \(\phi_{max} &lt; \pi/2\)，要求 \(|\phi|\le\phi_{max}\)。从图 13.1 可以看出，最大转向角意味着<b>最小转弯半径</b> \(\rho_{min}\)；三轮车 \(\rho_{min} = 0\)。想在一条窄路上掉头、而车的转弯半径太大，你大概也遇到过。</p>
+<p>还要指定 \(U\)。先假设 \(u_s\in\mathbb{R}\) 任意。转向角呢？区间 \([-\pi/2, \pi/2]\) 已经够了，其它值都等价于这个区间里的某个值。\(\pm\pi/2\) 有问题：推导 \(\dot x, \dot y\) 时假设车沿后轮方向运动。想象坐在三轮车上，把前轮转到与后轮垂直（\(u_\phi = \pi/2\)）再蹬：三轮车会<b>原地转圈</b>，\(\dot x = \dot y = 0\)，因为后轴中心不平移。普通汽车不允许这样：后驱车大概会把前轮拖着在路面上滑；前驱车试图这样做时应该像三轮车一样，但前轮转到 \(\phi = \pi/2\) 会撞上前轴。所以简单车应该有最大转向角 \(\phi_{max} &lt; \pi/2\)，要求 \(|\phi|\le\phi_{max}\)。从<a class="figref" href="#fig-13-1">图 13.1</a> 可以看出，最大转向角意味着<b>最小转弯半径</b> \(\rho_{min}\)；三轮车 \(\rho_{min} = 0\)。想在一条窄路上掉头、而车的转弯半径太大，你大概也遇到过。</p>
 <p>再说速度 \(u_s\)。平地上真实车辆有最高速度，而且行为随速度变化很大：例如以最小转弯半径转弯时不应该开到 140 km/h。最大转向角似乎应随速度增大而减小——这进入了动力学的范畴，要等 13.2 节引入相空间后才能处理（之后 13.2.4、13.3.3 节会给出带动力学的车模型）。</p>
 <p>前面隐含地假设车开得足够慢，可以安全地忽略动力学而不影响可达的位形。可以加上 \(|u_s|\le 1\) 这样的界，甚至限制 \(u_s\in\{-1,0,1\}\)，都不破坏可达性。但要小心 \(0\le u_s\le 1\) 这样的界：车不能倒车了！这显然影响可达位形——想象车头对着墙、又不能倒车，只能撞上去。基于这些考虑，有几种有趣的变体：</p>
 <div class="table-wrap">
@@ -284,10 +284,14 @@
   <tr><td>Dubins 车</td><td>\(u_s\in\{0,1\}\)</td><td>去掉倒车。最短路径和 Reeds–Shepp 车很不一样，见 15.3 节。</td></tr>
 </table>
 </div>
-<p>1.2 节图 1.12a 的车比 Dubins 车还受限：它还只能左转。</p>
+<p>1.2 节<a class="figref" href="#fig-1-12">图 1.12a</a> 的车比 Dubins 车还受限：它还只能左转。</p>
+<!-- bookfig 1.12 -->
+<figure class="bookfig" id="fig-1-12"><div class="bf-photo"><p>原书这张图有两幅：(a) 一张俯视的规划结果，方形场地里散落着障碍，一辆只能前进、而且只能左转的车走出一条由许多左转圆圈连起来的黄色路径，背景里是规划算法生长出的红、蓝搜索树；(b) 一张照片：为把空客 A380 的部件运过法国村镇而专门设计的超长卡车，有 20 根转向轴，旁边站着非完整规划的先驱 Jean-Paul Laumond。</p><a href="https://lavalle.pl/planning/par1.pdf#page=8" target="_blank" rel="noopener">在原书 PDF 里看这张图（par1.pdf 第 8 页）↗</a></div><figcaption><b>图 1.12</b>（原书照片，未重绘）：(a) 和微分约束玩一玩：一辆只能前进、只能左转的车也能绕开障碍到达目标，这对规划算法来说很容易；(b) Kineo CAM 为运送 A380 部件的巨型卡车开发了非完整规划软件，要满足 20 根转向轴带来的微分约束。<span class="bf-note">（第 1 章的图，放在这里方便对照）</span></figcaption></figure>
+<!-- /bookfig 1.12 -->
+
 <p>简单车的基本可控性问题已经研究得很透彻（15.4 节），这里先建立直觉，帮助理解第 14 章的规划算法。简单车是<b>非完整的 nonholonomic</b>：它的微分约束不能完全积分掉，所以车的位形<b>不</b>被限制在 \(\mathcal{C}\) 的一个低维子空间里。Reeds–Shepp 车可以在任意小的停车位里调整位置，只要留有一点点间隙——这个性质叫<b>小时间局部可控 small-time local controllability</b>（15.1.3 节）。Dubins 车是非完整的，但不具备这个性质：想象一下不能倒车的平行泊车。不过在无限大、没有障碍的停车场里，Dubins 车能到达任何位形。</p>
 
-<div class="widget wide" data-widget="simple-car"></div>
+<div class="widget wide" data-widget="simple-car" id="w-simple-car"></div>
 <div class="box intuition"><div class="box-title">试一试</div><ul>
   <li>选「三轮车」，把 u_φ 拖到 ±89°，按住「前进」：后轴中心几乎不动，车原地转——这就是 ρmin = 0。换回「简单车」，绿色转弯圆的半径不会小于 ρmin。</li>
   <li>（补充）选「Reeds–Shepp 车」，把摆动角 α 调小再点「向右平移一个车宽」：粉色框是整个动作所需的空间，α 越小框越窄，重复次数越多——停车位再窄也能挪过去，这就是小时间局部可控的直觉（参考代码第 3 项）。</li>
@@ -295,30 +299,38 @@
 </ul></div>
 
 <h4>差速驱动 differential drive</h4>
-<p>大多数室内移动机器人不像汽车那样运动。图 13.2a 的移动机器人平台是室内机器人最流行的驱动方式的一个例子：两个主轮各接一个电机，第三个轮子（万向轮）放在后面被动滚动，防止机器人翻倒。为差速驱动的约束建立一个简单模型只需要两个参数：两轮间距 \(L\) 和轮半径 \(r\)（图 13.2b）。动作向量 \(u = (u_r, u_l)\) 直接给出两个轮子的角速度（例如弧度每秒）。</p>
-<p>看不同的动作下机器人怎么动（图 13.3）。若 \(u_l = u_r &gt; 0\)，机器人朝轮子指的方向前进，速度正比于 \(r\)：一般地，若 \(u_l = u_r\)，时长 \(t\) 内走过的距离是 \(rtu_l\)（\(tu_l\) 是轮子转过的总角度）。若 \(u_l = -u_r \ne 0\)，两个轮子反向转，机器人原地转动<span class="fn">（原书说此时顺时针转；按 (13.16)，方向取决于 \(u_r\) 的符号：\(u_r &gt; 0\) 时逆时针）</span>。这启发我们把机体坐标系原点放在两轮轴的中点：这样两轮同速反向时没有平移。由这些观察，位形转移方程是</p>
+<p>大多数室内移动机器人不像汽车那样运动。<a class="figref" href="#fig-13-2">图 13.2a</a> 的移动机器人平台是室内机器人最流行的驱动方式的一个例子：两个主轮各接一个电机，第三个轮子（万向轮）放在后面被动滚动，防止机器人翻倒。为差速驱动的约束建立一个简单模型只需要两个参数：两轮间距 \(L\) 和轮半径 \(r\)（<a class="figref" href="#fig-13-2">图 13.2b</a>）。动作向量 \(u = (u_r, u_l)\) 直接给出两个轮子的角速度（例如弧度每秒）。</p>
+<!-- bookfig 13.2 -->
+<figure class="bookfig" id="fig-13-2" style="max-width:345px"><svg viewBox="0 0 300 250" role="img" aria-label="差速驱动机器人的参数：两轮间距 L、轮半径 r，坐标原点在两轮轴的中点" xmlns="http://www.w3.org/2000/svg"><polygon class="bf-sblue" points="118,68 178,68 178,192 118,192 88,155 88,105"/><rect class="bf-fblue" x="120" y="52" width="60" height="8"/><rect class="bf-fblue" x="120" y="200" width="60" height="8"/><rect class="bf-box" x="146" y="60" width="8" height="8"/><rect class="bf-box" x="146" y="192" width="8" height="8"/><line class="bf-ln" x1="150" y1="130" x2="257.2" y2="130"/><polygon class="bf-head" points="262,130 255.1,134 255.1,126"/><text class="bf-t bf-it" x="272" y="134" text-anchor="middle" dominant-baseline="middle">x</text><line class="bf-ln" x1="150" y1="205" x2="150" y2="22.8"/><polygon class="bf-head" points="150,18 154,24.9 146,24.9"/><text class="bf-t bf-it" x="162" y="20" text-anchor="middle" dominant-baseline="middle">y</text><circle class="bf-pt" cx="150" cy="130" r="3"/><line class="bf-dash" x1="182" y1="56" x2="232" y2="56"/><line class="bf-dash" x1="182" y1="204" x2="232" y2="204"/><line class="bf-ln" x1="225" y1="60.2" x2="225" y2="199.8"/><polygon class="bf-head" points="225,204 221.5,197.9 228.5,197.9"/><polygon class="bf-head" points="225,56 228.5,62.1 221.5,62.1"/><text class="bf-t bf-it" x="236" y="100" text-anchor="middle" dominant-baseline="middle">L</text><line class="bf-dash" x1="150" y1="210" x2="150" y2="236"/><line class="bf-dash" x1="180" y1="210" x2="180" y2="236"/><line class="bf-ln" x1="153.6" y1="232" x2="176.4" y2="232"/><polygon class="bf-head" points="180,232 174.8,235 174.8,229"/><polygon class="bf-head" points="150,232 155.2,229 155.2,235"/><text class="bf-t bf-it" x="165" y="248" text-anchor="middle" dominant-baseline="middle">r</text></svg><figcaption><b>图 13.2</b>（据原书重绘）：(b) 一般差速驱动机器人的参数：两个主轮的间距 L、轮半径 r；坐标原点放在两轮轴的中点。原书的 (a) 是 Pioneer 3-DX8 机器人的照片（<a href="https://lavalle.pl/planning/ch13.pdf#page=8" target="_blank" rel="noopener">在原书 PDF 第 8 页看</a>）：除了两个驱动轮，后部中间还有一个万向轮（像办公椅底下的那种），防止机器人翻倒。</figcaption></figure>
+<!-- /bookfig 13.2 -->
+
+<p>看不同的动作下机器人怎么动（<a class="figref" href="#w-diff-drive">图 13.3</a>）。若 \(u_l = u_r &gt; 0\)，机器人朝轮子指的方向前进，速度正比于 \(r\)：一般地，若 \(u_l = u_r\)，时长 \(t\) 内走过的距离是 \(rtu_l\)（\(tu_l\) 是轮子转过的总角度）。若 \(u_l = -u_r \ne 0\)，两个轮子反向转，机器人原地转动<span class="fn">（原书说此时顺时针转；按 (13.16)，方向取决于 \(u_r\) 的符号：\(u_r &gt; 0\) 时逆时针）</span>。这启发我们把机体坐标系原点放在两轮轴的中点：这样两轮同速反向时没有平移。由这些观察，位形转移方程是</p>
 <div class="eq">$$\dot x = \frac r2(u_l+u_r)\cos\theta,\qquad \dot y = \frac r2(u_l+u_r)\sin\theta,\qquad \dot\theta = \frac rL(u_r-u_l). \tag{13.16}$$</div>
 <p>平移部分和简单车一样含 \(\cos\theta\)、\(\sin\theta\)，因为差速驱动也沿驱动轮的指向运动。平移速度取决于两轮角速度的<b>平均</b>：一个轮子不动、另一个转时，平移速度只有两轮同速时的一半。转速 \(\dot\theta\) 正比于两轮角速度之差，随轮半径线性增大，随两轮间距线性减小。</p>
 <p>有时换一组动作更方便。令 \(u_\omega = (u_r+u_l)/2\)、\(u_\psi = u_r - u_l\)，可以把 \(u_\omega\) 理解为「平移」、\(u_\psi\) 理解为「转动」的动作。于是</p>
 <div class="eq">$$\dot x = ru_\omega\cos\theta,\qquad \dot y = ru_\omega\sin\theta,\qquad \dot\theta = \frac rL u_\psi. \tag{13.17}$$</div>
 <p>这个形式很像简单车的 (13.15)（试着令 \(u_\psi = \tan u_\phi\)、\(u_s = ru_\omega\)）。差速驱动能轻松模拟简单车。区别是：差速驱动的转速可以独立于平移速度设定；简单车的 \(\dot\theta\) 表达式里出现了速度 \(u_s\)，转速依赖于平移速度。</p>
-<p>回到 Reeds–Shepp 车和 Dubins 车的最短路问题。对差速驱动，这个问题很无趣：差速驱动能让轴中心沿平面上<b>任何</b>连续路径运动。如图 13.4，它可以这样连接任意两个位形：1）原地转向目标位置（不平移）；2）平移到目标位置；3）原地转到目标朝向（同样不平移）。轴中心走过的总路程永远是两点间的欧氏距离。这个奇怪的效果来自坐标原点的选取——转动看起来是免费的。修正方法是优化轮子转过的总角度，或在速度固定时优化所需时间 [11]。设 \(u_r, u_l\in\{-1,0,1\}\)，两位形之间的最短时间问题很有意思，15.3 节会讲；它恰当地考虑了转动的代价，尽管转动不产生平移。</p>
+<p>回到 Reeds–Shepp 车和 Dubins 车的最短路问题。对差速驱动，这个问题很无趣：差速驱动能让轴中心沿平面上<b>任何</b>连续路径运动。如<a class="figref" href="#w-diff-drive">图 13.4</a>，它可以这样连接任意两个位形：1）原地转向目标位置（不平移）；2）平移到目标位置；3）原地转到目标朝向（同样不平移）。轴中心走过的总路程永远是两点间的欧氏距离。这个奇怪的效果来自坐标原点的选取——转动看起来是免费的。修正方法是优化轮子转过的总角度，或在速度固定时优化所需时间 [11]。设 \(u_r, u_l\in\{-1,0,1\}\)，两位形之间的最短时间问题很有意思，15.3 节会讲；它恰当地考虑了转动的代价，尽管转动不产生平移。</p>
 
 <h4>简单独轮车 simple unicycle</h4>
-<p>看图 13.5 的独轮车模型。忽略平衡问题，有两个动作变量：骑车人能设定蹬踏速度，以及轮子相对 \(z\) 轴的朝向。记 \(\sigma\) 为蹬踏角速度，\(r\) 为轮半径，则独轮车速度 \(s = r\sigma\)。这里速度直接由动作 \(u_s\) 设定（也可以把蹬踏速度作为动作 \(u_\sigma\)，再由 \(s = ru_\sigma\) 得到速度）。令 \(\omega\) 为独轮车在 \(xy\) 平面内朝向的角速度（于是 \(\omega = \dot\theta\)），由动作 \(u_\omega\) 直接设定。位形转移方程是</p>
+<p>看<a class="figref" href="#fig-13-5">图 13.5</a> 的独轮车模型。忽略平衡问题，有两个动作变量：骑车人能设定蹬踏速度，以及轮子相对 \(z\) 轴的朝向。记 \(\sigma\) 为蹬踏角速度，\(r\) 为轮半径，则独轮车速度 \(s = r\sigma\)。这里速度直接由动作 \(u_s\) 设定（也可以把蹬踏速度作为动作 \(u_\sigma\)，再由 \(s = ru_\sigma\) 得到速度）。令 \(\omega\) 为独轮车在 \(xy\) 平面内朝向的角速度（于是 \(\omega = \dot\theta\)），由动作 \(u_\omega\) 直接设定。位形转移方程是</p>
+<!-- bookfig 13.5 -->
+<figure class="bookfig" id="fig-13-5" style="max-width:345px"><svg viewBox="0 0 300 230" role="img" aria-label="俯视的独轮车：动作 u_ω 改变轮子的朝向 θ" xmlns="http://www.w3.org/2000/svg"><line class="bf-ln" x1="120" y1="140" x2="270.2" y2="140"/><polygon class="bf-head" points="275,140 268.1,144 268.1,136"/><text class="bf-t bf-it" x="285" y="144" text-anchor="middle" dominant-baseline="middle">x</text><line class="bf-ln" x1="120" y1="140" x2="120" y2="18.8"/><polygon class="bf-head" points="120,14 124,20.9 116,20.9"/><text class="bf-t bf-it" x="132" y="16" text-anchor="middle" dominant-baseline="middle">y</text><polyline class="bf-ln bf-blue" points="157.5,75 82.5,205"style="stroke-width:8;stroke-linecap:butt"/><line class="bf-dash" x1="157.5" y1="75" x2="174" y2="46.5"/><path class="bf-ln" d="M162.0,140.0 A42,42 0 0 0 141.0,103.6"/><polygon class="bf-head" points="141,103.6 148,104 144.2,109.9"/><text class="bf-t bf-it" x="168.5" y="116" text-anchor="middle" dominant-baseline="middle">θ</text><line class="bf-thin" x1="120" y1="140" x2="98.3" y2="127.5"/><line class="bf-thin" x1="157.5" y1="75" x2="135.8" y2="62.5"/><line class="bf-ln" x1="104.8" y1="126.4" x2="138.1" y2="68.7"/><polygon class="bf-head" points="140.2,65 140.2,72 134.1,68.5"/><polygon class="bf-head" points="102.7,130 102.7,123 108.7,126.5"/><text class="bf-t bf-it" x="113.6" y="97" text-anchor="middle" dominant-baseline="middle">r</text></svg><figcaption><b>图 13.5</b>（据原书重绘）：从上往下看独轮车：动作 u<sub>ω</sub> 改变轮子的朝向 θ，r 是轮半径。</figcaption></figure>
+<!-- /bookfig 13.5 -->
+
 <div class="eq">$$\dot x = u_s\cos\theta,\qquad \dot y = u_s\sin\theta,\qquad \dot\theta = u_\omega. \tag{13.18}$$</div>
 <p>这正是 \(L = 1\) 且 \(u_s = ru_\sigma\) 的差速驱动 (13.17)。所以差速驱动能模拟独轮车——这看起来奇怪，但因为这些模型都不考虑动力学，所以成立。独轮车也能模拟简单车，所以三轮车和独轮车模型很相似。</p>
 
-<div class="widget wide" data-widget="diff-drive"></div>
+<div class="widget wide" data-widget="diff-drive" id="w-diff-drive"></div>
 <div class="box intuition"><div class="box-title">试一试</div><ul>
   <li>点「左轮不动」再运行：机器人绕左轮转，统计栏的轴中心速度正好是「纯平移」时的一半；绿点是瞬时转动中心，离轴中心 R = (L/2)(u_r+u_l)/(u_r−u_l)（参考代码第 4 项）。</li>
   <li>切到 (13.17) 或 (13.18)：滑块换成平移 / 转动两个量，驱动的仍是同一个机器人——三种写法只是同一组动作的不同参数化。</li>
-  <li>切到「图 13.4」，把粉色目标拖到任意位置再运行：轴中心路程恰好等于欧氏距离，两次原地转在「路程」里不花代价。</li>
+  <li>切到「<a class="figref" href="#w-diff-drive">图 13.4</a>」，把粉色目标拖到任意位置再运行：轴中心路程恰好等于欧氏距离，两次原地转在「路程」里不花代价。</li>
 </ul></div>
 
 <h4>拉拖车的车 a car pulling trailers</h4>
 <p>简单车一个有趣的扩展是挂上一节或多节拖车。你可能在机场见过一串行李车。这类模型的约束有很多微妙之处：方程的形式对拖车挂接点的位置、对机体坐标系的选取都非常敏感。可以用 3.3 节的表达式表示运动学，但这可能让约束的分析变复杂；找到简洁的约束表达式多少是门艺术。这里的模型改编自 [57]（原模型的转向角是连续的）。</p>
-<p>考虑拉着 \(k\) 节拖车的简单车（图 13.6）。每节拖车挂在前一个车体后轴的中点上。重要的新参数是<b>挂接长度 hitch length</b> \(d_i\)：第 \(i\) 节拖车后轴中点到它挂在前一车体上的挂接点的距离。车本身给 \(\mathcal{C}\) 贡献 \(\mathbb{R}^2\times\mathbb{S}^1\)，每节拖车贡献一个 \(\mathbb{S}^1\)，所以 \(\mathcal{C}\) 的维数是 \(k + 3\)。记 \(\theta_i\) 为第 \(i\) 节拖车在世界坐标系中的朝向（\(\theta_0\) 是车本身）。位形转移方程是</p>
+<p>考虑拉着 \(k\) 节拖车的简单车（<a class="figref" href="#w-trailers">图 13.6</a>）。每节拖车挂在前一个车体后轴的中点上。重要的新参数是<b>挂接长度 hitch length</b> \(d_i\)：第 \(i\) 节拖车后轴中点到它挂在前一车体上的挂接点的距离。车本身给 \(\mathcal{C}\) 贡献 \(\mathbb{R}^2\times\mathbb{S}^1\)，每节拖车贡献一个 \(\mathbb{S}^1\)，所以 \(\mathcal{C}\) 的维数是 \(k + 3\)。记 \(\theta_i\) 为第 \(i\) 节拖车在世界坐标系中的朝向（\(\theta_0\) 是车本身）。位形转移方程是</p>
 <div class="eq">$$\begin{aligned}
 \dot x &= s\cos\theta_0, \qquad \dot y = s\sin\theta_0, \qquad \dot\theta_0 = \frac sL\tan\phi,\\
 \dot\theta_1 &= \frac{s}{d_1}\sin(\theta_0-\theta_1),\\
@@ -330,7 +342,7 @@
 <p class="small">（补充：连乘积 \(s\prod_{j=1}^{i-1}\cos(\theta_{j-1}-\theta_j)\) 正是第 \(i-1\) 节车体后轴中点的前进速度——每经过一个挂接点，速度只有沿下一节拖车方向的分量 \(\cos(\theta_{j-1}-\theta_j)\) 传下去。参考代码第 5 项沿一条 6 秒的轨迹核对过：按 (13.19) 积分，每节拖车的轮子都不侧滑。）</p>
 <p>一个有趣的变体是让拖车的轮子也能转向。对单节拖车，这得到类似<b>消防车 firetruck</b> 的模型 [20]。</p>
 
-<div class="widget wide" data-widget="trailers"></div>
+<div class="widget wide" data-widget="trailers" id="w-trailers"></div>
 <div class="box intuition"><div class="box-title">试一试</div><ul>
   <li>k = 3，先打一点方向前进，再回正：拖车们自动排成一列，夹角趋于 0。</li>
   <li>点「倒车演示」：只打 3° 方向，倒着走几秒后夹角就越来越大，拖车变红（夹角超过 90°，折刀 jackknife）。倒车时拖车的角度动力学是不稳定的——拖车越多越难控制。</li>
@@ -341,11 +353,11 @@
 <p>前面的微分模型来自在平面上滚动的轮子。考虑物体之间的其它接触方式，可以有很多推广；在机器人学里，很多有趣的微分模型出现在<b>操作 manipulation</b> 中。本节简要介绍 C-space 上速度约束的其它例子。仍然忽略动力学。这类模型有时称为<b>准静态 quasi-static</b> 的：运动虽然发生了，模型的某些方面却把物体当作静止的。速度足够慢时这类模型往往很真实。</p>
 
 <h4>推箱子</h4>
-<p>设想用差速驱动机器人在地面上推一个箱子（图 13.7a）。箱子是凸多边形，它的一条边贴着机器人的前面。箱子与地面、箱子与机器人之间都有摩擦接触。设机器人移动得足够慢，动力学可以忽略；箱子只有在机器人动时才动——不允许把箱子「踢」过房间。<b>稳定推动 stable pushing</b> [2, 49, 52] 指机器人推着箱子运动，箱子就像焊在机器人上一样。</p>
-<p>机器人推箱子时，箱子可能滑走或转走（图 13.7b、c）；这些情形不算稳定推动，视为非法。机器人能做哪些运动？从差速驱动的位形转移方程 (13.17) 出发，再确定要给 \(U\) 加哪些约束来保持稳定推动。显然只能前进：一倒车机器人就和箱子分开了。所以 \(s\) 必须为正（为了符合准静态模型，\(s\) 还要足够小）。转速 \(\psi\) 的约束取决于摩擦模型（例如 Coulomb）、箱子形状以及推的是哪条边，细节见 [49, 52]。结果是一个区间 \([a,b]\subseteq[-\pi/2,\pi/2]\)，\(a &lt; 0\)、\(b &gt; 0\)，要求 \(\psi\in[a,b]\)。这组约束得到的运动模型和 Dubins 车很像，主要区别是左右两个方向的最大「转向」可以不同。</p>
+<p>设想用差速驱动机器人在地面上推一个箱子（<a class="figref" href="#w-push-box">图 13.7a</a>）。箱子是凸多边形，它的一条边贴着机器人的前面。箱子与地面、箱子与机器人之间都有摩擦接触。设机器人移动得足够慢，动力学可以忽略；箱子只有在机器人动时才动——不允许把箱子「踢」过房间。<b>稳定推动 stable pushing</b> [2, 49, 52] 指机器人推着箱子运动，箱子就像焊在机器人上一样。</p>
+<p>机器人推箱子时，箱子可能滑走或转走（<a class="figref" href="#w-push-box">图 13.7b</a>、c）；这些情形不算稳定推动，视为非法。机器人能做哪些运动？从差速驱动的位形转移方程 (13.17) 出发，再确定要给 \(U\) 加哪些约束来保持稳定推动。显然只能前进：一倒车机器人就和箱子分开了。所以 \(s\) 必须为正（为了符合准静态模型，\(s\) 还要足够小）。转速 \(\psi\) 的约束取决于摩擦模型（例如 Coulomb）、箱子形状以及推的是哪条边，细节见 [49, 52]。结果是一个区间 \([a,b]\subseteq[-\pi/2,\pi/2]\)，\(a &lt; 0\)、\(b &gt; 0\)，要求 \(\psi\in[a,b]\)。这组约束得到的运动模型和 Dubins 车很像，主要区别是左右两个方向的最大「转向」可以不同。</p>
 <p>要把它用于规划，C-space 似乎应该是 \(\mathbb{R}^2\times\mathbb{S}^1\times\mathbb{R}^2\times\mathbb{S}^1\)，因为有两个刚体。可以用 7.3.2 节的操作规划框架得到一个混合系统和操作图，表达机器人与箱子接触或不接触的各种方式。例如机器人可以沿几条边之一推箱子；如果卡住了，可以换一条边，把箱子往新的方向推。</p>
 
-<div class="widget wide" data-widget="push-box"></div>
+<div class="widget wide" data-widget="push-box" id="w-push-box"></div>
 <div class="box intuition"><div class="box-title">试一试</div><ul>
   <li>保持 ψ = 0 点「推」：箱子跟着走。推的过程中慢慢把 ψ 拖到 a 与 b 之间的任意值，都能稳定推动。</li>
   <li>把 ψ 拖出 [a, b]：箱子立刻脱离（红色）。两个绿圈是左、右两侧能转的最急的圈——它们的半径 s/b 与 s/|a| 不一样，这就是「不对称的 Dubins 车」。</li>
@@ -584,7 +596,7 @@
 <div class="eq">$$F = \sum f \tag{13.55}$$</div>
 <p>给出这一组力的<b>合力 resultant force</b>：单个力 \(F\) 对质点的作用等价于这组力的合作用，于是牛顿第二定律可以写成 \(F = m\ddot q\)。下面两个例子说明一组力（其中一些对应动作）产生的状态转移方程。</p>
 
-<p><b>例 13.7（月球着陆器 lunar lander）</b>：用质点的 Newton–Euler 模型构造一个 \(X = \mathbb{R}^4\) 的例子。把月球着陆器建模成 2D 世界中质量为 \(m\) 的质点（图 13.8）。它不能转动，所以 \(\mathcal{C} = \mathbb{R}^2\)。着陆器左、右、底部有三个推进器，作用在着陆器上的力如图 13.8。每个推进器的开关是二值的：各有一个二值动作变量，1 表示点火、0 表示关闭。左右两个侧向推进器点火时分别提供大小为 \(f_l\)、\(f_r\) 的力（注意左推进器把着陆器向右推，反之亦然）。装在底部的向上推进器点火时提供大小为 \(f_u\) 的力。记 \(g\) 为重力加速度常数（月球上约为 1.622 m/s²）。</p>
+<p><b>例 13.7（月球着陆器 lunar lander）</b>：用质点的 Newton–Euler 模型构造一个 \(X = \mathbb{R}^4\) 的例子。把月球着陆器建模成 2D 世界中质量为 \(m\) 的质点（<a class="figref" href="#w-lunar-lander">图 13.8</a>）。它不能转动，所以 \(\mathcal{C} = \mathbb{R}^2\)。着陆器左、右、底部有三个推进器，作用在着陆器上的力如<a class="figref" href="#w-lunar-lander">图 13.8</a>。每个推进器的开关是二值的：各有一个二值动作变量，1 表示点火、0 表示关闭。左右两个侧向推进器点火时分别提供大小为 \(f_l\)、\(f_r\) 的力（注意左推进器把着陆器向右推，反之亦然）。装在底部的向上推进器点火时提供大小为 \(f_u\) 的力。记 \(g\) 为重力加速度常数（月球上约为 1.622 m/s²）。</p>
 <p>由 (13.55) 和牛顿第二定律 \(F = m\ddot q\)，水平方向为</p>
 <div class="eq">$$m\ddot q_1 = u_lf_l - u_rf_r, \tag{13.56}$$</div>
 <p>竖直方向为</p>
@@ -597,7 +609,7 @@
 <div class="eq">$$\dot x_1 = x_3,\qquad \dot x_2 = x_4,\qquad \dot x_3 = \frac1m(u_lf_l - u_rf_r),\qquad \dot x_4 = \frac{u_uf_u}{m} - g, \tag{13.60}$$</div>
 <p>这正是所需的 \(\dot x = f(x,u)\) 形式<span class="fn">（原书 (13.60) 第三式印作 \(\frac{f_s}{m}(u_lf_l - u_rf_r)\)，多了一个 \(f_s\)，与 (13.58) 不符，见脚注 <a href="#fn-3" id="fn-3-ref">3</a>）</span>。动作空间 \(U\) 有八个元素，表示三个推进器各自开或关；每个动作向量形如 \((u_l,u_r,u_u)\)，各分量为 0 或 1。</p>
 
-<div class="widget wide" data-widget="lunar-lander"></div>
+<div class="widget wide" data-widget="lunar-lander" id="w-lunar-lander"></div>
 <div class="box intuition"><div class="box-title">试一试</div><ul>
   <li>什么都不按：着陆器沿抛物线掉下去（\(\dot x_3 = 0\)、\(\dot x_4 = -g\)）。按住「↑」：竖直加速度变成 f_u/m − g ≈ +1.18，比重力只大一点——想刹住要提前很久。</li>
   <li>试着落到粉色着陆台上，触地速度要小于 0.6 m/s。你会发现最难的是「预判」：动量让你无法在最后一刻停下——这就是相空间里的漂移。</li>
@@ -605,7 +617,11 @@
 </ul></div>
 
 <p>下一个例子说明牛顿第三定律的重要性。</p>
-<p><b>例 13.8（摆 pendulum）</b>：一个简单又非常重要的模型是图 13.9 的摆。记 \(m\) 为挂着的质点的质量（摆绳质量不计），\(g\) 为重力加速度常数，\(L\) 为摆绳长度，\(\theta\) 为摆的角位移（它刻画了摆的位形）。由牛顿第二定律，假设摆在真空中运动（无风阻），得到约束</p>
+<p><b>例 13.8（摆 pendulum）</b>：一个简单又非常重要的模型是<a class="figref" href="#fig-13-9">图 13.9</a> 的摆。记 \(m\) 为挂着的质点的质量（摆绳质量不计），\(g\) 为重力加速度常数，\(L\) 为摆绳长度，\(\theta\) 为摆的角位移（它刻画了摆的位形）。由牛顿第二定律，假设摆在真空中运动（无风阻），得到约束</p>
+<!-- bookfig 13.9 -->
+<figure class="bookfig" id="fig-13-9" style="max-width:299px"><svg viewBox="0 0 260 250" role="img" aria-label="单摆：长 L 的轻绳挂着质量 m 的质点，θ 是偏离竖直方向的角度" xmlns="http://www.w3.org/2000/svg"><line class="bf-dash" x1="90" y1="30" x2="90" y2="235"/><line class="bf-ln" x1="90" y1="30" x2="164" y2="188.6"/><path class="bf-ln" d="M90.0,135.0 A105,105 0 0 0 134.4,125.2"/><polygon class="bf-head" points="134.4,125.2 130.1,130.7 127.4,124.2"/><text class="bf-t bf-it" x="115.5" y="149.2" text-anchor="middle" dominant-baseline="middle">θ</text><line class="bf-thin" x1="90" y1="30" x2="114.9" y2="18.4"/><line class="bf-thin" x1="164" y1="188.6" x2="188.9" y2="177"/><line class="bf-ln" x1="111.7" y1="24.5" x2="182.1" y2="175.5"/><polygon class="bf-head" points="183.9,179.3 178.2,175.3 184.5,172.3"/><polygon class="bf-head" points="109.9,20.7 115.7,24.7 109.3,27.7"/><text class="bf-t bf-it" x="155.9" y="99.8" text-anchor="middle" dominant-baseline="middle">L</text><circle class="bf-fblue" cx="164" cy="188.6" r="9"/><line class="bf-ln" x1="164" y1="197.6" x2="164" y2="218.4"/><polygon class="bf-head" points="164,222.6 160.5,216.5 167.5,216.5"/><text class="bf-t bf-it" x="174" y="218.6" text-anchor="start" dominant-baseline="middle">mg</text></svg><figcaption><b>图 13.9</b>（据原书重绘）：单摆是非线性系统的一个简单而重要的例子：质量 m 的质点挂在长 L 的轻绳上，θ 是偏离竖直方向的角度，重力 mg 竖直向下。</figcaption></figure>
+<!-- /bookfig 13.9 -->
+
 <div class="eq">$$mL\ddot\theta = -mg\sin\theta. \tag{13.61}$$</div>
 <p>可以定义二维状态空间 \(x_1 = \theta\)、\(x_2 = \dot\theta\)，得到</p>
 <div class="eq">$$\dot x_1 = x_2,\qquad \dot x_2 = -\frac gL\sin x_1, \tag{13.62}$$</div>
@@ -662,7 +678,11 @@
 <div class="eq">$$m = \int_{\mathcal{A}}\sigma(r)\,dr, \tag{13.77}$$</div>
 <p>\(dr = dr_1dr_2dr_3\) 是 \(\mathbb{R}^3\) 中的体积元。记 \(p\in\mathbb{R}^3\) 为 \(\mathcal{A}\) 的<b>质心</b>，\(p = (p_1,p_2,p_3)\) 定义为</p>
 <div class="eq">$$p_i = \frac1m\int_{\mathcal{A}} r_i\,\sigma(r)\,dr. \tag{13.78}$$</div>
-<p>设有一组外力作用于 \(\mathcal{A}\)（假设 \(\mathcal{A}\) 中的所有内力相互抵消），每个力 \(f\) 作用在边界上的一点，如图 13.10（作用线上任何一点都可以作为作用点）。这组力可以合成为作用在质心 \(p\) 上的一个力和一个力矩。记 \(F\) 为作用于 \(\mathcal{A}\) 的总外力，\(N\) 为对 \(\mathcal{A}\) 质心的总外力矩：</p>
+<p>设有一组外力作用于 \(\mathcal{A}\)（假设 \(\mathcal{A}\) 中的所有内力相互抵消），每个力 \(f\) 作用在边界上的一点，如<a class="figref" href="#fig-13-10">图 13.10</a>（作用线上任何一点都可以作为作用点）。这组力可以合成为作用在质心 \(p\) 上的一个力和一个力矩。记 \(F\) 为作用于 \(\mathcal{A}\) 的总外力，\(N\) 为对 \(\mathcal{A}\) 质心的总外力矩：</p>
+<!-- bookfig 13.10 -->
+<figure class="bookfig" id="fig-13-10" style="max-width:368px"><svg viewBox="0 0 320 210" role="img" aria-label="作用在 A 上 r 处的力 f 对 p 产生的力矩是 r × f" xmlns="http://www.w3.org/2000/svg"><path class="bf-sblue" d="M205,40 C215.8,52.8 217.5,73.3 215,95 C212.5,116.7 202.5,153.3 190,170 C177.5,186.7 158,195.8 140,195 C122,194.2 96.2,180.8 82,165 C67.8,149.2 55.3,120 55,100 C54.7,80 64.2,58.7 80,45 C95.8,31.3 129.2,18.8 150,18 C170.8,17.2 194.2,27.2 205,40 Z"/><circle class="bf-pt" cx="120" cy="125" r="3.4"/><text class="bf-t bf-it" x="127" y="125" text-anchor="start" dominant-baseline="middle">p</text><line class="bf-ln" x1="120" y1="125" x2="195" y2="49"/><polygon class="bf-head" points="198,46 196.2,52.8 191.3,47.9"/><text class="bf-t bf-it" x="142" y="78" text-anchor="middle" dominant-baseline="middle">r</text><line class="bf-ln bf-org bf-w2" x1="270" y1="82" x2="202.8" y2="48.4"/><polygon class="bf-forg" points="198,46 207,45.5 203,53.5"/><text class="bf-t bf-it" x="280" y="90" text-anchor="middle" dominant-baseline="middle">f</text><circle class="bf-pt" cx="198" cy="46" r="3"/><text class="bf-t" x="92" y="82" text-anchor="middle" dominant-baseline="middle" style="font-size:16px">𝒜</text></svg><figcaption><b>图 13.10</b>（据原书重绘）：作用在 𝒜 上、作用点在 r 的力 f，对质心 p 产生的力矩是 r × f。</figcaption></figure>
+<!-- /bookfig 13.10 -->
+
 <div class="eq">$$F = \sum f \tag{13.79}$$</div>
 <div class="eq">$$N = \sum r\times f \tag{13.80}$$</div>
 <p>\(F\)、\(N\) 常称为这组力的<b>合力 resultant force</b> 和<b>合力矩 resultant moment</b>。Poinsot 证明了任何力系都等价于一个力加上一个平行于力的作用线的力矩，称为<b>力旋量 wrench</b>，它是旋量 screw 在力上的类比（[52] 有很好的讨论）。</p>
@@ -680,7 +700,11 @@
 <p>可惜刻画运动的转动部分比平移情形和 2D 转动情形复杂得多——鉴于第 3、4 章中 3D 旋转的种种困难，这并不意外。由牛顿第二定律，动量矩的变化为</p>
 <div class="eq">$$N(u) = \frac{dE}{dt}. \tag{13.82}$$</div>
 <p>剩下的挑战是把 (13.82) 的右边写成能放进状态转移方程的形式。</p>
-<p><b>微分转动 differential rotations</b>：要详细表达动量矩的变化，需要微分转动的概念。平面上直接定义 \(\omega = \dot\theta\) 即可；但对 \(SO(3)\) 就复杂了。一种选择是对 yaw-pitch-roll 变量求导，但这会带来扭曲和奇异，对 Newton–Euler 表述是个问题。所以按图 13.11 定义微分转动：记 \(v\) 为 \(\mathbb{R}^3\) 中的单位向量，\(\theta\) 为类似 2D 情形的转角，<b>角速度向量</b>为</p>
+<p><b>微分转动 differential rotations</b>：要详细表达动量矩的变化，需要微分转动的概念。平面上直接定义 \(\omega = \dot\theta\) 即可；但对 \(SO(3)\) 就复杂了。一种选择是对 yaw-pitch-roll 变量求导，但这会带来扭曲和奇异，对 Newton–Euler 表述是个问题。所以按<a class="figref" href="#fig-13-11">图 13.11</a> 定义微分转动：记 \(v\) 为 \(\mathbb{R}^3\) 中的单位向量，\(\theta\) 为类似 2D 情形的转角，<b>角速度向量</b>为</p>
+<!-- bookfig 13.11 -->
+<figure class="bookfig" id="fig-13-11" style="max-width:345px"><svg viewBox="0 0 300 260" role="img" aria-label="角速度定义为坐标系绕某个轴转动的速率" xmlns="http://www.w3.org/2000/svg"><line class="bf-ln" x1="95" y1="175" x2="265.2" y2="175"/><polygon class="bf-head" points="270,175 263.1,179 263.1,171"/><text class="bf-t bf-it" x="282" y="179" text-anchor="middle" dominant-baseline="middle">x</text><line class="bf-ln" x1="95" y1="175" x2="95" y2="24.8"/><polygon class="bf-head" points="95,20 99,26.9 91,26.9"/><text class="bf-t bf-it" x="107" y="24" text-anchor="middle" dominant-baseline="middle">z</text><line class="bf-ln" x1="95" y1="175" x2="33.3" y2="241.5"/><polygon class="bf-head" points="30,245 31.8,237.2 37.6,242.6"/><text class="bf-t bf-it" x="24" y="236" text-anchor="middle" dominant-baseline="middle">y</text><line class="bf-ln bf-pur bf-w2" x1="95" y1="175" x2="195.4" y2="114.8"/><polygon class="bf-fpur" points="200,112 195.6,119.9 191,112.2"/><text class="bf-t bf-it" x="210" y="120" text-anchor="middle" dominant-baseline="middle">v</text><path class="bf-ln" d="M158,124 A10,18 -30 1 1 168,148"/><polygon class="bf-head" points="168,148 161.2,146.2 166.2,141.2"/><text class="bf-t bf-it" x="150" y="112" text-anchor="middle" dominant-baseline="middle">θ</text><line class="bf-dash" x1="95" y1="175" x2="75" y2="32"/><polygon class="bf-head" points="75,32 79.3,37.5 72.4,38.5"/><line class="bf-dash" x1="95" y1="175" x2="262" y2="150"/><polygon class="bf-head" points="262,150 256.5,154.4 255.5,147.4"/><line class="bf-dash" x1="95" y1="175" x2="52" y2="250"/><polygon class="bf-head" points="52,250 52,243 58.1,246.5"/><path class="bf-thin" d="M92,90 A90,90 0 0 0 80,92"/><path class="bf-thin" d="M232,175 A140,140 0 0 0 231,162"/></svg><figcaption><b>图 13.11</b>（据原书重绘）：角速度定义为坐标系绕一根轴 v 转动的速率；虚线是绕 v 转过 θ 之后的坐标轴。</figcaption></figure>
+<!-- /bookfig 13.11 -->
+
 <div class="eq">$$\omega = v\frac{d\theta}{dt}. \tag{13.83}$$</div>
 <p>这给出了角速度的自然表达<span class="fn">（书中脚注：要注意 \(\omega\) 的积分不是路径无关的，见 [79] 的例 2.15）</span>。旋转矩阵 \(R\) 对时间的变化为</p>
 <div class="eq">$$\dot R = \omega\times R. \tag{13.84}$$</div>
@@ -805,7 +829,7 @@ N_3(u) &= I_{33}\dot\omega_3 + (I_{22}-I_{11})\omega_1\omega_2.
 <h3 id="s13-4-1">13.4.1 Lagrange 力学 <span class="en">Lagrangian Mechanics</span></h3>
 <h4>变分法 calculus of variations</h4>
 <p>Lagrange 力学基于<b>变分法</b>，即在路径空间上做优化。最著名的变分问题之一是让一个质点沿曲线运动（想象质点沿无摩擦轨道滑动）：求一条曲线，使球从静止出发、只受重力加速，从一点到另一点所用时间最短。答案是一条摆线，称为<b>最速降线 Brachistochrone curve</b> [65]。在进一步描述这个问题之前，先回忆微积分里求函数极值（极小、极大）的经典问题。记 \(\tilde x\) 为 \(\mathbb{R}\) 到 \(\mathbb{R}\) 的光滑函数，\(x(t)\) 为它在 \(t\in\mathbb{R}\) 处的值。由标准微积分，\(\tilde x\) 的极值都在满足 \(\dot x = 0\) 的 \(t\) 处。设 \(\tilde x\) 在某个 \(t'\in\mathbb{R}\) 处取局部极小，那么对 \(t'\) 的微小扰动应得到更大的函数值：存在 \(d &gt; 0\) 使得对任何 \(\epsilon\in[-d,d]\)（\(\epsilon\ne0\)）都有 \(x(t'+\epsilon) &gt; x(t')\)。每个 \(\epsilon\) 代表 \(t'\) 的一种可能扰动。</p>
-<p>变分法处理一个更难的问题：优化发生在<b>函数空间</b>上。每个函数由一个称为<b>泛函 functional</b> 的准则赋予一个值<span class="fn">（书中脚注：这就是全书一直用「代价泛函」这个说法的原因——它是函数空间上的函数）</span>。类似于对函数求导并令其为零的过程，这将通过考虑对<b>整个函数</b>的微小扰动来实现，而不是像上面那样对 \(\epsilon\) 扰动。每个扰动本身就是一个函数，称为<b>变分 variation</b>。一个函数要使泛函取极小，任何足够小的扰动都必须让泛函值变大。在单变量函数的优化中，扰动只有两个方向 \(\pm\epsilon\)（图 13.12）。在变分法里，构造一个扰动原函数的小变分函数有不可数无穷多种方式，所以有无穷多个「方向」（所有变分构成无穷维函数空间，回忆例 8.5）。</p>
+<p>变分法处理一个更难的问题：优化发生在<b>函数空间</b>上。每个函数由一个称为<b>泛函 functional</b> 的准则赋予一个值<span class="fn">（书中脚注：这就是全书一直用「代价泛函」这个说法的原因——它是函数空间上的函数）</span>。类似于对函数求导并令其为零的过程，这将通过考虑对<b>整个函数</b>的微小扰动来实现，而不是像上面那样对 \(\epsilon\) 扰动。每个扰动本身就是一个函数，称为<b>变分 variation</b>。一个函数要使泛函取极小，任何足够小的扰动都必须让泛函值变大。在单变量函数的优化中，扰动只有两个方向 \(\pm\epsilon\)（<a class="figref" href="#w-variations">图 13.12</a>）。在变分法里，构造一个扰动原函数的小变分函数有不可数无穷多种方式，所以有无穷多个「方向」（所有变分构成无穷维函数空间，回忆例 8.5）。</p>
 <p>记 \(\tilde x\) 为从 \(T = [t_0,t_1]\) 到 \(\mathbb{R}\) 的光滑函数。泛函通过在 \(\tilde x\) 的定义域上积分一个函数来定义。记 \(L\) 为三个变量 \(a,b,c\) 的光滑实值函数<span class="fn">（书中脚注：遗憾的是，这里 \(L\) 表示一个代价函数，泛函 \(\Phi\) 基于它定义；这与运动规划表述中用 \(l\) 表示代价函数、\(L\) 表示泛函冲突。这个记号冲突保留下来，因为 \(L\) 是 Lagrange 量的标准记号。请注意区分）</span>。\(L\) 的自变量可以是任何 \(a,b\in\mathbb{R}\)、\(c\in T\)，得到 \(L(a,b,c)\)，但每个都有特定的解释：对某个光滑函数 \(\tilde x\)，在特定的 \(t\in T\) 处用 \(L\) 计算 \(L(x,\dot x,t)\)。用 \(L\) 对整个函数 \(\tilde x\) 求值，构造<b>泛函</b> \(\Phi\)：</p>
 <div class="eq">$$\Phi(\tilde x) = \int_T L(x(t), \dot x(t), t)\,dt. \tag{13.114}$$</div>
 <p>问题是选择一个使 \(\Phi\) 最优的 \(\tilde x\)。做法是对 \(\Phi\) 求导并令其为零，和标准微积分一样；但对 \(\tilde x\) 求 \(\Phi\) 的导数不是标准微积分，通常要对可能的函数类（例如光滑性）和变分的向量空间提一些特殊条件，本节默认这些条件对所考虑的问题成立。</p>
@@ -838,7 +862,7 @@ N_3(u) &= I_{33}\dot\omega_3 + (I_{22}-I_{11})\omega_1\omega_2.
 <div class="eq">$$\frac{d}{dt}\frac{\partial L}{\partial\dot x} - \frac{\partial L}{\partial x} = 2\ddot x - 3x^2 = 0. \tag{13.123}$$</div>
 <p>这是约束加速度的二阶微分约束：\(\ddot x = 3x^2/2\)。构造二维相空间后，可以用一阶微分方程表达这个约束。</p>
 
-<div class="widget wide" data-widget="variations"></div>
+<div class="widget wide" data-widget="variations" id="w-variations"></div>
 <div class="box intuition"><div class="box-title">试一试</div><ul>
   <li>例 13.10、「x̃ = 极值曲线」：拖动 h 的位置和宽度，右图 Φ(ε) 在 ε = 0 处始终是平的，「dΦ/dε」≈ 0，E–L 残差 ≈ 0（参考代码第 15 项：x(0) = 0.5、x(1) = 1 的极值曲线初速度 ≈ 0.213）。</li>
   <li>换成「x̃ = 直线」：Φ(ε) 在 ε = 0 处有斜率——沿某个 h 方向就能把 Φ 变小，所以直线不是这个泛函的极值曲线。</li>
@@ -927,8 +951,8 @@ N_3(u) &= I_{33}\dot\omega_3 + (I_{22}-I_{11})\omega_1\omega_2.
 <div class="eq">$$\ddot q = M(q)^{-1}\big(u - C(q,\dot q)\dot q - g(q)\big). \tag{13.148}$$</div>
 <p>然后直接代入相变量：每个 \(\ddot q_i\)（\(i\) 从 1 到 \(n\)）变成 \(\dot x_{n+i}\)，\(M(q)\)、\(C(q,\dot q)\)、\(g(q)\) 用 \(x\) 表示。这样就完成了相转移方程的指定。</p>
 
-<p><b>例 13.13（两连杆机械臂）</b>：图 13.13 是有两个转动关节、两根连杆 \(\mathcal{A}_1\)、\(\mathcal{A}_2\) 的机械臂，所以 \(\mathcal{C} = \mathbb{S}^1\times\mathbb{S}^1\)。记 \(q = (\theta_1,\theta_2)\) 为位形（\(\theta_1\) 是 \(\mathcal{A}_1\) 相对水平 \(x\) 轴的角度，\(\theta_2\) 是 \(\mathcal{A}_2\) 相对 \(\mathcal{A}_1\) 延长线的角度）。两个关节各由一个施加力矩 \(u_i\) 的电机控制：\(u_1\) 加在基座上，\(u_2\) 加在 \(\mathcal{A}_1\) 与 \(\mathcal{A}_2\) 之间的关节上。记 \(d_1\) 为 \(\mathcal{A}_1\) 的长度，\(\ell_i\) 为 \(\mathcal{A}_i\) 原点到其质心的距离，\(m_i\)、\(I_i\) 分别为 \(\mathcal{A}_i\) 的质量与转动惯量。</p>
-<p class="small">原书这一例的记号有几处笔误（见脚注 <a href="#fn-9" id="fn-9-ref">9</a>）。下面给出的是按图 13.13 的几何<b>改正后</b>的公式，参考代码第 16 项从 Lagrange 量出发数值求出 \(M\)、\(C\)、\(g\) 并逐项核对过。</p>
+<p><b>例 13.13（两连杆机械臂）</b>：<a class="figref" href="#w-two-link">图 13.13</a> 是有两个转动关节、两根连杆 \(\mathcal{A}_1\)、\(\mathcal{A}_2\) 的机械臂，所以 \(\mathcal{C} = \mathbb{S}^1\times\mathbb{S}^1\)。记 \(q = (\theta_1,\theta_2)\) 为位形（\(\theta_1\) 是 \(\mathcal{A}_1\) 相对水平 \(x\) 轴的角度，\(\theta_2\) 是 \(\mathcal{A}_2\) 相对 \(\mathcal{A}_1\) 延长线的角度）。两个关节各由一个施加力矩 \(u_i\) 的电机控制：\(u_1\) 加在基座上，\(u_2\) 加在 \(\mathcal{A}_1\) 与 \(\mathcal{A}_2\) 之间的关节上。记 \(d_1\) 为 \(\mathcal{A}_1\) 的长度，\(\ell_i\) 为 \(\mathcal{A}_i\) 原点到其质心的距离，\(m_i\)、\(I_i\) 分别为 \(\mathcal{A}_i\) 的质量与转动惯量。</p>
+<p class="small">原书这一例的记号有几处笔误（见脚注 <a href="#fn-9" id="fn-9-ref">9</a>）。下面给出的是按<a class="figref" href="#w-two-link">图 13.13</a> 的几何<b>改正后</b>的公式，参考代码第 16 项从 Lagrange 量出发数值求出 \(M\)、\(C\)、\(g\) 并逐项核对过。</p>
 <p>\(\mathcal{A}_1\) 的动能与势能为</p>
 <div class="eq">$$K_1(\dot q) = \tfrac12m_1\ell_1^2\dot\theta_1^2 + \tfrac12I_1\dot\theta_1^2, \tag{13.149}$$</div>
 <div class="eq">$$V_1(q) = m_1g\ell_1\sin\theta_1. \tag{13.150}$$</div>
@@ -968,7 +992,7 @@ m_{21}\ddot\theta_1 + m_{22}\ddot\theta_2 + r\dot\theta_1^2 + g_2(q) &= u_2.
 \end{aligned} \tag{13.161}$$</div>
 <p>令 \(x = (\theta_1,\theta_2,\dot\theta_1,\dot\theta_2)\) 并把状态变量代入 (13.161)，就得到相转移方程：\(\ddot\theta_1\)、\(\ddot\theta_2\) 分别变成 \(\dot x_3\)、\(\dot x_4\)，方程要解出 \(\dot x_3\)、\(\dot x_4\)。把这个模型推广到带减速比、电机质量不可忽略的情形见 [68]。</p>
 
-<div class="widget wide" data-widget="two-link"></div>
+<div class="widget wide" data-widget="two-link" id="w-two-link"></div>
 <div class="box intuition"><div class="box-title">试一试</div><ul>
   <li>「从 (0.9, 0.6) 静止释放」再运行：机械臂在重力下乱摆，右图的总能量漂移只有 1e−7 量级（纵轴 ±0.01）——u = 0 时系统保守（参考代码第 16 项）。</li>
   <li>切到「按原书 (13.159) 字面」：只改了 C 的 (2,1) 元的符号，能量就开始大幅变化（曲线变红），参考代码里 5 秒内漂移约 19。这是检验动力学方程的好办法：保守系统必须守恒能量。</li>
@@ -1100,7 +1124,7 @@ m_{21}\ddot\theta_1 + m_{22}\ddot\theta_2 + r\dot\theta_1^2 + g_2(q) &= u_2.
 <p>\(\dot x\) 未来可能的值可以用前向投影计算。14.2.1 节将介绍的<b>可达集 reachable sets</b> 可以刻画未来可能状态随时间的演化。这种模型下构造的计划通常用最坏情况分析。</p>
 <p><b>例 13.15（非确定前向投影）</b>：作为 (13.199) 的简单例子，考虑用微分方程表达 12.5.1 节原像规划框架中的不确定性模型。在每个时刻 \(t\ge0\)，自然选一个 \(\theta\in\Theta(t)\)，状态转移方程为</p>
 <div class="eq">$$\dot x = u + \theta. \tag{13.201}$$</div>
-<p>图 12.45 中的锥就是施加常值 \(u\in U\) 时的非确定前向投影。</p>
+<p><a class="figref" href="../part3/ch12-planning-under-sensing-uncertainty.html#w-backprojection">图 12.45</a> 中的锥就是施加常值 \(u\in U\) 时的非确定前向投影。</p>
 <p>概率情形下，必须对自然动作轨迹仔细加限制（例如 Wiener 过程 [71]）。在这样的条件下，(13.199) 成为一个<b>随机微分方程 stochastic differential equation</b>。此时的规划成为连续时间随机控制 [44]，任务是优化期望代价。</p>
 <p><b>例 13.16（简单车与自然）</b>：本章的任何模型都可以引入不确定性。例如回忆简单车 (13.15)，设自然干扰转向动作，使车行驶的方向不能精确知道。令 \(\Theta = [-\theta_{max},\theta_{max}]\)，\(\theta_{max}\in(0,\pi/2)\) 表示自然能造成的最大转向角误差。简单车模型可以修改为</p>
 <div class="eq">$$\dot x = u_s\cos\theta,\qquad \dot y = u_s\sin\theta,\qquad \dot\theta = \frac{u_s}{L}\tan(u_\phi + \gamma), \tag{13.202}$$</div>
@@ -1111,7 +1135,7 @@ m_{21}\ddot\theta_1 + m_{22}\ddot\theta_2 + r\dot\theta_1^2 + g_2(q) &= u_2.
 <div class="box intuition"><div class="box-title">试一试</div><ul>
   <li>「系统误差」：轨迹像扇子一样张开，t = 4 时终点 y 的跨度约 2.7（θmax = 10°；参考代码第 19 项）。</li>
   <li>换成「噪声」：同样的 θmax，散布小得多——快速变化的误差相互抵消。把 Δt 调大到 1，散布又变大，越来越像系统误差。</li>
-  <li>切到例 13.15：虚线圆半径随时间线性增长，这就是图 12.45 的锥在各个时刻的截面。</li>
+  <li>切到例 13.15：虚线圆半径随时间线性增长，这就是<a class="figref" href="../part3/ch12-planning-under-sensing-uncertainty.html#w-backprojection">图 12.45</a> 的锥在各个时刻的截面。</li>
 </ul></div>
 
 <h3 id="s13-5-2">13.5.2 微分对策 <span class="en">Differential Game Theory</span></h3>
@@ -1176,7 +1200,7 @@ m_{21}\ddot\theta_1 + m_{22}\ddot\theta_2 + r\dot\theta_1^2 + g_2(q) &= u_2.
     <tr><td>不影响可解性</td><td>每个 \(q\) 处 \(U(q)\) 含 0 的开邻域 ⇒ 对可行性无影响（如 \(\|\dot q\|\le1\)）。</td></tr>
     <tr><td>Pfaffian 约束</td><td>(13.5) 对 \(\dot q\) 线性；\(k\) 个独立约束 ⇒ \(n-k\) 个动作，(13.6)；非线性时看 Jacobian 秩（隐式函数定理）。</td></tr>
     <tr><td>简单车 (13.15)</td><td>\(\dot x = u_s\cos\theta\)、\(\dot y = u_s\sin\theta\)、\(\dot\theta = (u_s/L)\tan u_\phi\)；\(\rho_{min} = L/\tan\phi_{max}\)。三轮车 / 简单车 / Reeds–Shepp \(\{-1,0,1\}\) / Dubins \(\{0,1\}\)。</td></tr>
-    <tr><td>差速驱动 (13.16)(13.17)</td><td>平移 \(\frac r2(u_l+u_r)\)，转速 \(\frac rL(u_r-u_l)\)；可原地转，最短路 = 欧氏距离（图 13.4）；独轮车 (13.18) 是 \(L = 1\) 的特例。</td></tr>
+    <tr><td>差速驱动 (13.16)(13.17)</td><td>平移 \(\frac r2(u_l+u_r)\)，转速 \(\frac rL(u_r-u_l)\)；可原地转，最短路 = 欧氏距离（<a class="figref" href="#w-diff-drive">图 13.4</a>）；独轮车 (13.18) 是 \(L = 1\) 的特例。</td></tr>
     <tr><td>拖车 (13.19)</td><td>\(\dim\mathcal{C} = k+3\)；\(\dot\theta_i = \frac{s}{d_i}\prod\cos(\theta_{j-1}-\theta_j)\sin(\theta_{i-1}-\theta_i)\)。</td></tr>
     <tr><td>完整 / 非完整</td><td>能写成 \(h(q) = 0\) 的时间导数 (13.26) ⇒ 完全可积（完整），被困在低维曲面上；否则非完整（简单车、(13.9)、滚球、(13.43)）。Frobenius 定理见 15.4.2。</td></tr>
     <tr><td>相空间</td><td>\(x = (q,\dot q)\)，二阶 → 一阶，维数 \(2n\)（切丛）；\(k\) 阶 → \(kn\) 维。积分器链 (13.36)。</td></tr>
@@ -1225,13 +1249,17 @@ m_{21}\ddot\theta_1 + m_{22}\ddot\theta_2 + r\dot\theta_1^2 + g_2(q) &= u_2.
   <li><b>炮弹射出的 3D 刚体</b>：(13.105) 中令 \(F(u)\) 含重力 \(-mg\) 和推进器力，\(N(u)\) 来自推进器的偏心；注意姿态方程要用完整的四元数关系。</li>
   <li><b>例 13.12 加重力</b>：\(V(q) = mgq_2\)，Euler–Lagrange 方程第二行多出 \(+mg\)，即 \(m\ddot q_2 + mg = u_2\)。</li>
   <li><b>用带约束的 Lagrange 量推导摆</b>：把质点放在 \(\mathbb{R}^2\) 中，加约束 \(q_1^2 + q_2^2 - L^2 = 0\)，仿照例 13.14；乘子对应绳子的张力。</li>
-  <li><b>双摆（图 13.14）</b>：与例 13.13 同构——两个质点、\(\theta_1\)、\(\theta_2\) 都相对竖直方向（注意图中 \(\theta_2\) 是绝对角，和例 13.13 的相对角不同），写出 \(K\)、\(V\)，用 (13.140) 或直接用 Euler–Lagrange 方程。相空间四维。</li>
+  <li><b>双摆（<a class="figref" href="#fig-13-14">图 13.14</a>）</b>：与例 13.13 同构——两个质点、\(\theta_1\)、\(\theta_2\) 都相对竖直方向（注意图中 \(\theta_2\) 是绝对角，和例 13.13 的相对角不同），写出 \(K\)、\(V\)，用 (13.140) 或直接用 Euler–Lagrange 方程。相空间四维。</li>
   <li><b>三连杆机械臂</b>：按例 13.13 的方法，第三节质心 \(p_3 = (\text{肘 2 位置}) + \ell_3(\cos(\theta_1+\theta_2+\theta_3),\ \sin(\cdot))\)；建议先在参考代码里用数值方法求 \(M(q)\)（\(\partial^2K/\partial\dot q^2\)）再核对手推结果。</li>
   <li><b>球面坐标解例 13.14</b>：用 \((\phi,\psi)\) 参数化球面，\(L = \frac m2(\dot\phi^2 + \sin^2\phi\,\dot\psi^2)\)，得到球面上的测地线方程；验证解是大圆。（互动：「球面上的质点」）</li>
   <li><b>把 (13.161) 化成相空间形式</b>：解 \(2\times2\) 线性方程组 \(M(q)\ddot q = u - C\dot q - g\)（本页互动图的 <code>f(x)</code> 就是这样写的），注意用改正后的 (13.152)–(13.161)。</li>
   <li><b>2D 自由刚体在重力下的 Hamilton 量</b>：\(p = (m\dot x, m\dot y, I\dot\theta)\)，\(H = \frac{p_x^2+p_y^2}{2m} + \frac{p_\theta^2}{2I} + mgy\)；Hamilton 方程（带负号！）给出 \(\dot p_y = -mg\)。</li>
   <li>–17. <b>实现题</b>：16 → 本页「自由刚体的转动」（姿态积分）+「平面刚体与推进器」（二值推进器的合力与力矩）推广到 3D；17 → 本页「两连杆机械臂」就是一个模拟器（注意用改正后的 C 矩阵）。</li>
 </ol>
+<!-- bookfig 13.14 -->
+<figure class="bookfig" id="fig-13-14" style="max-width:322px"><svg viewBox="0 0 280 330" role="img" aria-label="双摆" xmlns="http://www.w3.org/2000/svg"><line class="bf-dash" x1="90" y1="30" x2="90" y2="155"/><line class="bf-dash" x1="153.4" y1="165.9" x2="153.4" y2="300"/><line class="bf-ln" x1="90" y1="30" x2="153.4" y2="165.9"/><line class="bf-ln" x1="153.4" y1="165.9" x2="94.2" y2="292.8"/><path class="bf-ln" d="M90.0,110.0 A80,80 0 0 0 123.8,102.5"/><polygon class="bf-head" points="123.8,102.5 119.5,108 116.9,101.5"/><text class="bf-t bf-it" x="110.3" y="125.8" text-anchor="middle" dominant-baseline="middle">θ₁</text><path class="bf-ln" d="M153.4,240.9 A75,75 0 0 1 121.7,233.9"/><polygon class="bf-head" points="121.7,233.9 128.6,232.9 126,239.4"/><text class="bf-t bf-it" x="133.9" y="257.8" text-anchor="middle" dominant-baseline="middle">θ₂</text><line class="bf-thin" x1="90" y1="30" x2="114.9" y2="18.4"/><line class="bf-thin" x1="153.4" y1="165.9" x2="178.3" y2="154.3"/><line class="bf-ln" x1="111.7" y1="24.5" x2="171.6" y2="152.8"/><polygon class="bf-head" points="173.3,156.6 167.6,152.6 173.9,149.7"/><polygon class="bf-head" points="109.9,20.7 115.7,24.7 109.3,27.7"/><text class="bf-t bf-it" x="150.6" y="88.5" text-anchor="middle" dominant-baseline="middle">L₁</text><line class="bf-thin" x1="153.4" y1="165.9" x2="128.5" y2="154.3"/><line class="bf-thin" x1="94.2" y1="292.8" x2="69.3" y2="281.2"/><line class="bf-ln" x1="131.7" y1="160.5" x2="76.1" y2="279.7"/><polygon class="bf-head" points="74.3,283.5 73.7,276.6 80,279.5"/><polygon class="bf-head" points="133.5,156.6 134.1,163.6 127.7,160.7"/><text class="bf-t bf-it" x="94.9" y="219.9" text-anchor="middle" dominant-baseline="middle">L₂</text><circle class="bf-fblue" cx="153.4" cy="165.9" r="8"/><line class="bf-ln" x1="153.4" y1="173.9" x2="153.4" y2="191.7"/><polygon class="bf-head" points="153.4,195.9 149.9,189.9 156.9,189.9"/><text class="bf-t bf-it" x="165.4" y="187.9" text-anchor="start" dominant-baseline="middle">m₁g</text><circle class="bf-fblue" cx="94.2" cy="292.8" r="8"/><line class="bf-ln" x1="94.2" y1="300.8" x2="94.2" y2="318.6"/><polygon class="bf-head" points="94.2,322.8 90.7,316.8 97.7,316.8"/><text class="bf-t bf-it" x="106.2" y="314.8" text-anchor="start" dominant-baseline="middle">m₂g</text></svg><figcaption><b>图 13.14</b>（据原书重绘）：双摆：两根轻绳 L<sub>1</sub>、L<sub>2</sub>，角度 θ<sub>1</sub>、θ<sub>2</sub> 都从竖直方向量起，两个质点各受重力 m<sub>1</sub>g、m<sub>2</sub>g。</figcaption></figure>
+<!-- /bookfig 13.14 -->
+
 </section>
 
 <section id="notes">
@@ -1245,7 +1273,7 @@ m_{21}\ddot\theta_1 + m_{22}\ddot\theta_2 + r\dot\theta_1^2 + g_2(q) &= u_2.
   <p id="fn-6" style="margin:0 0 6px"><sup>6</sup> 第 762 页 (13.111)–(13.113)：这是符号约定上的疑点，不一定是印刷错误。按字面并用书中给的正的 \(c_f, c_r\)，\((v,\omega)\) 的线性化矩阵特征值约为 \(+3.18\) 与 \(-1.05\)（不稳定）；把侧偏刚度按 SAE 约定取负、或让轮胎力取恢复方向，特征值为 \(-1.06\pm2.09i\)（稳定），稳态横摆角速度在 φ = 2° 时为 0.068 rad/s，符合不足转向 \(\omega_{ss} = s\phi/(L+Ks^2)\)（参考代码第 14 项）。同页还把转动惯量单位写成 kg/m²（应为 kg·m²），并说 2D 刚体力学「将在 13.3.3 节介绍」，而这段本身就在 13.3.3 节。<a href="#fn-6-ref">↩</a></p>
   <p id="fn-7" style="margin:0 0 6px"><sup>7</sup> 第 767 页 (13.128)：原书为 \(\frac{d}{dt}(m\dot q) - \frac{\partial V}{\partial q} = 0\)。由 \(m\ddot q = F = -\partial V/\partial q\)，应为加号；(13.130) 与例 13.11 的 \(m\ddot q_3 + mg = 0\) 都与加号一致（参考代码第 15 项）。<a href="#fn-7-ref">↩</a></p>
   <p id="fn-8" style="margin:0 0 6px"><sup>8</sup> 第 768 页 (13.132)：原书在 \(\frac12m(\dot q_1^2+\dot q_2^2+\dot q_3^2) - mgq_3\) 之后还写了「\(= 0\)」，Lagrange 量并不恒为零。<a href="#fn-8-ref">↩</a></p>
-  <p id="fn-9" style="margin:0 0 6px"><sup>9</sup> 第 772–774 页例 13.13：原书印的是 (13.149) \(K_1 = \frac12m_1\ell_1\dot\theta_1^2 + \frac12I_1\dot\theta_1^2\)（应为 \(\ell_1^2\)）；(13.151) \(K_2 = \frac12p\cdot p + \ldots\)（应为 \(\frac12m_2\dot p\cdot\dot p\)）；(13.152) 说 \(p\) 是「\(\mathcal{A}_1\) 的质心」并写 \(p_1 = d_1\cos\theta_1 + \ell_2\cos\theta_2\)（应为 \(\mathcal{A}_2\) 的质心，且图 13.13 中 \(\theta_2\) 是相对角，应为 \(\cos(\theta_1+\theta_2)\)，(13.153) 同理）；(13.157)、(13.159)、(13.160) 中的「\(m_2\ell_1\ell_2p_2\)」应为 \(m_2d_1\ell_2\sin\theta_2\)；(13.158) 印作 \(g_1 = (m_1\ell_1+m_2d_1)gp_1 + m_1\ell_2p_2\)、\(g_2 = m_2\ell_2gp_2\)（应为正文所示的余弦形式，第二项是 \(m_2\) 而非 \(m_1\)）；(13.159) 矩阵的 (2,1) 元印作 \(\dot\theta_1\)（乘上前面的负号后符号反了，应为 \(-\dot\theta_1\)）；(13.161) 第二行印作 \(m_{22}\ddot\theta_1 + m_{21}\ddot\theta_2\)（下标互换，应为 \(m_{21}\ddot\theta_1 + m_{22}\ddot\theta_2\)）。(13.156) 与 (13.161) 的速度项是对的。参考代码第 16 项从 Lagrange 量数值求出 \(M\)、\(C\)、\(g\) 逐项核对；用原书 (13.159) 的 C 积分 5 秒，能量漂移约 19，用改正后的 C 漂移约 \(2\times10^{-7}\)。<a href="#fn-9-ref">↩</a></p>
+  <p id="fn-9" style="margin:0 0 6px"><sup>9</sup> 第 772–774 页例 13.13：原书印的是 (13.149) \(K_1 = \frac12m_1\ell_1\dot\theta_1^2 + \frac12I_1\dot\theta_1^2\)（应为 \(\ell_1^2\)）；(13.151) \(K_2 = \frac12p\cdot p + \ldots\)（应为 \(\frac12m_2\dot p\cdot\dot p\)）；(13.152) 说 \(p\) 是「\(\mathcal{A}_1\) 的质心」并写 \(p_1 = d_1\cos\theta_1 + \ell_2\cos\theta_2\)（应为 \(\mathcal{A}_2\) 的质心，且<a class="figref" href="#w-two-link">图 13.13</a> 中 \(\theta_2\) 是相对角，应为 \(\cos(\theta_1+\theta_2)\)，(13.153) 同理）；(13.157)、(13.159)、(13.160) 中的「\(m_2\ell_1\ell_2p_2\)」应为 \(m_2d_1\ell_2\sin\theta_2\)；(13.158) 印作 \(g_1 = (m_1\ell_1+m_2d_1)gp_1 + m_1\ell_2p_2\)、\(g_2 = m_2\ell_2gp_2\)（应为正文所示的余弦形式，第二项是 \(m_2\) 而非 \(m_1\)）；(13.159) 矩阵的 (2,1) 元印作 \(\dot\theta_1\)（乘上前面的负号后符号反了，应为 \(-\dot\theta_1\)）；(13.161) 第二行印作 \(m_{22}\ddot\theta_1 + m_{21}\ddot\theta_2\)（下标互换，应为 \(m_{21}\ddot\theta_1 + m_{22}\ddot\theta_2\)）。(13.156) 与 (13.161) 的速度项是对的。参考代码第 16 项从 Lagrange 量数值求出 \(M\)、\(C\)、\(g\) 逐项核对；用原书 (13.159) 的 C 积分 5 秒，能量漂移约 19，用改正后的 C 漂移约 \(2\times10^{-7}\)。<a href="#fn-9-ref">↩</a></p>
   <p id="fn-10" style="margin:0 0 6px"><sup>10</sup> 第 777 页 (13.179)、(13.180)：原书说 \(G\) 是「\(n\times k\) 矩阵」，但 \(G^T\lambda\) 要是 \(n\) 维、\(GM^{-1}G^T\) 要是 \(k\times k\)，\(G\) 应为 \(k\times n\)；(13.180) 括号内印作 \(u - C(q,\dot q)\dot q\)，漏了 \(-g(q)\)（对照形式相同的 (13.184)）。<a href="#fn-10-ref">↩</a></p>
   <p id="fn-11" style="margin:0 0 6px"><sup>11</sup> 第 780 页 (13.198)：原书第二式为 \(\dot p_i = \partial H/\partial q_i\)。比较 (13.197) 与 (13.193) 中 \(dq_i\) 的系数得 \(\partial H/\partial q_i = -\dot p_i\)。用摆核对：带负号时 \(H\) 守恒，按原书积分 1 秒 \(H\) 从 −5.30 变成 7.89（参考代码第 18 项）。<a href="#fn-11-ref">↩</a></p>
   <p id="fn-typo" style="margin:0"><sup>注</sup> 其它小问题：第 717 页「becasue」（应为 because）；第 718 页「drops the dimension of \(U(x)\)」应为 \(U(q)\)；第 739 页例 13.4 维数为 \(k\) 却写 \(1\le i\le n-1\)、\(\dot x_n = u\)；第 765 页 \(x(t)+\epsilon h(t)\)「for all \(t\in[0,1]\)」与 \(T = [t_0,t_1]\) 不一致；第 776 页 (13.173) 求和下标 \(l\) 与求和项中的 \(j\) 不一致；第 781 页「Louisville's theorem」应为 Liouville；第 782 页「Weiner process」应为 Wiener。</p>
