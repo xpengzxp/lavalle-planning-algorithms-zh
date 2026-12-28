@@ -184,7 +184,7 @@
 
 <h3 id="s2-2-1">2.2.1 通用前向搜索</h3>
 <div class="box algo" id="fig-2-4">
-  <div class="box-title"><a class="figref" href="#fig-2-4">图 2.4</a> · FORWARD SEARCH（通用前向搜索模板）</div>
+  <div class="box-title">图 2.4 · FORWARD SEARCH（通用前向搜索模板）</div>
   <div class="pseudo">
 <span class="ln">Q.Insert(x<sub>I</sub>) and mark x<sub>I</sub> as visited</span>
 <span class="ln"><span class="kw">while</span> Q not empty <span class="kw">do</span></span>
@@ -487,7 +487,7 @@
 
 <p>Dijkstra 属于更广的一族——<b>标号修正算法</b>（label-correcting algorithms），它们都是对<a class="figref" href="#fig-2-4">图 2.4</a> 通用前向搜索做一点小修改得到的最优算法（<a class="figref" href="#fig-2-16">图 2.16</a>）：</p>
 <div class="box algo" id="fig-2-16">
-  <div class="box-title"><a class="figref" href="#fig-2-16">图 2.16</a> · FORWARD LABEL CORRECTING(x<sub>G</sub>)</div>
+  <div class="box-title">图 2.16 · FORWARD LABEL CORRECTING(x<sub>G</sub>)</div>
   <div class="pseudo">
 <span class="ln">Set C(x) = ∞ for all x ≠ x<sub>I</sub>, and set C(x<sub>I</sub>) = 0</span>
 <span class="ln">Q.Insert(x<sub>I</sub>)</span>
@@ -588,7 +588,7 @@
 <p><b>Example 2.7</b>：沿用手电筒。\(O_\sigma\) = {RemoveCap, Insert(Battery1)}，顺序约束 RemoveCap \(\prec_\sigma\) Insert(Battery1)，因果链接 (RemoveCap, ¬On(Cap, Flashlight), Insert(Battery1))——RemoveCap 实现了 Insert(Battery1) 的前提 ¬On(Cap, Flashlight)。没有绑定约束。<b>每个部分计划编码了一个计划集合</b>：这里是所有 RemoveCap 出现在 Insert(Battery1) 之前、且不破坏因果链接的计划。</p>
 
 <div class="box algo" id="fig-2-19">
-  <div class="box-title"><a class="figref" href="#fig-2-19">图 2.19</a> · PLAN-SPACE PLANNING（找缺陷、修缺陷）</div>
+  <div class="box-title">图 2.19 · PLAN-SPACE PLANNING（找缺陷、修缺陷）</div>
   <div class="panel-body">
   <ol style="margin:0">
     <li>从任意一个初始部分计划 \(\sigma\) 开始。</li>

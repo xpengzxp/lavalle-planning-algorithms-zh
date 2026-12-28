@@ -606,7 +606,7 @@
 <p>先不管规划查询，只想从初始位形出发尽可能接近每一个位形。\(\alpha\) 是 \(\mathcal{C}\) 中的无穷稠密序列，\(\alpha(i)\) 是第 \(i\) 个样本（可以是均匀随机序列——只以概率 1 稠密；也可以带非均匀偏置，只要仍以概率 1 稠密）。RDT 是一个拓扑图 \(\mathcal{G}(V,E)\)；令 \(\mathcal{S}\subset\mathcal{C}_{free}\) 是 \(\mathcal{G}\) 到达的所有点，称为<b>扫掠集 swath</b>：</p>
 <div class="eq">$$\mathcal{S} = \bigcup_{e\in E} e([0,1]). \tag{5.40}$$</div>
 <div class="box algo" id="fig-5-16">
-  <div class="box-title"><a class="figref" href="#fig-5-16">图 5.16</a>　SIMPLE_RDT(q₀)：无障碍时构造 RDT</div>
+  <div class="box-title">图 5.16　SIMPLE_RDT(q₀)：无障碍时构造 RDT</div>
   <div class="pseudo">
     <span class="ln">G.init(q₀);</span>
     <span class="ln"><span class="kw">for</span> i = 1 <span class="kw">to</span> k <span class="kw">do</span></span>
@@ -632,7 +632,7 @@
 <!-- /bookfig 5.20 -->
 
 <div class="box algo" id="fig-5-21">
-  <div class="box-title"><a class="figref" href="#fig-5-21">图 5.21</a>　RDT(q₀)：有障碍的 RDT</div>
+  <div class="box-title">图 5.21　RDT(q₀)：有障碍的 RDT</div>
   <div class="pseudo">
     <span class="ln">G.init(q₀);</span>
     <span class="ln"><span class="kw">for</span> i = 1 <span class="kw">to</span> k <span class="kw">do</span></span>
@@ -662,7 +662,7 @@
 <p><b>单树搜索</b>：用<a class="figref" href="#fig-5-21">图 5.21</a> 从 \(q_I\) 长树，并定期检查能否连到 \(q_G\)。简单做法是在稠密序列 \(\alpha\) 里按固定间隔插入 \(q_G\)（例如每 100 个样本插一次），每次就尝试从树上最近的顶点到达 \(q_G\)。用随机序列（RRT）时，书中推荐：每次迭代抛一枚正面概率 99/100 的硬币，正面取下一个伪随机样本作 \(\alpha(i)\)，反面令 \(\alpha(i)=q_G\)。1/100 是任意选的，但实验上在好用的范围内：偏置太强，RRT 会像随机势场一样贪心；太弱则没有把树连到 \(q_G\) 的动力。也可以给随机采样的密度加一个温和的朝目标偏置，但这种偏置很难选，应谨慎使用（或干脆避免）。</p>
 <p><b>平衡的双向搜索</b>：从 \(q_I\)、\(q_G\) 各长一棵 RDT 通常好得多，尤其对 5.4.1 节的虫子陷阱。网格上的双向搜索很容易保证两边相遇；对 RDT 则要特别设计，使两棵树既能连上、又保持「快速探索」的性质。另一个想法是让搜索<b>平衡</b>：两棵树大小相同。</p>
 <div class="box algo" id="fig-5-24">
-  <div class="box-title"><a class="figref" href="#fig-5-24">图 5.24</a>　RDT_BALANCED_BIDIRECTIONAL(q<sub>I</sub>, q<sub>G</sub>)</div>
+  <div class="box-title">图 5.24　RDT_BALANCED_BIDIRECTIONAL(q<sub>I</sub>, q<sub>G</sub>)</div>
   <div class="pseudo">
     <span class="ln">T<sub>a</sub>.init(q<sub>I</sub>); T<sub>b</sub>.init(q<sub>G</sub>);</span>
     <span class="ln"><span class="kw">for</span> i = 1 <span class="kw">to</span> K <span class="kw">do</span></span>
@@ -708,7 +708,7 @@
   <li><b>查询阶段</b>：给定 \(q_I\)、\(q_G\)，用局部规划器把它们连进 \(\mathcal{G}\)，再用 2.2 节的任何离散搜索找出一串边，构成从 \(q_I\) 到 \(q_G\) 的路径。</li>
 </ul>
 <div class="box algo" id="fig-5-25">
-  <div class="box-title"><a class="figref" href="#fig-5-25">图 5.25</a>　BUILD_ROADMAP：基于采样的路线图的基本构造</div>
+  <div class="box-title">图 5.25　BUILD_ROADMAP：基于采样的路线图的基本构造</div>
   <div class="pseudo">
     <span class="ln">G.init(); i ← 0;</span>
     <span class="ln"><span class="kw">while</span> i &lt; N</span>
