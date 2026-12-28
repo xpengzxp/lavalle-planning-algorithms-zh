@@ -579,7 +579,47 @@
 "part2/ch8-feedback-motion-planning.html",
 "ch8-vfields"
 ],
+"8.7": [
+"part2/ch8-feedback-motion-planning.html",
+"ch8-filippov"
+],
+"8.8": [
+"part2/ch8-feedback-motion-planning.html",
+"ch8-tangent-s2"
+],
+"8.9": [
+"part2/ch8-feedback-motion-planning.html",
+"ch8-charts"
+],
+"8.10": [
+"part2/ch8-feedback-motion-planning.html",
+"ch8-cells"
+],
+"8.11": [
+"part2/ch8-feedback-motion-planning.html",
+"ch8-cells"
+],
+"8.12": [
+"part2/ch8-feedback-motion-planning.html",
+"ch8-optnav"
+],
+"8.13": [
+"part2/ch8-feedback-motion-planning.html",
+"ch8-optnav"
+],
+"8.15": [
+"part2/ch8-feedback-motion-planning.html",
+"ch8-cover"
+],
+"8.16": [
+"part2/ch8-feedback-motion-planning.html",
+"ch8-cover"
+],
 "8.17": [
+"part2/ch8-feedback-motion-planning.html",
+"ch8-cover"
+],
+"8.18": [
 "part2/ch8-feedback-motion-planning.html",
 "ch8-cover"
 ],
@@ -590,6 +630,14 @@
 "8.20": [
 "part2/ch8-feedback-motion-planning.html",
 "ch8-interp"
+],
+"8.21": [
+"part2/ch8-feedback-motion-planning.html",
+"ch8-vi"
+],
+"8.22": [
+"part2/ch8-feedback-motion-planning.html",
+"ch8-vi"
 ],
 "9.1": [
 "part3/ch9-basic-decision-theory.html",

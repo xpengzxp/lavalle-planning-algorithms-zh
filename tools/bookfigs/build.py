@@ -225,6 +225,15 @@ def build(chapters, figs, widgets, report=False):
                       add_svg_id, html, flags=re.S)
         for m in re.finditer(r'<svg id="fig-(\d+)-(\d+)"', html):
             placed.add(f"{m.group(1)}.{m.group(2)}")
+        # 同样的写法用在表格上（如图 8.1）：表格外层 div 后面紧跟「图 X.Y …」的小字说明
+        def add_table_id(m):
+            num = m.group(2)
+            placed.add(num)
+            return f'<div class="table-wrap" id="{fid(num)}">{m.group(1)}{num}'
+        html = re.sub(r'<div class="table-wrap">((?:(?!<div class="table-wrap").)*?</table>\s*</div>\s*<p class="small[^"]*"[^>]*>\s*(?:<[^>]+>\s*)*(?:图|Fig\.?)\s*)(\d+\.\d+)',
+                      add_table_id, html, flags=re.S)
+        for m in re.finditer(r'<div class="table-wrap" id="fig-(\d+)-(\d+)"', html):
+            placed.add(f"{m.group(1)}.{m.group(2)}")
 
         # 1) 插图：每张图放在第一次「可放置」的提及之后
         mentions = scan(html)
