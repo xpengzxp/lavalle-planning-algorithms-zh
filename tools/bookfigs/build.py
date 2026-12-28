@@ -137,7 +137,7 @@ def fig_html(d, note=""):
         pdf, page = d["photo"]
         body = (f'<div class="bf-photo"><p>{d["desc"]}</p>'
                 f'<a href="{BOOK}{pdf}#page={page}" target="_blank" rel="noopener">在原书 PDF 里看这张图（{pdf} 第 {page} 页）↗</a></div>')
-        kind = "原书照片，未重绘"
+        kind = d.get("kind", "原书照片，未重绘")
     elif d.get("html"):  # 伪代码、表格之类，用 HTML 排版
         body, kind = d["html"], d.get("kind", "据原书重排")
     else:
