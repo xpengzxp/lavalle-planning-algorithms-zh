@@ -291,6 +291,10 @@
 "part2/ch6-combinatorial-motion-planning.html",
 "vcd-cases"
 ],
+"6.3": [
+"part2/ch6-combinatorial-motion-planning.html",
+"cell-decomp"
+],
 "6.4": [
 "part2/ch6-combinatorial-motion-planning.html",
 "cell-decomp"
@@ -427,7 +431,15 @@
 "part2/ch7-extensions-of-basic-motion-planning.html",
 "tv-transitivity"
 ],
+"7.3": [
+"part2/ch7-extensions-of-basic-motion-planning.html",
+"tv-rdt"
+],
 "7.4": [
+"part2/ch7-extensions-of-basic-motion-planning.html",
+"velocity-tuning"
+],
+"7.5": [
 "part2/ch7-extensions-of-basic-motion-planning.html",
 "velocity-tuning"
 ],
@@ -450,6 +462,22 @@
 "7.11": [
 "part2/ch7-extensions-of-basic-motion-planning.html",
 "portiernia"
+],
+"7.12": [
+"part2/ch7-extensions-of-basic-motion-planning.html",
+"portiernia"
+],
+"7.13": [
+"part2/ch7-extensions-of-basic-motion-planning.html",
+"reconfig"
+],
+"7.14": [
+"part2/ch7-extensions-of-basic-motion-planning.html",
+"reconfig"
+],
+"7.15": [
+"part2/ch7-extensions-of-basic-motion-planning.html",
+"manip-sets"
 ],
 "7.16": [
 "part2/ch7-extensions-of-basic-motion-planning.html",
@@ -479,6 +507,10 @@
 "part2/ch7-extensions-of-basic-motion-planning.html",
 "reach-bound"
 ],
+"7.28": [
+"part2/ch7-extensions-of-basic-motion-planning.html",
+"carton"
+],
 "7.29": [
 "part2/ch7-extensions-of-basic-motion-planning.html",
 "carton"
@@ -486,6 +518,14 @@
 "7.30": [
 "part2/ch7-extensions-of-basic-motion-planning.html",
 "carton"
+],
+"7.31": [
+"part2/ch7-extensions-of-basic-motion-planning.html",
+"knot"
+],
+"7.33": [
+"part2/ch7-extensions-of-basic-motion-planning.html",
+"energy"
 ],
 "7.35": [
 "part2/ch7-extensions-of-basic-motion-planning.html",
@@ -504,6 +544,10 @@
 "stc"
 ],
 "7.40": [
+"part2/ch7-extensions-of-basic-motion-planning.html",
+"motion-models"
+],
+"7.41": [
 "part2/ch7-extensions-of-basic-motion-planning.html",
 "motion-models"
 ],

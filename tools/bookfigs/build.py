@@ -78,7 +78,7 @@ def scan(html):
                 stack.append((tag, m.start()))
             continue
         tags = [t for t, _ in stack]
-        if any(t in SKIP for t in tags):
+        if any(t in SKIP for t in tags) or any('class="box-title"' in html[s0:s0 + 40] for _, s0 in stack):
             continue
         for pm in PAT.finditer(s):
             nums = re.findall(NUM, pm.group(2))
@@ -157,8 +157,18 @@ def rel(from_page, to_page):
     return b.name if a == b.parent else f"../{b.parent.name}/{b.name}"
 
 
+ANCHORS = {}   # 图号 → 页面里已有 id="fig-X-Y" 的那一页（运行前扫描全站）
+
+
+def scan_anchors():
+    for p in PAGES.values():
+        for m in re.finditer(r'\bid="fig-(\d+)-(\d+)"', p.read_text(encoding="utf-8")):
+            ANCHORS.setdefault(f"{m.group(1)}.{m.group(2)}", p)
+
+
 def build(chapters, figs, widgets, report=False):
     todo = {}
+    scan_anchors()
     for K in chapters:
         page = PAGES[K]
         html = page.read_text(encoding="utf-8")
@@ -191,6 +201,8 @@ def build(chapters, figs, widgets, report=False):
                 return rel(page, owner) + "#" + fid(base)
             if base in widgets:                                  # 别章的互动图
                 return rel(page, ROOT / widgets[base][0]) + wref(widgets[base][1])
+            if base in ANCHORS and ANCHORS[base] != page:        # 别章页面里原有的算法框 / 重画
+                return rel(page, ANCHORS[base]) + "#" + fid(base)
             return None
 
         # 0) 页面里原本就有的原书图（如「图 2.4 · FORWARD SEARCH」算法框）：加锚点，算作已放置
