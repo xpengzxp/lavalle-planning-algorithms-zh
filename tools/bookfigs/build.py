@@ -142,7 +142,12 @@ def fig_html(d, note=""):
         body, kind = d["html"], d.get("kind", "据原书重排")
     else:
         body, kind = d["svg"], "据原书重绘"
-    return (f'<!-- bookfig {d["num"]} -->\n<figure class="bookfig" id="{fid(d["num"])}">{body}'
+    # 小图不要被拉伸得太大：最大显示宽度 ≈ 画布宽度 × 1.15（上限 680）
+    style = ""
+    m = re.search(r'viewBox="0 0 ([\d.]+) ', body)
+    if m and float(m.group(1)) * 1.15 < 680:
+        style = f' style="max-width:{round(float(m.group(1)) * 1.15)}px"'
+    return (f'<!-- bookfig {d["num"]} -->\n<figure class="bookfig" id="{fid(d["num"])}"{style}>{body}'
             f'<figcaption><b>图 {d["num"]}</b>（{kind}）：{cap}{note}</figcaption></figure>\n'
             f'<!-- /bookfig {d["num"]} -->\n')
 
