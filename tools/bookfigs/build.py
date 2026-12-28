@@ -223,6 +223,18 @@ def build(chapters, figs, widgets, report=False):
             return f'<svg id="{fid(num)}"{m.group(1)}>{m.group(2)}{num}'
         html = re.sub(r'<svg(?![^>]*\bid=)([^>]*)>((?:(?!<svg).)*?</svg>\s*(?:</div>\s*)?<p class="small[^"]*"[^>]*>\s*(?:<[^>]+>\s*)*(?:图|Fig\.?)\s*)(\d+\.\d+)',
                       add_svg_id, html, flags=re.S)
+        # 页面里原有的 <figure>，<figcaption> 以「图 X.Y」开头
+        def add_figure_id(m):
+            num = m.group(3)
+            placed.add(num)
+            return f'<figure id="{fid(num)}"{m.group(1)}>{m.group(2)}{num}'
+        html = re.sub(r'<figure(?![^>]*\bid=)([^>]*)>((?:(?!</figure>).)*?<figcaption[^>]*>\s*(?:<[^>]+>\s*)*图\s*)(\d+\.\d+)',
+                      add_figure_id, html, flags=re.S)
+        for m in re.finditer(r'<figure id="fig-(\d+)-(\d+)"', html):
+            placed.add(f"{m.group(1)}.{m.group(2)}")
+        # 图注写在 SVG 里面（<text>图 X.Y：…</text>）的重画
+        html = re.sub(r'<svg(?![^>]*\bid=)([^>]*)>((?:(?!</svg>).)*?<text[^>]*>\s*图\s*)(\d+\.\d+)(?=\s*[：:])',
+                      add_svg_id, html, flags=re.S)
         for m in re.finditer(r'<svg id="fig-(\d+)-(\d+)"', html):
             placed.add(f"{m.group(1)}.{m.group(2)}")
         # 同样的写法用在表格上（如图 8.1）：表格外层 div 后面紧跟「图 X.Y …」的小字说明
