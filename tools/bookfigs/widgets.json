@@ -659,6 +659,10 @@
 "part3/ch9-basic-decision-theory.html",
 "utility"
 ],
+"10.1": [
+"part3/ch10-sequential-decision-theory.html",
+"vi-lab"
+],
 "10.2": [
 "part3/ch10-sequential-decision-theory.html",
 "plan-graph"
@@ -668,6 +672,10 @@
 "cycle"
 ],
 "10.4": [
+"part3/ch10-sequential-decision-theory.html",
+"policy-iteration"
+],
+"10.5": [
 "part3/ch10-sequential-decision-theory.html",
 "policy-iteration"
 ],
@@ -714,6 +722,18 @@
 "10.19": [
 "part3/ch10-sequential-decision-theory.html",
 "nature-game"
+],
+"10.20": [
+"part3/ch10-sequential-decision-theory.html",
+"continuous-nature"
+],
+"10.21": [
+"part3/ch10-sequential-decision-theory.html",
+"door-hybrid"
+],
+"10.22": [
+"part3/ch10-sequential-decision-theory.html",
+"door-hybrid"
 ],
 "10.23": [
 "part3/ch10-sequential-decision-theory.html",
