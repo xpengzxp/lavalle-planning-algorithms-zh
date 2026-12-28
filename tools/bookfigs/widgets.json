@@ -211,9 +211,21 @@
 "part2/ch5-sampling-based-planning.html",
 "sample-compare"
 ],
+"5.5": [
+"part2/ch5-sampling-based-planning.html",
+"sample-compare"
+],
 "5.8": [
 "part2/ch5-sampling-based-planning.html",
 "sample-compare"
+],
+"5.9": [
+"part2/ch5-sampling-based-planning.html",
+"bvh"
+],
+"5.10": [
+"part2/ch5-sampling-based-planning.html",
+"bvh"
 ],
 "5.11": [
 "part2/ch5-sampling-based-planning.html",
@@ -223,9 +235,33 @@
 "part2/ch5-sampling-based-planning.html",
 "grid-search"
 ],
+"5.14": [
+"part2/ch5-sampling-based-planning.html",
+"grid-search"
+],
+"5.15": [
+"part2/ch5-sampling-based-planning.html",
+"potential-field"
+],
+"5.17": [
+"part2/ch5-sampling-based-planning.html",
+"rdt-explore"
+],
+"5.18": [
+"part2/ch5-sampling-based-planning.html",
+"rdt-explore"
+],
 "5.19": [
 "part2/ch5-sampling-based-planning.html",
 "rdt-explore"
+],
+"5.22": [
+"part2/ch5-sampling-based-planning.html",
+"rrt-planner"
+],
+"5.23": [
+"part2/ch5-sampling-based-planning.html",
+"kdtree"
 ],
 "5.24": [
 "part2/ch5-sampling-based-planning.html",
@@ -234,6 +270,10 @@
 "5.27": [
 "part2/ch5-sampling-based-planning.html",
 "grid-search"
+],
+"5.28": [
+"part2/ch5-sampling-based-planning.html",
+"visibility-roadmap"
 ],
 "5.29": [
 "part2/ch5-sampling-based-planning.html",

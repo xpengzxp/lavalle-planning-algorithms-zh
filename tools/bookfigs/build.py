@@ -204,6 +204,15 @@ def build(chapters, figs, widgets, report=False):
                       lambda m: add_box_id(m) + m.group(3), html)
         for m in re.finditer(r'<div class="box[^"]*" id="fig-([\d-]+)">', html):
             placed.add(m.group(1).replace("-", ".", 1))
+        # 页面里原本就有的重画（内联 SVG，后面紧跟一行「图 X.Y …」的小字说明）：给 SVG 加锚点
+        def add_svg_id(m):
+            num = m.group(3)
+            placed.add(num)
+            return f'<svg id="{fid(num)}"{m.group(1)}>{m.group(2)}{num}'
+        html = re.sub(r'<svg(?![^>]*\bid=)([^>]*)>((?:(?!<svg).)*?</svg>\s*(?:</div>\s*)?<p class="small[^"]*"[^>]*>\s*(?:<[^>]+>\s*)*(?:图|Fig\.?)\s*)(\d+\.\d+)',
+                      add_svg_id, html, flags=re.S)
+        for m in re.finditer(r'<svg id="fig-(\d+)-(\d+)"', html):
+            placed.add(f"{m.group(1)}.{m.group(2)}")
 
         # 1) 插图：每张图放在第一次「可放置」的提及之后
         mentions = scan(html)

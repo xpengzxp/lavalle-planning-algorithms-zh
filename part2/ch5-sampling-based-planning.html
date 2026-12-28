@@ -107,7 +107,7 @@
 <section id="overview">
 <h2 style="border-top:0;margin-top:1em">本章导读</h2>
 
-<svg class="fig51" viewBox="0 0 640 210" role="img" aria-label="图 5.1：基于采样的规划哲学">
+<svg id="fig-5-1" class="fig51" viewBox="0 0 640 210" role="img" aria-label="图 5.1：基于采样的规划哲学">
   <defs><marker id="f51a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
   <rect x="10" y="74" width="130" height="56" rx="10" fill="var(--surface-2)" stroke="var(--border-strong)"/>
   <text x="75" y="99" text-anchor="middle" font-size="14" fill="var(--text)">几何模型</text>
@@ -129,7 +129,7 @@
   <text x="362" y="72" text-anchor="middle" font-size="10.5" fill="var(--muted)">q 自由吗？</text>
   <text x="362" y="142" text-anchor="middle" font-size="10.5" fill="var(--muted)">查询 q</text>
 </svg>
-<p class="small muted" style="text-align:center">图 5.1 的重画：碰撞检测模块把规划算法和具体的几何、运动学模型隔开。规划算法只做两件事——在 C-space 里采样，以及（离散地）搜索。</p>
+<p class="small muted" style="text-align:center"><a class="figref" href="#fig-5-1">图 5.1</a> 的重画：碰撞检测模块把规划算法和具体的几何、运动学模型隔开。规划算法只做两件事——在 C-space 里采样，以及（离散地）搜索。</p>
 
 <p>这种「黑盒」分工的好处是：规划算法<b>与几何模型的具体形式无关</b>。模型是半代数集、三维三角形还是非凸多面体，全由碰撞检测模块去操心。正因为如此，这类方法在机器人、制造、生物等领域解决了由成千上万、甚至上百万个几何图元构成的问题——这些问题如果要显式表示 \(\mathcal{C}_{obs}\)，几乎不可能解。</p>
 
@@ -302,7 +302,7 @@
   <li>16 这个长度并不重要：用 8 得到的 \(\nu(1),\ldots,\nu(8)\) 完全相同（只是去掉了末尾的 0）；用 32 则前 16 个不变、再接着漂亮地延续下去。于是得到一个<b>不需要事先指定点数</b>的无穷序列，而且它在 \([0,1]/\sim\) 中稠密。</li>
 </ul>
 
-<div class="widget wide" data-widget="vdc"></div>
+<div class="widget wide" data-widget="vdc" id="w-vdc"></div>
 <div class="box intuition"><div class="box-title">试一试</div><ul>
   <li>把 i 停在 8：朴素序列只占了左半边，最大空隙（红影）是整整一半；van der Corput 已经是间距 1/8 的完美网格。</li>
   <li>点「自动」看对数图：蓝线在 i = 2, 4, 8, 16, 32 时恰好碰到 1/(2i)，其它时候夹在 1/(2i) 和 1/i 之间——这就是 5.2.3 节说的「分散度以 1/k 为界，k 为 2 的幂时是 1/(2k)」（参考代码第 2 项核对过）。</li>
@@ -335,11 +335,11 @@
 <p>序列是周期的，所以 \(M\) 通常很大（如 \(2^{31}-1\)）。周期性可能带来规律性，尤其是跨笛卡儿积生成 \(\mathbb{R}^n\) 中的点时。</p>
 <p><b>卡方检验 chi-square test</b>：设 \(\mathcal{C} = [0,1]^2\) 被分成 \(10\times10\) 个小盒子，随机取 \(k\) 个点组成 \(P\)，每个盒子应该大约有 \(k/100\) 个点。定义误差</p>
 <div class="eq">$$e(P) = \sum_{i=1}^{100}\big(b_i - k/100\big)^2, \tag{5.18}$$</div>
-<p>\(b_i\) 是第 \(i\) 个盒子里的点数，\(e(P)\) 服从卡方分布。令人意外的是，目标<b>不是</b>让 \(e(P)\) 最小：\(k = 1{,}000{,}000\) 时如果每个盒子恰好 10,000 个点，\(e(P)=0\)，这种事几乎不可能发生——误差太小反而说明「太均匀，不像随机」。这种不规则性在 Voronoi 图（图 5.3）上看得很清楚：每个样本 \(x\) 有一个 Voronoi 区域 \(\mathrm{Vor}(x)\)，其中每点到 \(x\) 最近；区域大小、形状参差不齐。对运动规划来说，这种不规则可能是坏事，5.2.3、5.2.4 的确定性方法部分修补了它（但也有缺点）。</p>
+<p>\(b_i\) 是第 \(i\) 个盒子里的点数，\(e(P)\) 服从卡方分布。令人意外的是，目标<b>不是</b>让 \(e(P)\) 最小：\(k = 1{,}000{,}000\) 时如果每个盒子恰好 10,000 个点，\(e(P)=0\)，这种事几乎不可能发生——误差太小反而说明「太均匀，不像随机」。这种不规则性在 Voronoi 图（<a class="figref" href="#w-sample-compare">图 5.3</a>）上看得很清楚：每个样本 \(x\) 有一个 Voronoi 区域 \(\mathrm{Vor}(x)\)，其中每点到 \(x\) 最近；区域大小、形状参差不齐。对运动规划来说，这种不规则可能是坏事，5.2.3、5.2.4 的确定性方法部分修补了它（但也有缺点）。</p>
 
-<div class="widget wide" data-widget="sample-compare" data-method="random" data-overlays="vor,chi"></div>
+<div class="widget wide" data-widget="sample-compare" id="w-sample-compare" data-method="random" data-overlays="vor,chi"></div>
 <div class="box intuition"><div class="box-title">试一试</div><ul>
-  <li>伪随机、k = 196（图 5.3 的点数）：看 Voronoi 单元大小差异有多大；多点几次「换个种子」，e(P) 在 0.99k ≈ 194 附近波动。<span class="muted">（补充：每个 bᵢ 是二项分布，E[e(P)] = 100 · k · (1/100)(1 − 1/100) = 0.99k，参考代码第 6 项用模拟核对过。）</span></li>
+  <li>伪随机、k = 196（<a class="figref" href="#w-sample-compare">图 5.3</a> 的点数）：看 Voronoi 单元大小差异有多大；多点几次「换个种子」，e(P) 在 0.99k ≈ 194 附近波动。<span class="muted">（补充：每个 bᵢ 是二项分布，E[e(P)] = 100 · k · (1/100)(1 − 1/100) = 0.99k，参考代码第 6 项用模拟核对过。）</span></li>
   <li>换成「LCG（坏参数）」：点全落在几条平行线上，e(P) 却未必很大——卡方检验只看盒子计数，看不出这种结构。</li>
   <li>换成「Sukharev 网格」并把 k 调到 100：e(P) = 0，完美得「不像随机」。</li>
 </ul></div>
@@ -355,13 +355,17 @@
 <p>和 Voronoi 图的联系（\(\mathbb{R}^2\)、\(L_2\)）：Voronoi 顶点（三个以上区域相交处）是离最近样本最远的候选点；在每个 Voronoi 顶点放一个开圆盘，半径等于到最近三个（或更多）样本的距离，最大的那个半径就是分散度（还要考虑边界）。</p>
 
 <h4>做好网格：Sukharev 网格</h4>
-<p>优化分散度会让点分布得更均匀——它们因此通不过统计检验，但对运动规划往往更好。设 \(\rho\) 是 \(L_\infty\)、\(X=[0,1]^n\)、点数 \(k\) 给定：把 \([0,1]^n\) 切成小正方体，每个中心放一个点，每轴 \(\lfloor k^{1/n}\rfloor\) 个（图 5.5a，\(n=2\)、\(k=196\)）。多出的点放哪儿都不影响分散度。这叫 <b>Sukharev 网格</b>，它达到最优分散度，于是任何 \(k\) 点集都满足下界</p>
+<p>优化分散度会让点分布得更均匀——它们因此通不过统计检验，但对运动规划往往更好。设 \(\rho\) 是 \(L_\infty\)、\(X=[0,1]^n\)、点数 \(k\) 给定：把 \([0,1]^n\) 切成小正方体，每个中心放一个点，每轴 \(\lfloor k^{1/n}\rfloor\) 个（<a class="figref" href="#w-sample-compare">图 5.5a</a>，\(n=2\)、\(k=196\)）。多出的点放哪儿都不影响分散度。这叫 <b>Sukharev 网格</b>，它达到最优分散度，于是任何 \(k\) 点集都满足下界</p>
 <div class="eq">$$\delta(P) \ge \frac{1}{2\left\lfloor k^{1/d}\right\rfloor}. \tag{5.20}$$</div>
 <p>这意味着保持分散度不变，所需点数随维数 \(d\) <b>指数增长</b><sup class="fn"><a href="#fn-d" id="fn-d-ref">注</a></sup>。为什么用 \(L_\infty\) 而不是更自然的 \(L_2\)？因为 \(L_2\) 情形极难优化（\(\mathbb{R}^2\) 中可以用等边三角形铺砌、每个中心放一点；但连 \([0,1]^3\) 中放固定个数点的最佳方式，对大多数 \(k\) 都还未解决）。</p>
-<p><b>其它拓扑</b>：若 \(X = [0,1]^n/\sim\) 是环面（没有边界），Sukharev 网格仍最优，而且可以整体平移而不增加分散度；平移到原点的<b>标准网格</b>也一样好（第一个点 \((0,0)\) 经等同后其实和另外 \(2^n-1\) 个角点是同一点）。圆柱则最好用 Sukharev 网格，但可以平移表现为 \(\mathbb{S}^1\) 的那些坐标。矩形（非正方形）的 \(X\) 可以用正方体铺；SO(3) 这种复杂空间没有上述意义的网格，但可以在内接正多面体（如立方体）的面上放 Sukharev 网格，再「提升」到 \(\mathbb{S}^n\) 上（图 5.6a）。</p>
+<p><b>其它拓扑</b>：若 \(X = [0,1]^n/\sim\) 是环面（没有边界），Sukharev 网格仍最优，而且可以整体平移而不增加分散度；平移到原点的<b>标准网格</b>也一样好（第一个点 \((0,0)\) 经等同后其实和另外 \(2^n-1\) 个角点是同一点）。圆柱则最好用 Sukharev 网格，但可以平移表现为 \(\mathbb{S}^1\) 的那些坐标。矩形（非正方形）的 \(X\) 可以用正方体铺；SO(3) 这种复杂空间没有上述意义的网格，但可以在内接正多面体（如立方体）的面上放 Sukharev 网格，再「提升」到 \(\mathbb{S}^n\) 上（<a class="figref" href="#fig-5-6">图 5.6a</a>）。</p>
+<!-- bookfig 5.6 -->
+<figure class="bookfig" id="fig-5-6"><svg viewBox="0 0 600 260" role="img" aria-label="(a) 把正方体面上的网格提升到球面上；(b) 生成元不正交的格点" xmlns="http://www.w3.org/2000/svg"><circle class="bf-samb" cx="140" cy="125" r="100"/><circle class="bf-fblue" cx="59.1" cy="183.7" r="1.6"/><circle class="bf-fblue" cx="60" cy="183.1" r="1.6"/><circle class="bf-fblue" cx="62.6" cy="181.4" r="1.6"/><circle class="bf-fblue" cx="67.2" cy="178.2" r="1.6"/><circle class="bf-fblue" cx="74" cy="173.5" r="1.6"/><circle class="bf-fblue" cx="82.6" cy="167.4" r="1.6"/><circle class="bf-fblue" cx="92.2" cy="160.6" r="1.6"/><circle class="bf-fblue" cx="101.9" cy="153.6" r="1.6"/><circle class="bf-fblue" cx="111" cy="147.1" r="1.6"/><circle class="bf-fblue" cx="53" cy="173.2" r="1.6"/><circle class="bf-fblue" cx="54.8" cy="171" r="1.6"/><circle class="bf-fblue" cx="59.2" cy="167.2" r="1.6"/><circle class="bf-fblue" cx="66.5" cy="161.8" r="1.6"/><circle class="bf-fblue" cx="76.3" cy="155.2" r="1.6"/><circle class="bf-fblue" cx="87.4" cy="148" r="1.6"/><circle class="bf-fblue" cx="98.5" cy="141.1" r="1.6"/><circle class="bf-fblue" cx="108.9" cy="134.9" r="1.6"/><circle class="bf-fblue" cx="46.7" cy="160.6" r="1.6"/><circle class="bf-fblue" cx="47.6" cy="157.4" r="1.6"/><circle class="bf-fblue" cx="51.6" cy="152.7" r="1.6"/><circle class="bf-fblue" cx="59.3" cy="146.6" r="1.6"/><circle class="bf-fblue" cx="70.3" cy="139.6" r="1.6"/><circle class="bf-fblue" cx="82.9" cy="132.6" r="1.6"/><circle class="bf-fblue" cx="95.5" cy="126.2" r="1.6"/><circle class="bf-fblue" cx="107" cy="120.9" r="1.6"/><circle class="bf-fblue" cx="42.2" cy="140.9" r="1.6"/><circle class="bf-fblue" cx="45.8" cy="134.9" r="1.6"/><circle class="bf-fblue" cx="53.8" cy="127.9" r="1.6"/><circle class="bf-fblue" cx="65.7" cy="120.9" r="1.6"/><circle class="bf-fblue" cx="79.6" cy="114.5" r="1.6"/><circle class="bf-fblue" cx="93.4" cy="109.4" r="1.6"/><circle class="bf-fblue" cx="105.7" cy="105.5" r="1.6"/><circle class="bf-fblue" cx="40.2" cy="122.4" r="1.6"/><circle class="bf-fblue" cx="43.6" cy="115" r="1.6"/><circle class="bf-fblue" cx="51.7" cy="107.4" r="1.6"/><circle class="bf-fblue" cx="64" cy="100.7" r="1.6"/><circle class="bf-fblue" cx="78.4" cy="95.5" r="1.6"/><circle class="bf-fblue" cx="92.6" cy="92" r="1.6"/><circle class="bf-fblue" cx="105.2" cy="89.9" r="1.6"/><circle class="bf-fblue" cx="45.8" cy="95.6" r="1.6"/><circle class="bf-fblue" cx="53.8" cy="87.7" r="1.6"/><circle class="bf-fblue" cx="65.7" cy="81.6" r="1.6"/><circle class="bf-fblue" cx="79.6" cy="77.6" r="1.6"/><circle class="bf-fblue" cx="93.4" cy="75.7" r="1.6"/><circle class="bf-fblue" cx="105.7" cy="75.2" r="1.6"/><circle class="bf-fblue" cx="51.6" cy="78.9" r="1.6"/><circle class="bf-fblue" cx="59.3" cy="71.3" r="1.6"/><circle class="bf-fblue" cx="70.3" cy="65.8" r="1.6"/><circle class="bf-fblue" cx="82.9" cy="62.8" r="1.6"/><circle class="bf-fblue" cx="95.5" cy="61.9" r="1.6"/><circle class="bf-fblue" cx="107" cy="62.4" r="1.6"/><circle class="bf-fblue" cx="59.2" cy="66.1" r="1.6"/><circle class="bf-fblue" cx="66.5" cy="58.9" r="1.6"/><circle class="bf-fblue" cx="76.3" cy="54" r="1.6"/><circle class="bf-fblue" cx="87.4" cy="51.6" r="1.6"/><circle class="bf-fblue" cx="98.5" cy="51.2" r="1.6"/><circle class="bf-fblue" cx="108.9" cy="52.2" r="1.6"/><circle class="bf-fblue" cx="74" cy="50.3" r="1.6"/><circle class="bf-fblue" cx="82.6" cy="45.8" r="1.6"/><circle class="bf-fblue" cx="92.2" cy="43.6" r="1.6"/><circle class="bf-fblue" cx="101.9" cy="43.4" r="1.6"/><circle class="bf-fblue" cx="111" cy="44.4" r="1.6"/><circle class="bf-fblue" cx="212.8" cy="193.3" r="1.6"/><circle class="bf-fblue" cx="217.4" cy="185.5" r="1.6"/><circle class="bf-fblue" cx="220" cy="177.1" r="1.6"/><circle class="bf-fblue" cx="220.9" cy="169" r="1.6"/><circle class="bf-fblue" cx="225.2" cy="175.5" r="1.6"/><circle class="bf-fblue" cx="227" cy="166.7" r="1.6"/><circle class="bf-fblue" cx="227" cy="158.4" r="1.6"/><circle class="bf-fblue" cx="232.4" cy="162.3" r="1.6"/><circle class="bf-fblue" cx="233.3" cy="153.7" r="1.6"/><circle class="bf-fblue" cx="232.2" cy="145.8" r="1.6"/><circle class="bf-fblue" cx="237.8" cy="146" r="1.6"/><circle class="bf-fblue" cx="237.8" cy="138.2" r="1.6"/><circle class="bf-fblue" cx="235.9" cy="131.5" r="1.6"/><circle class="bf-fblue" cx="239.5" cy="121.3" r="1.6"/><circle class="bf-fblue" cx="237.2" cy="116.2" r="1.6"/><circle class="bf-fblue" cx="237.8" cy="104.5" r="1.6"/><circle class="bf-fblue" cx="235.9" cy="101.1" r="1.6"/><circle class="bf-fblue" cx="232.2" cy="87.4" r="1.6"/><circle class="bf-fblue" cx="227" cy="75.7" r="1.6"/><circle class="bf-fblue" cx="65.2" cy="191.3" r="1.6"/><circle class="bf-fblue" cx="66.6" cy="191.3" r="1.6"/><circle class="bf-fblue" cx="69.5" cy="190.1" r="1.6"/><circle class="bf-fblue" cx="74.4" cy="187.3" r="1.6"/><circle class="bf-fblue" cx="81.3" cy="182.6" r="1.6"/><circle class="bf-fblue" cx="89.8" cy="176.4" r="1.6"/><circle class="bf-fblue" cx="99.1" cy="169.2" r="1.6"/><circle class="bf-fblue" cx="108.4" cy="161.8" r="1.6"/><circle class="bf-fblue" cx="117.1" cy="154.7" r="1.6"/><circle class="bf-fblue" cx="74.4" cy="200" r="1.6"/><circle class="bf-fblue" cx="77.8" cy="199.7" r="1.6"/><circle class="bf-fblue" cx="83.3" cy="197.3" r="1.6"/><circle class="bf-fblue" cx="91" cy="192.4" r="1.6"/><circle class="bf-fblue" cx="100.4" cy="185.3" r="1.6"/><circle class="bf-fblue" cx="110.3" cy="176.7" r="1.6"/><circle class="bf-fblue" cx="119.9" cy="167.9" r="1.6"/><circle class="bf-fblue" cx="128.5" cy="159.5" r="1.6"/><circle class="bf-fblue" cx="85" cy="208.5" r="1.6"/><circle class="bf-fblue" cx="89.1" cy="209.3" r="1.6"/><circle class="bf-fblue" cx="95.5" cy="207.6" r="1.6"/><circle class="bf-fblue" cx="104.1" cy="202.6" r="1.6"/><circle class="bf-fblue" cx="114.2" cy="194.5" r="1.6"/><circle class="bf-fblue" cx="124.4" cy="184.4" r="1.6"/><circle class="bf-fblue" cx="133.8" cy="174" r="1.6"/><circle class="bf-fblue" cx="141.8" cy="164.4" r="1.6"/><circle class="bf-fblue" cx="103.7" cy="217.7" r="1.6"/><circle class="bf-fblue" cx="111.3" cy="216.7" r="1.6"/><circle class="bf-fblue" cx="120.8" cy="211.7" r="1.6"/><circle class="bf-fblue" cx="131.2" cy="202.7" r="1.6"/><circle class="bf-fblue" cx="141.1" cy="191.4" r="1.6"/><circle class="bf-fblue" cx="149.6" cy="179.6" r="1.6"/><circle class="bf-fblue" cx="156.3" cy="168.8" r="1.6"/><circle class="bf-fblue" cx="120.9" cy="223.2" r="1.6"/><circle class="bf-fblue" cx="129.8" cy="222.7" r="1.6"/><circle class="bf-fblue" cx="140" cy="217.7" r="1.6"/><circle class="bf-fblue" cx="150.2" cy="208.3" r="1.6"/><circle class="bf-fblue" cx="159.1" cy="196.3" r="1.6"/><circle class="bf-fblue" cx="166" cy="183.8" r="1.6"/><circle class="bf-fblue" cx="171.2" cy="172.3" r="1.6"/><circle class="bf-fblue" cx="148.8" cy="224.2" r="1.6"/><circle class="bf-fblue" cx="159.2" cy="219.3" r="1.6"/><circle class="bf-fblue" cx="168.7" cy="210.2" r="1.6"/><circle class="bf-fblue" cx="176.3" cy="198.4" r="1.6"/><circle class="bf-fblue" cx="181.7" cy="186" r="1.6"/><circle class="bf-fblue" cx="185.2" cy="174.6" r="1.6"/><circle class="bf-fblue" cx="175.9" cy="216.9" r="1.6"/><circle class="bf-fblue" cx="184.5" cy="208.4" r="1.6"/><circle class="bf-fblue" cx="190.9" cy="197.7" r="1.6"/><circle class="bf-fblue" cx="195" cy="186.2" r="1.6"/><circle class="bf-fblue" cx="197.4" cy="175.5" r="1.6"/><circle class="bf-fblue" cx="189" cy="211.9" r="1.6"/><circle class="bf-fblue" cx="196.7" cy="204.4" r="1.6"/><circle class="bf-fblue" cx="202.2" cy="195" r="1.6"/><circle class="bf-fblue" cx="205.6" cy="184.9" r="1.6"/><circle class="bf-fblue" cx="207.3" cy="175.2" r="1.6"/><circle class="bf-fblue" cx="205.6" cy="199.5" r="1.6"/><circle class="bf-fblue" cx="210.5" cy="191.4" r="1.6"/><circle class="bf-fblue" cx="213.4" cy="182.7" r="1.6"/><circle class="bf-fblue" cx="214.8" cy="174.1" r="1.6"/><circle class="bf-fblue" cx="81.3" cy="44" r="1.6"/><circle class="bf-fblue" cx="89.8" cy="39.7" r="1.6"/><circle class="bf-fblue" cx="99.1" cy="37.7" r="1.6"/><circle class="bf-fblue" cx="108.4" cy="37.8" r="1.6"/><circle class="bf-fblue" cx="117.1" cy="39.2" r="1.6"/><circle class="bf-fblue" cx="100.4" cy="33.5" r="1.6"/><circle class="bf-fblue" cx="110.3" cy="32" r="1.6"/><circle class="bf-fblue" cx="119.9" cy="33" r="1.6"/><circle class="bf-fblue" cx="128.5" cy="35.5" r="1.6"/><circle class="bf-fblue" cx="114.2" cy="28.4" r="1.6"/><circle class="bf-fblue" cx="124.4" cy="27.4" r="1.6"/><circle class="bf-fblue" cx="133.8" cy="29.3" r="1.6"/><circle class="bf-fblue" cx="141.8" cy="32.8" r="1.6"/><circle class="bf-fblue" cx="141.1" cy="25.3" r="1.6"/><circle class="bf-fblue" cx="149.6" cy="27.9" r="1.6"/><circle class="bf-fblue" cx="156.3" cy="32.1" r="1.6"/><circle class="bf-fblue" cx="166" cy="29.5" r="1.6"/><circle class="bf-fblue" cx="171.2" cy="33.7" r="1.6"/><circle class="bf-fblue" cx="181.7" cy="34.3" r="1.6"/><circle class="bf-fblue" cx="185.2" cy="37.8" r="1.6"/><circle class="bf-fblue" cx="197.4" cy="43.9" r="1.6"/><circle class="bf-fblue" cx="207.3" cy="51.1" r="1.6"/><circle class="bf-fblue" cx="120.4" cy="146" r="1.6"/><circle class="bf-fblue" cx="118.9" cy="133.8" r="1.6"/><circle class="bf-fblue" cx="117.6" cy="119.7" r="1.6"/><circle class="bf-fblue" cx="116.7" cy="104.3" r="1.6"/><circle class="bf-fblue" cx="116.4" cy="88.6" r="1.6"/><circle class="bf-fblue" cx="116.7" cy="73.9" r="1.6"/><circle class="bf-fblue" cx="117.6" cy="61.2" r="1.6"/><circle class="bf-fblue" cx="118.9" cy="51.1" r="1.6"/><circle class="bf-fblue" cx="120.4" cy="43.4" r="1.6"/><circle class="bf-fblue" cx="132" cy="150.2" r="1.6"/><circle class="bf-fblue" cx="131.3" cy="137.4" r="1.6"/><circle class="bf-fblue" cx="130.7" cy="122.2" r="1.6"/><circle class="bf-fblue" cx="130.3" cy="105.2" r="1.6"/><circle class="bf-fblue" cx="130.1" cy="87.7" r="1.6"/><circle class="bf-fblue" cx="130.3" cy="71.5" r="1.6"/><circle class="bf-fblue" cx="130.7" cy="57.9" r="1.6"/><circle class="bf-fblue" cx="131.3" cy="47.4" r="1.6"/><circle class="bf-fblue" cx="132" cy="39.9" r="1.6"/><circle class="bf-fblue" cx="145.5" cy="154.5" r="1.6"/><circle class="bf-fblue" cx="146" cy="141.3" r="1.6"/><circle class="bf-fblue" cx="146.5" cy="125.3" r="1.6"/><circle class="bf-fblue" cx="146.9" cy="106.8" r="1.6"/><circle class="bf-fblue" cx="147" cy="87.6" r="1.6"/><circle class="bf-fblue" cx="146.9" cy="69.9" r="1.6"/><circle class="bf-fblue" cx="146.5" cy="55.5" r="1.6"/><circle class="bf-fblue" cx="146" cy="44.8" r="1.6"/><circle class="bf-fblue" cx="145.5" cy="37.5" r="1.6"/><circle class="bf-fblue" cx="160.1" cy="158.5" r="1.6"/><circle class="bf-fblue" cx="162.4" cy="145.3" r="1.6"/><circle class="bf-fblue" cx="164.5" cy="128.8" r="1.6"/><circle class="bf-fblue" cx="166.1" cy="109.4" r="1.6"/><circle class="bf-fblue" cx="166.7" cy="88.9" r="1.6"/><circle class="bf-fblue" cx="166.1" cy="70.1" r="1.6"/><circle class="bf-fblue" cx="164.5" cy="55" r="1.6"/><circle class="bf-fblue" cx="162.4" cy="44.2" r="1.6"/><circle class="bf-fblue" cx="160.1" cy="37" r="1.6"/><circle class="bf-fblue" cx="175.1" cy="161.9" r="1.6"/><circle class="bf-fblue" cx="179.1" cy="148.9" r="1.6"/><circle class="bf-fblue" cx="182.9" cy="132.4" r="1.6"/><circle class="bf-fblue" cx="185.8" cy="112.8" r="1.6"/><circle class="bf-fblue" cx="186.9" cy="91.9" r="1.6"/><circle class="bf-fblue" cx="185.8" cy="72.6" r="1.6"/><circle class="bf-fblue" cx="182.9" cy="57.1" r="1.6"/><circle class="bf-fblue" cx="179.1" cy="46" r="1.6"/><circle class="bf-fblue" cx="175.1" cy="38.7" r="1.6"/><circle class="bf-fblue" cx="189.1" cy="164.3" r="1.6"/><circle class="bf-fblue" cx="194.5" cy="151.7" r="1.6"/><circle class="bf-fblue" cx="199.6" cy="135.8" r="1.6"/><circle class="bf-fblue" cx="203.5" cy="116.8" r="1.6"/><circle class="bf-fblue" cx="205" cy="96.5" r="1.6"/><circle class="bf-fblue" cx="203.5" cy="77.5" r="1.6"/><circle class="bf-fblue" cx="199.6" cy="62" r="1.6"/><circle class="bf-fblue" cx="194.5" cy="50.6" r="1.6"/><circle class="bf-fblue" cx="189.1" cy="42.7" r="1.6"/><circle class="bf-fblue" cx="201.1" cy="165.5" r="1.6"/><circle class="bf-fblue" cx="207.3" cy="153.5" r="1.6"/><circle class="bf-fblue" cx="213" cy="138.5" r="1.6"/><circle class="bf-fblue" cx="217.2" cy="120.8" r="1.6"/><circle class="bf-fblue" cx="218.8" cy="101.9" r="1.6"/><circle class="bf-fblue" cx="217.2" cy="83.9" r="1.6"/><circle class="bf-fblue" cx="213" cy="68.7" r="1.6"/><circle class="bf-fblue" cx="207.3" cy="57" r="1.6"/><circle class="bf-fblue" cx="201.1" cy="48.6" r="1.6"/><circle class="bf-fblue" cx="210.8" cy="165.9" r="1.6"/><circle class="bf-fblue" cx="217" cy="154.4" r="1.6"/><circle class="bf-fblue" cx="222.6" cy="140.5" r="1.6"/><circle class="bf-fblue" cx="226.6" cy="124.4" r="1.6"/><circle class="bf-fblue" cx="228" cy="107.2" r="1.6"/><circle class="bf-fblue" cx="226.6" cy="90.7" r="1.6"/><circle class="bf-fblue" cx="222.6" cy="76.2" r="1.6"/><circle class="bf-fblue" cx="217" cy="64.5" r="1.6"/><circle class="bf-fblue" cx="210.8" cy="55.6" r="1.6"/><circle class="bf-fblue" cx="218.1" cy="165.4" r="1.6"/><circle class="bf-fblue" cx="223.9" cy="154.7" r="1.6"/><circle class="bf-fblue" cx="229" cy="141.9" r="1.6"/><circle class="bf-fblue" cx="232.5" cy="127.3" r="1.6"/><circle class="bf-fblue" cx="233.7" cy="112" r="1.6"/><circle class="bf-fblue" cx="232.5" cy="96.9" r="1.6"/><circle class="bf-fblue" cx="229" cy="83.4" r="1.6"/><circle class="bf-fblue" cx="223.9" cy="72" r="1.6"/><circle class="bf-fblue" cx="218.1" cy="62.8" r="1.6"/><text class="bf-tm" x="140" y="248" text-anchor="middle" dominant-baseline="middle">(a) 正方体面上的网格提升到球面</text><circle class="bf-pt" cx="345" cy="190" r="3"/><circle class="bf-pt" cx="379" cy="190" r="3"/><circle class="bf-pt" cx="413" cy="190" r="3"/><circle class="bf-pt" cx="447" cy="190" r="3"/><circle class="bf-pt" cx="481" cy="190" r="3"/><circle class="bf-pt" cx="515" cy="190" r="3"/><circle class="bf-pt" cx="549" cy="190" r="3"/><circle class="bf-pt" cx="333" cy="160" r="3"/><circle class="bf-pt" cx="367" cy="160" r="3"/><circle class="bf-pt" cx="401" cy="160" r="3"/><circle class="bf-pt" cx="435" cy="160" r="3"/><circle class="bf-pt" cx="469" cy="160" r="3"/><circle class="bf-pt" cx="503" cy="160" r="3"/><circle class="bf-pt" cx="537" cy="160" r="3"/><circle class="bf-pt" cx="571" cy="160" r="3"/><circle class="bf-pt" cx="355" cy="130" r="3"/><circle class="bf-pt" cx="389" cy="130" r="3"/><circle class="bf-pt" cx="423" cy="130" r="3"/><circle class="bf-pt" cx="457" cy="130" r="3"/><circle class="bf-pt" cx="491" cy="130" r="3"/><circle class="bf-pt" cx="525" cy="130" r="3"/><circle class="bf-pt" cx="559" cy="130" r="3"/><circle class="bf-pt" cx="377" cy="100" r="3"/><circle class="bf-pt" cx="411" cy="100" r="3"/><circle class="bf-pt" cx="445" cy="100" r="3"/><circle class="bf-pt" cx="479" cy="100" r="3"/><circle class="bf-pt" cx="513" cy="100" r="3"/><circle class="bf-pt" cx="547" cy="100" r="3"/><circle class="bf-pt" cx="581" cy="100" r="3"/><circle class="bf-pt" cx="399" cy="70" r="3"/><circle class="bf-pt" cx="433" cy="70" r="3"/><circle class="bf-pt" cx="467" cy="70" r="3"/><circle class="bf-pt" cx="501" cy="70" r="3"/><circle class="bf-pt" cx="535" cy="70" r="3"/><circle class="bf-pt" cx="569" cy="70" r="3"/><circle class="bf-pt" cx="421" cy="40" r="3"/><circle class="bf-pt" cx="455" cy="40" r="3"/><circle class="bf-pt" cx="489" cy="40" r="3"/><circle class="bf-pt" cx="523" cy="40" r="3"/><circle class="bf-pt" cx="557" cy="40" r="3"/><line class="bf-ln bf-red bf-w2" x1="345" y1="190" x2="364.2" y2="163.9"/><polygon class="bf-fred" points="367,160 366.1,168 359.7,163.2"/><line class="bf-ln bf-red bf-w2" x1="345" y1="190" x2="374.2" y2="190"/><polygon class="bf-fred" points="379,190 372.1,194 372.1,186"/><text class="bf-t bf-it" x="347" y="164" text-anchor="middle" dominant-baseline="middle">g<tspan baseline-shift="sub" font-size="72%">1</tspan></text><text class="bf-t bf-it" x="365" y="204" text-anchor="middle" dominant-baseline="middle">g<tspan baseline-shift="sub" font-size="72%">2</tspan></text><text class="bf-tm" x="450" y="248" text-anchor="middle" dominant-baseline="middle">(b) 生成元不必正交的格点 x = Σ k<tspan baseline-shift="sub" font-size="72%">j</tspan> g<tspan baseline-shift="sub" font-size="72%">j</tspan></text></svg><figcaption><b>图 5.6</b>（据原书重绘）：(a) 像 SO(3) 这样的复杂空间没有通常意义的网格，但可以在内接正方体的每个面上放网格，再「提升」到球面上，得到一个略有变形的网格；(b) 格点可以看成生成元不必正交的网格：x = Σ k<sub>j</sub> g<sub>j</sub>。</figcaption></figure>
+<!-- /bookfig 5.6 -->
+
 <p><b>例 5.15</b>：\(n=2\)、\(k=9\)、\(X=[0,1]^2\) 时，Sukharev 网格的坐标取 1/6、1/2、5/6，\(L_\infty\) 分散度 1/6，点间距 1/3（恰好是分散度的两倍）。若 \(X\) 是环面，九个点可以平移成标准网格（坐标 0、1/3、2/3），分散度和间距都不变。<span class="muted">（参考代码第 3 项：数值核对了这两个 1/6；补充：同一个标准网格放在<b>正方形</b>上分散度是 1/3，因为角 (1,1) 离最近点 1/3。）</span></p>
 
-<div class="widget wide" data-widget="sample-compare" data-method="sukharev" data-metric="linf" data-k="9" data-overlays="vor,ball"></div>
+<div class="widget wide" data-widget="sample-compare" id="w-sample-compare" data-method="sukharev" data-metric="linf" data-k="9" data-overlays="vor,ball"></div>
 <div class="box intuition"><div class="box-title">试一试</div><ul>
   <li>Sukharev、L∞、k = 9：分散度 = 1/6 ≈ 0.1667，恰好等于下界 (5.20)。换成「标准网格」：正方形上变成 1/3；切到「环面」又回到 1/6（例 5.15）。</li>
   <li>k 从 9 拖到 15：Sukharev 多出的 6 个点（灰色）随便放，分散度仍是 1/6；到 16 才降到 1/8。</li>
@@ -370,7 +374,7 @@
 
 <p><b>格 lattice</b>：网格有格结构，邻居只要加减向量就能得到。设 \(g_j\) 是 \(n\) 维<b>生成元 generator</b>，格点可以写成</p>
 <div class="eq">$$x = \sum_{j=1}^{n} k_j\,g_j \tag{5.21}$$</div>
-<p>（\(n\) 个独立生成元，图 5.6b）。在 2D 网格里生成元就是「上」和「右」：\(X=[0,100]^2\)、整数间距时，(50,50) 的邻居是加上 (0,1)、(0,−1)、(−1,0)、(1,0)。一般的格生成元不必正交（图 5.5b）。5.4.2 节会用格结构来定义搜索图。</p>
+<p>（\(n\) 个独立生成元，<a class="figref" href="#fig-5-6">图 5.6b</a>）。在 2D 网格里生成元就是「上」和「右」：\(X=[0,100]^2\)、整数间距时，(50,50) 的邻居是加上 (0,1)、(0,−1)、(−1,0)、(1,0)。一般的格生成元不必正交（<a class="figref" href="#w-sample-compare">图 5.5b</a>）。5.4.2 节会用格结构来定义搜索图。</p>
 
 <h4>无穷网格序列与分散度界</h4>
 <p>点数 \(k\) 事先未知时，需要一个对任何维数都有 van der Corput 那种好性质的无穷序列——<b>多分辨率网格 multi-resolution grid</b>：分辨率反复加倍。\(\mathbb{R}^n\) 中先在原点放一点；放满 \(2^n\) 个点时每轴 2 个；\(4^n\) 个点时每轴 4 个；一般地 \(2^{ni}\) 个点时每轴 \(2^i\) 个。若只允许完整网格，高维时就没法用：\(n = 10\) 时完整网格出现在 1、\(2^{10}\)、\(2^{20}\)、\(2^{30}\)……个样本处。所以必须接受<b>部分网格</b>，并定义一个把点放得很好的无穷序列。</p>
@@ -389,8 +393,12 @@
   <div class="box-title">定义：差异 discrepancy</div>
   <p>设 \(X\) 是测度空间（如 \([0,1]^n\)），\(\mathcal{R}\) 是 \(X\) 的一族子集，称为<b>值域空间 range space</b>，通常取所有轴对齐矩形。对 \(k\) 个样本 \(P\)：</p>
   <div class="eq">$$D(P,\mathcal{R}) = \sup_{R\in\mathcal{R}}\left\{\left|\frac{|P\cap R|}{k} - \frac{\mu(R)}{\mu(X)}\right|\right\}, \tag{5.22}$$</div>
-  <p style="margin:0">\(|P\cap R|\) 是落在 \(R\) 里的点数。每一项都在问：用 \(P\) 估计 \(R\) 的体积准不准？例如 \(\mu(R) = 1/5\) 时，希望约 1/5 的点落在 \(R\) 中。差异就是所有 \(R\) 上最大的估计误差（图 5.7）。它和卡方检验有关，但对<b>所有可能的盒子</b>取最坏情况。</p>
+  <p style="margin:0">\(|P\cap R|\) 是落在 \(R\) 里的点数。每一项都在问：用 \(P\) 估计 \(R\) 的体积准不准？例如 \(\mu(R) = 1/5\) 时，希望约 1/5 的点落在 \(R\) 中。差异就是所有 \(R\) 上最大的估计误差（<a class="figref" href="#fig-5-7">图 5.7</a>）。它和卡方检验有关，但对<b>所有可能的盒子</b>取最坏情况。</p>
 </div>
+<!-- bookfig 5.7 -->
+<figure class="bookfig" id="fig-5-7" style="max-width:368px"><svg viewBox="0 0 320 280" role="img" aria-label="差异度量：看落在盒子 R 里的点数是否和 R 的面积成比例" xmlns="http://www.w3.org/2000/svg"><rect class="bf-box" x="30" y="15" width="250" height="250"/><rect class="bf-samb" x="100" y="95" width="85" height="65"/><text class="bf-t bf-it" x="110" y="150" text-anchor="middle" dominant-baseline="middle">R</text><circle class="bf-pt" cx="48" cy="161" r="2.6"/><circle class="bf-pt" cx="42.5" cy="143.3" r="2.6"/><circle class="bf-pt" cx="266.5" cy="90.9" r="2.6"/><circle class="bf-pt" cx="266" cy="171.8" r="2.6"/><circle class="bf-pt" cx="244.9" cy="27.6" r="2.6"/><circle class="bf-pt" cx="210.1" cy="143.9" r="2.6"/><circle class="bf-pt" cx="179.4" cy="111.4" r="2.6"/><circle class="bf-pt" cx="266.6" cy="176.3" r="2.6"/><circle class="bf-pt" cx="207.8" cy="182.9" r="2.6"/><circle class="bf-pt" cx="165.8" cy="213.3" r="2.6"/><circle class="bf-pt" cx="182.2" cy="155.3" r="2.6"/><circle class="bf-pt" cx="70.6" cy="153.2" r="2.6"/><circle class="bf-pt" cx="74.1" cy="160.2" r="2.6"/><circle class="bf-pt" cx="137.8" cy="201.4" r="2.6"/><circle class="bf-pt" cx="175.9" cy="108.4" r="2.6"/><circle class="bf-pt" cx="159.2" cy="74.4" r="2.6"/><circle class="bf-pt" cx="267.7" cy="223.2" r="2.6"/><circle class="bf-pt" cx="130.5" cy="73.9" r="2.6"/><circle class="bf-pt" cx="142.4" cy="172.4" r="2.6"/><circle class="bf-pt" cx="142.3" cy="243.2" r="2.6"/><circle class="bf-pt" cx="49.9" cy="102.9" r="2.6"/><circle class="bf-pt" cx="158.9" cy="33.7" r="2.6"/><circle class="bf-pt" cx="147.1" cy="156.9" r="2.6"/><circle class="bf-pt" cx="109.1" cy="255.6" r="2.6"/><circle class="bf-pt" cx="119.7" cy="109.1" r="2.6"/><circle class="bf-pt" cx="177.2" cy="84.9" r="2.6"/><circle class="bf-pt" cx="148.3" cy="59.6" r="2.6"/><circle class="bf-pt" cx="51.1" cy="183.3" r="2.6"/><circle class="bf-pt" cx="103.1" cy="60.6" r="2.6"/><circle class="bf-pt" cx="98.4" cy="120.4" r="2.6"/><circle class="bf-pt" cx="72.4" cy="185.6" r="2.6"/><circle class="bf-pt" cx="207" cy="250" r="2.6"/><text class="bf-tm" x="155" y="271" text-anchor="middle" dominant-baseline="middle"></text></svg><figcaption><b>图 5.7</b>（据原书重绘）：差异（discrepancy）衡量的是：落进盒子 R 的点数是否和 R 的体积成比例。这里 R 占面积的 9%，32 个点里落进去 5 个（理想是约 2.8 个）。差异取所有轴对齐盒子上最坏的那个误差。</figcaption></figure>
+<!-- /bookfig 5.7 -->
+
 <p><b>渐近界</b>（轴对齐盒子、\([0,1]^n\)）：单个序列（\(k\) 不指定）最好是 \(O(k^{-1}\log^n k)\)；若对每个 \(k\) 都可以重新选一组点，最好是 \(O(k^{-1}\log^{n-1} k)\)——后者更低，因为每个点集都可以完全不同，而序列只能在已有点上逐个添加。</p>
 <p><b>差异与分散度的关系</b>：对任何 \(P\subset[0,1]^n\)，</p>
 <div class="eq">$$\delta(P, L_\infty) \le D(P,\mathcal{R})^{1/d}, \tag{5.23}$$</div>
@@ -405,13 +413,13 @@
 <p>若点数 \(k\) 已知，<b>Hammersley 点集</b>分布得更好：只用 \(n-1\) 个不同素数<sup class="fn"><a href="#fn-d">注</a></sup>，从 \(i=0\) 开始，第 \(i\) 个样本是</p>
 <div class="eq">$$\big(i/k,\ r(i,p_1),\ \ldots,\ r(i,p_{n-1})\big). \tag{5.26}$$</div>
 <p>两者都达到渐近最优差异，但渐近分析里的常数随维数增长得比指数还快（分散度的常数也指数增长，远不如 5.2.3 的方法），维数超过 10 左右性能明显变差。<span class="muted">（参考代码第 5 项列出了 Halton 与 Hammersley 的前 8 个点。）</span></p>
-<p><b>(t,s)-序列 / (t,m,s)-网</b>的关键是在一些特殊的「规范矩形」上强制零差异，其余矩形只贡献很小的差异；最有名的是 Sobol' 和 Faure 序列，Niederreiter–Xing 序列有已知最好的渐近常数 \((a/n)^n\)。<b>格</b>则是允许非正交轴的网格推广：取正无理数 \(\alpha\)，对固定的 \(k\)，第 \(i\) 个点是 \((i/k, \{i\alpha\})\)，\(\{\cdot\}\) 表示小数部分；图 5.5b 取黄金比 \(\alpha = (\sqrt5+1)/2\)。\(n\) 维时选 \(n-1\) 个不同的无理数：</p>
+<p><b>(t,s)-序列 / (t,m,s)-网</b>的关键是在一些特殊的「规范矩形」上强制零差异，其余矩形只贡献很小的差异；最有名的是 Sobol' 和 Faure 序列，Niederreiter–Xing 序列有已知最好的渐近常数 \((a/n)^n\)。<b>格</b>则是允许非正交轴的网格推广：取正无理数 \(\alpha\)，对固定的 \(k\)，第 \(i\) 个点是 \((i/k, \{i\alpha\})\)，\(\{\cdot\}\) 表示小数部分；<a class="figref" href="#w-sample-compare">图 5.5b</a> 取黄金比 \(\alpha = (\sqrt5+1)/2\)。\(n\) 维时选 \(n-1\) 个不同的无理数：</p>
 <div class="eq">$$\Big(\frac{i}{k},\ \{i\alpha_1\},\ \ldots,\ \{i\alpha_{n-1}\}\Big). \tag{5.27}$$</div>
 <p>近期分析表明某些格点集的渐近差异非常接近最好的非格点集，所以把点限制在格上几乎不损失性能，还额外得到规则的邻域结构，对路径规划很有用。传统上格需要事先指定 \(k\)，但「可扩展格」（无穷序列）越来越受关注。</p>
 
-<div class="widget wide" data-widget="sample-compare" data-method="halton" data-overlays="vor,disc"></div>
+<div class="widget wide" data-widget="sample-compare" id="w-sample-compare" data-method="halton" data-overlays="vor,disc"></div>
 <div class="box intuition"><div class="box-title">试一试</div><ul>
-  <li>Halton vs 伪随机（k = 196）：Halton 的 Voronoi 单元更整齐（对比图 5.8a 与 5.3），分散度和星差异通常都更低。</li>
+  <li>Halton vs 伪随机（k = 196）：Halton 的 Voronoi 单元更整齐（对比<a class="figref" href="#w-sample-compare">图 5.8a</a> 与 <a class="figref" href="#w-sample-compare">5.3</a>），分散度和星差异通常都更低。</li>
   <li>打开「最差的锚定盒」：紫框是使差异最大的那个盒子，框里的点数和「面积 × k」差得最多。网格（标准 / Sukharev）在这里吃亏——它们分散度低、差异却高，正是 (5.23) 之后那句话。</li>
   <li>比较 Hammersley 和「黄金比格点」：都要事先知道 k，第一个坐标都是 i/k。<span class="muted">（补充说明：这里显示的是只取一角在原点的「星差异」D*，比 (5.22) 的全体盒子好算；两者满足 D* ≤ D ≤ 2ᵈD*。）</span></li>
 </ul></div>
@@ -438,26 +446,26 @@
   <li>尽可能<b>紧</b>地贴合物体；</li>
   <li>两个区域的相交测试尽可能<b>快</b>。</li>
 </ol>
-<p>图 5.9 给出 L 形物体的四种常见选择：(a) 球、(b) 轴对齐包围盒 AABB、(c) 有向包围盒 OBB、(d) 凸包——通常一个比一个紧，但相交测试也一个比一个贵。</p>
-<p><b>建树</b>：对每个顶点，取它的包围区域里物体的点集 \(X\)，构造两个更小的包围区域使它们的并覆盖 \(X\)，各自覆盖的部分大小相近（例如把三角形分成数量差不多的两组），递归下去，直到很简单的集合（如单个三角形）为止（图 5.10）。</p>
+<p><a class="figref" href="#w-bvh">图 5.9</a> 给出 L 形物体的四种常见选择：(a) 球、(b) 轴对齐包围盒 AABB、(c) 有向包围盒 OBB、(d) 凸包——通常一个比一个紧，但相交测试也一个比一个贵。</p>
+<p><b>建树</b>：对每个顶点，取它的包围区域里物体的点集 \(X\)，构造两个更小的包围区域使它们的并覆盖 \(X\)，各自覆盖的部分大小相近（例如把三角形分成数量差不多的两组），递归下去，直到很简单的集合（如单个三角形）为止（<a class="figref" href="#w-bvh">图 5.10</a>）。</p>
 <p><b>查询</b>：若 \(T_e\)、\(T_f\) 的根包围区域不相交，就断定不碰撞，无需任何额外计算。若相交，就把 \(T_e\) 的孩子和 \(T_f\) 比较；若有相交，再把 \(T_f\) 换成它的孩子……只要包围区域重叠就往下走，直到叶子，在叶子处检查真正的三角形。若 \(T_e\) 中顶点 \(v_1\) 的包围区域与 \(T_f\) 中顶点 \(v_2\) 的不相交，那么 \(v_1\) 的孩子就不必与 \(v_2\) 的孩子比较<sup class="fn"><a href="#fn-v" id="fn-v-ref">2</a></sup>。比起朴素地测试所有三角形对，这通常大幅减少比较次数。</p>
 <p>这个方案也能扩展为<b>计算距离</b>：目前找到的最近点对作为上界，若一对包围区域的距离已大于它，就不必考虑其孩子。这时通常还要求每个包围区域是其父区域的真子集；只判断碰撞时不需要这个要求。</p>
 
-<div class="widget wide" data-widget="bvh"></div>
+<div class="widget wide" data-widget="bvh" id="w-bvh"></div>
 <div class="box intuition"><div class="box-title">试一试</div><ul>
-  <li>依次切换 (a)–(d)：「根包围体紧致度」越来越高（物体面积 / 包围体面积），对应图 5.9 的「越来越紧」。</li>
+  <li>依次切换 (a)–(d)：「根包围体紧致度」越来越高（物体面积 / 包围体面积），对应<a class="figref" href="#w-bvh">图 5.9</a> 的「越来越紧」。</li>
   <li>把星形拖到远处：只做 1 次包围体测试就结束。拖到 E 的梳齿之间但不碰到：看包围体测试和三角形测试比朴素的「所有三角形对」少多少。</li>
-  <li>「显示第几层」从 0 调到 3：这就是图 5.10 的递归分裂；圆形包围体在第 1 层就把 L 形的两条臂分开了。</li>
+  <li>「显示第几层」从 0 调到 3：这就是<a class="figref" href="#w-bvh">图 5.10</a> 的递归分裂；圆形包围体在第 1 层就把 L 形的两条臂分开了。</li>
 </ul></div>
 
 <h3 id="s5-3-3">5.3.3 增量方法 <span class="en">Incremental Methods</span></h3>
 <p><b>增量距离计算</b>假设两次调用之间物体只移动一点点。在这个假设下，对凸多面体能达到「几乎常数时间」；非凸物体可以分解成凸块。代价是模型必须<b>连贯 coherent</b>：所有图元要严丝合缝地拼起来——2D 中线段必须首尾相接构成多边形，不能有孤立的线段或折线；3D 中多面体的面必须完美拼合，不能是一堆任意的三角形。</p>
-<p>以 2D 凸多边形为例。<b>特征 feature</b> 是凸多边形的所有顶点和边，\(n\) 条边的多边形有 \(2n\) 个特征。多边形外任何一点都有一个（欧氏距离意义下的）最近特征；对特征 \(F\)，以 \(F\) 为最近特征的点集称为 \(F\) 的 <b>Voronoi 区域</b> \(\mathrm{Vor}(F)\)。图 5.11 画了五边形的全部十个区域，顶点区域（V）和边区域（E）交替出现。</p>
+<p>以 2D 凸多边形为例。<b>特征 feature</b> 是凸多边形的所有顶点和边，\(n\) 条边的多边形有 \(2n\) 个特征。多边形外任何一点都有一个（欧氏距离意义下的）最近特征；对特征 \(F\)，以 \(F\) 为最近特征的点集称为 \(F\) 的 <b>Voronoi 区域</b> \(\mathrm{Vor}(F)\)。<a class="figref" href="#w-feature-voronoi">图 5.11</a> 画了五边形的全部十个区域，顶点区域（V）和边区域（E）交替出现。</p>
 <p>两个不相交的凸多边形，最近点由一对点决定（除平行边情形外唯一）。这对点所在的特征只有三种组合：<b>顶点–顶点</b>、<b>边–顶点</b>、<b>边–边</b>（此时两边必平行）。设 \(F_1\)、\(F_2\) 分别是 \(P_1\)、\(P_2\) 的特征，\((x_1,y_1)\in F_1\)、\((x_2,y_2)\in F_2\) 是这两个特征之间的最近点对。若</p>
 <div class="eq">$$(x_1,y_1)\in\mathrm{Vor}(F_2)\quad\text{且}\quad(x_2,y_2)\in\mathrm{Vor}(F_1), \tag{5.29}$$</div>
 <p>则 \(P_1\) 与 \(P_2\) 的距离就等于 \(F_1\) 与 \(F_2\) 的距离——可以在常数时间内确定。物体只动一点点时，最近特征对很可能不变，这就是「几乎常数时间」的来由。若特征对变了，就用 (5.29) 检查相邻特征，直到找到新的最近对；最坏情况下这个搜索可能很贵，但那违背了「两次调用之间移动不多」的假设。3D 凸多面体的特征是面、边、顶点，情形更多，但思路相同。</p>
 
-<div class="widget wide" data-widget="feature-voronoi"></div>
+<div class="widget wide" data-widget="feature-voronoi" id="w-feature-voronoi"></div>
 <div class="box intuition"><div class="box-title">试一试</div><ul>
   <li>「拖一个点」：沿五边形外围绕一圈，高亮区域在 V 和 E 之间交替；在 E 区域里最近点是垂足，在 V 区域里最近点是顶点。</li>
   <li>「拖另一个凸多边形」：慢慢拖，「上一对仍满足 (5.29)」大多数时候是「是」；猛地一甩，就会看到需要换特征。右下角统计了需要换特征的帧所占比例。</li>
@@ -467,7 +475,11 @@
 <h3 id="s5-3-4">5.3.4 检查一条路径段 <span class="en">Checking a Path Segment</span></h3>
 <p>碰撞检测判断一个位形是否在 \(\mathcal{C}_{free}\) 里，但规划算法需要整条路径都在 \(\mathcal{C}_{free}\) 里。规划器与碰撞检测的接口通常是验证一条<b>路径段</b>（往往很短）。不可能逐点检查——那需要不可数无穷次调用。</p>
 <p>设要检查 \(\tau:[0,1]\to\mathcal{C}\) 是否满足 \(\tau([0,1])\subset\mathcal{C}_{free}\)。常见做法是在 \([0,1]\) 上采样，只在样本处调用碰撞检测。实践中常取固定的 C-space 步长 \(\Delta q>0\)，选足够近的 \(t_1,t_2\) 使 \(\rho(\tau(t_1),\tau(t_2))\le\Delta q\)；\(\Delta q\) 往往凭实验确定。太小浪费大量时间；太大则机器人可能「跳过」一个薄障碍。</p>
-<p><b>有理论保证的做法</b>需要两样东西：距离信息，以及 \(\mathcal{A}\) 上的点能移动多远的界（即例 5.6 的机器人位移）。以 \(\mathcal{W}=\mathbb{R}^2\) 中平移加旋转的刚体为例：若碰撞检测告诉我们 \(\mathcal{A}(q)\) 离障碍至少 \(d\)，而从 \(q\) 沿 \(\tau\) 到下一个候选 \(q'\) 时 \(\mathcal{A}\) 上没有点移动超过 \(d\)，那么 \(q'\) 以及两者之间的位形都无碰撞（这里假设中间位形的每个坐标都夹在 \(q_i\) 与 \(q'_i\) 之间；若允许走任意路径则没有这种保证）。平移时所有点移动相同距离；旋转时移动距离取决于点到旋转中心 \((0,0)\) 的远近。设 \(a_r=(x_r,y_r)\) 是 \(\mathcal{A}\) 上模最大的点，\(r=\sqrt{x_r^2+y_r^2}\)（图 5.12）。从 \(\theta\) 转到 \(\theta'\)（沿 \(\mathbb{S}^1\) 上的最短路）时，对任何 \(a\in\mathcal{A}\)：</p>
+<p><b>有理论保证的做法</b>需要两样东西：距离信息，以及 \(\mathcal{A}\) 上的点能移动多远的界（即例 5.6 的机器人位移）。以 \(\mathcal{W}=\mathbb{R}^2\) 中平移加旋转的刚体为例：若碰撞检测告诉我们 \(\mathcal{A}(q)\) 离障碍至少 \(d\)，而从 \(q\) 沿 \(\tau\) 到下一个候选 \(q'\) 时 \(\mathcal{A}\) 上没有点移动超过 \(d\)，那么 \(q'\) 以及两者之间的位形都无碰撞（这里假设中间位形的每个坐标都夹在 \(q_i\) 与 \(q'_i\) 之间；若允许走任意路径则没有这种保证）。平移时所有点移动相同距离；旋转时移动距离取决于点到旋转中心 \((0,0)\) 的远近。设 \(a_r=(x_r,y_r)\) 是 \(\mathcal{A}\) 上模最大的点，\(r=\sqrt{x_r^2+y_r^2}\)（<a class="figref" href="#fig-5-12">图 5.12</a>）。从 \(\theta\) 转到 \(\theta'\)（沿 \(\mathbb{S}^1\) 上的最短路）时，对任何 \(a\in\mathcal{A}\)：</p>
+<!-- bookfig 5.12 -->
+<figure class="bookfig" id="fig-5-12" style="max-width:644px"><svg viewBox="0 0 560 330" role="img" aria-label="A 上离原点最远的点 a_r 在转动时走得最快，最多移动 2πr" xmlns="http://www.w3.org/2000/svg"><line class="bf-axis" x1="30" y1="253.9" x2="533.8" y2="253.9"/><polygon class="bf-head" points="538,253.9 531.9,257.4 531.9,250.4"/><line class="bf-axis" x1="261.5" y1="310" x2="261.5" y2="16.2"/><polygon class="bf-head" points="261.5,12 265,18.1 258,18.1"/><text class="bf-t bf-it" x="542" y="253.9" text-anchor="start" dominant-baseline="middle">x</text><text class="bf-t bf-it" x="261.5" y="4" text-anchor="middle" dominant-baseline="middle">y</text><polygon class="bf-sred" points="247.6,286.6 465.2,286.6 465.2,239.8 247.6,239.8"/><text class="bf-t bf-it" x="354.1" y="265.1" text-anchor="middle" dominant-baseline="middle">A</text><circle class="bf-fred" cx="465.2" cy="239.8" r="4"/><text class="bf-t bf-it" x="471.2" y="232.6" text-anchor="start" dominant-baseline="middle">a<tspan baseline-shift="sub" font-size="72%">r</tspan></text><polyline class="bf-dash" points="465.4,243.1 464.9,235.9 464.1,228.7 463.1,221.6 461.9,214.5 460.4,207.5 458.7,200.5 456.7,193.6 454.5,186.7 452.1,179.9 449.4,173.3 446.5,166.7 443.4,160.2 440.1,153.9 436.5,147.6 432.7,141.5 428.7,135.6 424.5,129.7 420.2,124.1 415.6,118.5 410.8,113.2 405.9,108 400.7,103 395.4,98.2 390,93.6 384.4,89.1 378.6,84.9 372.7,80.9 366.6,77.1 360.5,73.5 354.2,70.1 347.8,66.9 341.3,64 334.7,61.3 328,58.8 321.2,56.6 314.3,54.6 307.4,52.9 300.4,51.4 293.4,50.1 286.4,49.1 279.3,48.4 272.2,47.9 265,47.6 257.9,47.6 250.8,47.9 243.7,48.4 236.6,49.1 229.5,50.1 222.5,51.4 215.6,52.9 208.6,54.6 201.8,56.6 195,58.8 188.3,61.3 181.7,64 175.2,66.9 168.8,70.1 162.5,73.5 156.3,77.1 150.3,80.9 144.4,84.9 138.6,89.1 133,93.6 127.5,98.2 122.2,103 117.1,108 112.2,113.2 107.4,118.5 102.8,124.1 98.4,129.7 94.2,135.6 90.2,141.5 86.5,147.6 82.9,153.9 79.6,160.2 76.4,166.7 73.5,173.3 70.9,179.9 68.4,186.7 66.2,193.6 64.3,200.5 62.5,207.5 61.1,214.5 59.8,221.6"/><polygon class="bf-head" points="59.8,221.6 57.2,214 65.1,215.6"/><line class="bf-dash bf-blue" x1="261.5" y1="253.9" x2="191.6" y2="60"/><circle class="bf-fblue" cx="191.6" cy="60" r="3.4"/><text class="bf-t bf-it" x="213.4" y="166.6" text-anchor="middle" dominant-baseline="middle">r</text><circle class="bf-pt" cx="261.5" cy="253.9" r="3"/></svg><figcaption><b>图 5.12</b>（据原书重绘）：A 转动时，离原点最远的点 a<sub>r</sub> 走得最快。x<sub>t</sub>、y<sub>t</sub> 固定时，它最多移动 2πr，其中 r 是 a<sub>r</sub> 到原点的距离。</figcaption></figure>
+<!-- /bookfig 5.12 -->
+
 <div class="eq">$$\|a(x_t,y_t,\theta) - a(x_t,y_t,\theta')\| \le \|a_r(x_t,y_t,\theta) - a_r(x_t,y_t,\theta')\| < r|\theta-\theta'|. \tag{5.30}$$</div>
 <p>这是一个松的上界（\(a_r\) 实际走圆弧，最多位移 \(2\pi r\)）。\(x_t\)、\(y_t\) 也可以各自变化不超过 \(d\)；三者同时变化时，下面的区域都在 \(\mathcal{C}_{free}\) 中：</p>
 <div class="eq">$$\{(x'_t,y'_t,\theta')\in\mathcal{C} \mid |x_t-x'_t| + |y_t-y'_t| + r|\theta-\theta'| < d\}. \tag{5.31}$$</div>
@@ -486,7 +498,7 @@
   <li>看「实际最大位移」和「上界 cᵢ|Δθᵢ|」：实际值是弦长 2cᵢ sin(Δθᵢ/2)，Δθ 小时两者几乎相等，大时上界变松（习题 19 要你改进它）。</li>
 </ul></div>
 
-<p><b>检查的顺序</b>也很重要。设 \(\Delta q\) 为常数、路径是匀速参数化：应该从 0 一路走到 1 吗？实验表明最好用<b>递归二分</b>策略：路径无碰撞时没区别，有碰撞时通常能省时间。这正是 [0,1] 上的采样问题，van der Corput 序列 \(\nu\) 刚好合适：图 5.2 的最后一列就是每一步该检查的位置。先检查 \(\tau(1)\)，然后按 \(\tau(0),\tau(1/2),\tau(1/4),\tau(3/4),\tau(1/8),\ldots\) 的顺序；发现碰撞或分散度降到 \(\Delta q\) 以下就停。若 \(\Delta q\) 不是常数，在允许变化更大的区域可以跳过 \(\nu\) 的某些点。</p>
+<p><b>检查的顺序</b>也很重要。设 \(\Delta q\) 为常数、路径是匀速参数化：应该从 0 一路走到 1 吗？实验表明最好用<b>递归二分</b>策略：路径无碰撞时没区别，有碰撞时通常能省时间。这正是 [0,1] 上的采样问题，van der Corput 序列 \(\nu\) 刚好合适：<a class="figref" href="#w-vdc">图 5.2</a> 的最后一列就是每一步该检查的位置。先检查 \(\tau(1)\)，然后按 \(\tau(0),\tau(1/2),\tau(1/4),\tau(3/4),\tau(1/8),\ldots\) 的顺序；发现碰撞或分散度降到 \(\Delta q\) 以下就停。若 \(\Delta q\) 不是常数，在允许变化更大的区域可以跳过 \(\nu\) 的某些点。</p>
 
 <div class="widget wide" data-widget="segment-check"></div>
 <div class="box intuition"><div class="box-title">试一试</div><ul>
@@ -516,14 +528,14 @@
   </div>
 </div>
 <p>这里 \(\mathcal{G}\) 是拓扑图（例 4.6）：每个顶点是一个位形，每条边是连接两个位形的路径。书中把「路线图 roadmap」这个词留给「包含足够多路径、使任何查询都容易解出」的图（5.6 节、第 6 章）。VSM 的角色类似 2.2.1 节的优先队列 \(Q\)；LPM 之所以叫「局部」，是因为路径段通常很简单（如最短路径）、走得不远，并不试图解决整个问题，而且常常会失败。改变第 2、3 步的实现，就得到一大族算法。</p>
-<p>用高分辨率网格近似 \(\mathcal{C}\) 后，第 2.2 节的任何搜索算法都能用，问题看起来就是例 2.1 的高维版本（「迷宫」的墙由 \(\mathcal{C}_{obs}\) 构成）。但在高维高分辨率网格上，大多数经典离散搜索都容易困在局部极小里。图 5.13 给了四种高维 \(\mathcal{C}_{obs}\) 的困难：</p>
+<p>用高分辨率网格近似 \(\mathcal{C}\) 后，第 2.2 节的任何搜索算法都能用，问题看起来就是例 2.1 的高维版本（「迷宫」的墙由 \(\mathcal{C}_{obs}\) 构成）。但在高维高分辨率网格上，大多数经典离散搜索都容易困在局部极小里。<a class="figref" href="#w-grid-search">图 5.13</a> 给了四种高维 \(\mathcal{C}_{obs}\) 的困难：</p>
 <ul>
   <li><b>(a) 碗 / 空腔</b>：搜索必须有某种多分辨率特性，否则会在空腔里探索太多点——\(n\) 维 C-space 中碗里的网格点数通常是 \(100^n\) 量级，所有第 2.2 节的算法都会先把碗「填满」才能逃出来。</li>
   <li><b>(b) 虫子陷阱 bug trap</b>：从 \(q_I\) 出发必须找到一个狭窄的出口。二维里看着不难，但若出口在每个参数方向上都很窄，在高维中「火山口」相对整个陷阱小得天文数字。从 \(q_G\) 出发的树也许更容易进去 → <b>双向</b>方法：两个波前（以 \(q_I\)、\(q_G\) 为中心）相遇所需覆盖的面积，通常比单个波前从 \(q_I\) 走到 \(q_G\) 少。双向搜索通过让 VSM 在两棵树之间交替实现；LPM 有时探索新区域，有时尝试连接两棵树。</li>
   <li><b>(c) 双虫子陷阱</b>：可能需要从别处再长出树来——<b>多方向（多于两棵树）</b>方法。但哪些树对该尝试连接、多久一次、选哪些顶点，都会引出大量启发式参数。</li>
   <li><b>(d)</b> 魔鬼代言人构造的例子，几乎所有采样规划算法都注定失败；还能构造需要依次穿过多条窄走廊的更难版本。必须接受：除非能额外利用问题特有的结构，有些问题对采样规划来说是没有希望的。</li>
 </ul>
-<p class="small muted">本页的 2D 地图里有「碗（图 5.13a）」「虫子陷阱（图 5.13b）」「双虫子陷阱（图 5.13c）」，可以在下面的网格搜索、随机势场和 RRT 规划器里选用。</p>
+<p class="small muted">本页的 2D 地图里有「碗（<a class="figref" href="#w-grid-search">图 5.13a</a>）」「虫子陷阱（<a class="figref" href="#w-grid-search">图 5.13b</a>）」「双虫子陷阱（<a class="figref" href="#w-grid-search">图 5.13c</a>）」，可以在下面的网格搜索、随机势场和 RRT 规划器里选用。</p>
 
 <h3 id="s5-4-2">5.4.2 改造离散搜索算法</h3>
 <p>最直接的办法：在 \(\mathcal{C}\) 上定义网格，用 2.2 节的算法做离散搜索。每条边对应 \(\mathcal{C}_{free}\) 中的一条路径；有些边因碰撞而不存在，但这要在搜索过程中<b>逐步揭示</b>，因为显式表示 \(\mathcal{C}_{obs}\) 太昂贵（4.3 节）。</p>
@@ -537,9 +549,9 @@
 <p>最多 \(2n\) 个（2D 中就是上下左右；可能因障碍而更少）。2-邻域是</p>
 <div class="eq">$$N_2(q) = \{q\pm\Delta q_i\pm\Delta q_j \mid 1\le i,j\le n,\ i\neq j\}\cup N_1(q). \tag{5.38}$$</div>
 <p>类似地可以定义任何 \(k\le n\) 的 \(k\)-邻域；\(n\)-邻域最多 \(3^n-1\) 个邻居。边界点的定义要照顾等同和 C-space 的边界。</p>
-<p><b>得到离散规划问题</b>（图 5.14，[0,1]² 中 9 个 Sukharev 网格点）：若 \(q_I\)、\(q_G\) 不是网格点，就把它们连到附近的网格点。经验法则：用 \(k\)-邻居时，把 \(q_I\)、\(q_G\) 连到不比「典型网格点的最远 \(k\)-邻居」更远的网格点。事先检查所有顶点和边就得到路线图（5.6 节）；这里假设 \(\mathcal{G}\) 是在搜索中「即时」揭示的——和 2.2 节的情形一样：候选边由 \(k\)-邻域给出，检查过的边和顶点存进数据结构，不必再检查。</p>
+<p><b>得到离散规划问题</b>（<a class="figref" href="#w-grid-search">图 5.14</a>，[0,1]² 中 9 个 Sukharev 网格点）：若 \(q_I\)、\(q_G\) 不是网格点，就把它们连到附近的网格点。经验法则：用 \(k\)-邻居时，把 \(q_I\)、\(q_G\) 连到不比「典型网格点的最远 \(k\)-邻居」更远的网格点。事先检查所有顶点和边就得到路线图（5.6 节）；这里假设 \(\mathcal{G}\) 是在搜索中「即时」揭示的——和 2.2 节的情形一样：候选边由 \(k\)-邻域给出，检查过的边和顶点存进数据结构，不必再检查。</p>
 
-<div class="widget wide" data-widget="grid-search"></div>
+<div class="widget wide" data-widget="grid-search" id="w-grid-search"></div>
 <div class="box intuition"><div class="box-title">试一试</div><ul>
   <li>「窄通道」地图：k = 8、16 都「此分辨率下无解」。点「迭代加密」——k = 3 就找到了！因为奇数 k 的 Sukharev 网格恰好有一个点落在通道正中（试试 k = 5、7）。要到 k = 32 左右，偶数网格才靠「足够细」穿过去。这就是 5.2.4 节说的「网格和走廊对齐」：时好时坏，难以预测。</li>
   <li>同一个 k，比较 1-邻域和 2-邻域：2-邻域的路径更短（可以走斜线），但每个顶点要检查更多边。</li>
@@ -554,9 +566,9 @@
 <p>如果一开始就把分辨率设得高得离谱（\(100^n\) 个点）呢？那就把负担全压在搜索算法上：如果搜索算法本身擅长避开局部极小、自带多分辨率特性，就可能表现很好。5.4.3 节在高分辨率网格上做最佳优先搜索 + 随机游走；5.5 节则更进一步，不需要显式的分辨率和邻域——可以看作每轴点数趋于无穷的极限情形。</p>
 
 <h3 id="s5-4-3">5.4.3 随机势场 <span class="en">Randomized Potential Fields</span></h3>
-<p>改造离散算法只在点数少时有效（每轴点数小或维数低）：若需要每轴 50 个点、维数 10，就不可能搜遍 \(50^{10}\) 个样本；带最佳优先启发式的规划器也许不必搜大部分，但对图 5.13a 这样的简单问题，也会在碗里耗太久。<b>随机势场法</b>在最佳优先搜索卡住时用<b>随机游走</b>逃离局部极小。它是最早发展出超越经典离散搜索技巧的采样规划器之一，当年解出了多达 31 个自由度的问题；缺点是有很多启发式参数要针对每个问题调整，这种挫败感催生了 5.4.4、5.5、5.6 节更好的方法。</p>
+<p>改造离散算法只在点数少时有效（每轴点数小或维数低）：若需要每轴 50 个点、维数 10，就不可能搜遍 \(50^{10}\) 个样本；带最佳优先启发式的规划器也许不必搜大部分，但对<a class="figref" href="#w-grid-search">图 5.13a</a> 这样的简单问题，也会在碗里耗太久。<b>随机势场法</b>在最佳优先搜索卡住时用<b>随机游走</b>逃离局部极小。它是最早发展出超越经典离散搜索技巧的采样规划器之一，当年解出了多达 31 个自由度的问题；缺点是有很多启发式参数要针对每个问题调整，这种挫败感催生了 5.4.4、5.5、5.6 节更好的方法。</p>
 <p>最复杂的部分是<b>势函数</b> \(g(q)\)：一个试图估计到目标距离的伪度量，通常包含到目标距离的<b>吸引项</b>和惩罚靠近障碍的<b>排斥项</b>（最有效的方法之一是在 \(\mathcal{W}\) 上构造代价到目标函数再提升到 \(\mathcal{C}\)）。这里只假设有某个 \(g(q)\)，和 2.2.2 节的代价到目标记号一致，但不要求它最优、甚至不要求是低估。</p>
-<p><b>随机游走</b>在高分辨率网格（如每轴 50 点）上进行：每次迭代，每个坐标 \(q_i\) 按公平硬币的结果加或减 \(\Delta q_i\)（要尊重等同）；若新位形碰撞或越出边界就丢弃，从原位形重试，直到得到 \(\mathcal{C}_{free}\) 中的新位形。整个规划器是图 5.15 的<b>三状态机</b>（书中称状态为「模式 mode」以免混淆）：</p>
+<p><b>随机游走</b>在高分辨率网格（如每轴 50 点）上进行：每次迭代，每个坐标 \(q_i\) 按公平硬币的结果加或减 \(\Delta q_i\)（要尊重等同）；若新位形碰撞或越出边界就丢弃，从原位形重试，直到得到 \(\mathcal{C}_{free}\) 中的新位形。整个规划器是<a class="figref" href="#w-potential-field">图 5.15</a> 的<b>三状态机</b>（书中称状态为「模式 mode」以免混淆）：</p>
 <ul>
   <li><b>最佳优先 BEST FIRST</b>：从 \(q_I\) 开始做梯度下降。VSM 选最新的顶点；LPM 在它邻域内朝使 \(g\) 减小的方向建新顶点（方向可以随机或确定性采样，随机时可用 5.2.2 的球面采样）。试了若干次（又一个参数）仍不能降低 \(g\)，就切到随机游走。</li>
   <li><b>随机游走 RANDOM WALK</b>：从最新顶点出发游走，\(g\) 降低或达到迭代上限（上限本身从一个预定的随机变量中抽取）时结束，回到最佳优先，计数器 \(i\) 加 1。</li>
@@ -566,9 +578,9 @@
 <div class="eq">$$\tau'(t) = \begin{cases}\tau(t) & 0\le t\le t_1\\ a\,\tau(t_1) + (1-a)\,\tau(t_2) & t_1\le t\le t_2\\ \tau(t) & t_2\le t\le 1,\end{cases} \tag{5.39}$$</div>
 <p>其中 \(a=(t_2-t)/(t_2-t_1)\)。新路径要检查碰撞，通过才替换，否则丢弃、换一对 \(t_1,t_2\)。</p>
 
-<div class="widget wide" data-widget="potential-field"></div>
+<div class="widget wide" data-widget="potential-field" id="w-potential-field"></div>
 <div class="box intuition"><div class="box-title">试一试</div><ul>
-  <li>「碗」地图：最佳优先直冲进碗底卡住（图 5.13a），右边状态机亮起「随机游走」；看它需要几次游走、甚至几次回溯才逃出来。</li>
+  <li>「碗」地图：最佳优先直冲进碗底卡住（<a class="figref" href="#w-grid-search">图 5.13a</a>），右边状态机亮起「随机游走」；看它需要几次游走、甚至几次回溯才逃出来。</li>
   <li>把「游走步数上限」调到 20：游走太短，几乎逃不出碗。再换「虫子陷阱」地图：大多数情况下 6 万次迭代都出不来。参数敏感、遇到难题就失败，正是书中说它被弃用的原因。</li>
   <li>到达目标后点「路径平滑 (5.39)」：绿线从锯齿状变成几段直线，长度通常从几十缩到 1 以下（我们在「碗」上试了 10 次，都从 7–81 缩到约 0.8）。<span class="muted">（本图的实现细节是我们的选择：网格每轴 50 点，即 Δq = 0.02，与书中举的例子相同；g 只用到目标的欧氏距离；最佳优先在 8 个网格邻居中取 g 最小者；游走上限在均值的 0.5–1.5 倍间均匀抽取。）</span></li>
 </ul></div>
@@ -593,8 +605,8 @@
 <h3 id="s5-5-1">5.5.1 探索算法 <span class="en">The Exploration Algorithm</span></h3>
 <p>先不管规划查询，只想从初始位形出发尽可能接近每一个位形。\(\alpha\) 是 \(\mathcal{C}\) 中的无穷稠密序列，\(\alpha(i)\) 是第 \(i\) 个样本（可以是均匀随机序列——只以概率 1 稠密；也可以带非均匀偏置，只要仍以概率 1 稠密）。RDT 是一个拓扑图 \(\mathcal{G}(V,E)\)；令 \(\mathcal{S}\subset\mathcal{C}_{free}\) 是 \(\mathcal{G}\) 到达的所有点，称为<b>扫掠集 swath</b>：</p>
 <div class="eq">$$\mathcal{S} = \bigcup_{e\in E} e([0,1]). \tag{5.40}$$</div>
-<div class="box algo">
-  <div class="box-title">图 5.16　SIMPLE_RDT(q₀)：无障碍时构造 RDT</div>
+<div class="box algo" id="fig-5-16">
+  <div class="box-title"><a class="figref" href="#fig-5-16">图 5.16</a>　SIMPLE_RDT(q₀)：无障碍时构造 RDT</div>
   <div class="pseudo">
     <span class="ln">G.init(q₀);</span>
     <span class="ln"><span class="kw">for</span> i = 1 <span class="kw">to</span> k <span class="kw">do</span></span>
@@ -603,20 +615,24 @@
     <span class="ln">    G.add_edge(q<sub>n</sub>, α(i));</span>
   </div>
 </div>
-<p>每次迭代把 \(\alpha(i)\) 连到 swath 中离它最近的点（通常沿最短路径），所以 \(\alpha(i)\) 都成为顶点，树是稠密的。若最近点 \(q_n\) 是顶点（图 5.17），就从 \(q_n\) 连一条边到 \(\alpha(i)\)；若最近点在某条边的内部（图 5.18），就把这条边<b>分裂</b>成两条，让 \(q_n\) 成为新顶点，再连到 \(\alpha(i)\)。所以每次迭代边数可能增加一条或两条。</p>
-<p>这和 5.4.1 的框架不完全吻合：nearest 起 VSM 的作用，但可以从 swath 的任何地方选点（可推广为「扫掠点选择方法 SSM」，14.3.4 节）；LPM 沿最短路径把 \(\alpha(i)\) 连到 \(q_n\)。图 5.19 是 \(\mathcal{C}=[0,1]^2\)、\(q_0=(1/2,1/2)\) 时 45 次和 2345 次迭代的样子：先长出几条奔向远角的主枝，再用越来越小的枝逐渐填满——一种分形行为（\(\alpha\) 均匀随机时是随机分形）。树在逐步提高分辨率（降低分散度），这对采样规划恰好理想。</p>
+<p>每次迭代把 \(\alpha(i)\) 连到 swath 中离它最近的点（通常沿最短路径），所以 \(\alpha(i)\) 都成为顶点，树是稠密的。若最近点 \(q_n\) 是顶点（<a class="figref" href="#w-rdt-explore">图 5.17</a>），就从 \(q_n\) 连一条边到 \(\alpha(i)\)；若最近点在某条边的内部（<a class="figref" href="#w-rdt-explore">图 5.18</a>），就把这条边<b>分裂</b>成两条，让 \(q_n\) 成为新顶点，再连到 \(\alpha(i)\)。所以每次迭代边数可能增加一条或两条。</p>
+<p>这和 5.4.1 的框架不完全吻合：nearest 起 VSM 的作用，但可以从 swath 的任何地方选点（可推广为「扫掠点选择方法 SSM」，14.3.4 节）；LPM 沿最短路径把 \(\alpha(i)\) 连到 \(q_n\)。<a class="figref" href="#w-rdt-explore">图 5.19</a> 是 \(\mathcal{C}=[0,1]^2\)、\(q_0=(1/2,1/2)\) 时 45 次和 2345 次迭代的样子：先长出几条奔向远角的主枝，再用越来越小的枝逐渐填满——一种分形行为（\(\alpha\) 均匀随机时是随机分形）。树在逐步提高分辨率（降低分散度），这对采样规划恰好理想。</p>
 
-<div class="widget wide" data-widget="rdt-explore"></div>
+<div class="widget wide" data-widget="rdt-explore" id="w-rdt-explore"></div>
 <div class="box intuition"><div class="box-title">试一试</div><ul>
   <li>点几次「单步」并打开 Voronoi 区域：α(i) 落在哪个 Voronoi 区域，树就从那个顶点（或它附近的边）长出去。外围顶点的 Voronoi 区域大，所以树<b>被拉向未探索的区域</b>——这就是 RRT 的「Voronoi 偏向」。</li>
-  <li>「跑到 45 步」再「跑到 2345 步」：对照图 5.19，先是几条长主枝伸向角落，后来是越来越密的小枝。</li>
-  <li>比较两种 nearest：「整个 swath」时会出现边分裂（统计里的计数），树更像图 5.18；「只看顶点」时树的形状略有不同，但大致行为一样。换成 Halton 或多分辨率网格 α，得到的是确定性的 RDT。</li>
+  <li>「跑到 45 步」再「跑到 2345 步」：对照<a class="figref" href="#w-rdt-explore">图 5.19</a>，先是几条长主枝伸向角落，后来是越来越密的小枝。</li>
+  <li>比较两种 nearest：「整个 swath」时会出现边分裂（统计里的计数），树更像<a class="figref" href="#w-rdt-explore">图 5.18</a>；「只看顶点」时树的形状略有不同，但大致行为一样。换成 Halton 或多分辨率网格 α，得到的是确定性的 RDT。</li>
 </ul></div>
 
 <h4>有障碍时：RDT</h4>
-<p>\(\mathcal{C}_{obs}\) 不显式表示，所以要在建树时考虑它（图 5.20、5.21）：</p>
-<div class="box algo">
-  <div class="box-title">图 5.21　RDT(q₀)：有障碍的 RDT</div>
+<p>\(\mathcal{C}_{obs}\) 不显式表示，所以要在建树时考虑它（<a class="figref" href="#fig-5-20">图 5.20</a>、<a class="figref" href="#fig-5-21">5.21</a>）：</p>
+<!-- bookfig 5.20 -->
+<figure class="bookfig" id="fig-5-20" style="max-width:598px"><svg viewBox="0 0 520 210" role="img" aria-label="有障碍时，新边从 qn 朝 α(i) 延伸，只走到障碍边界前的 qs 为止" xmlns="http://www.w3.org/2000/svg"><line class="bf-ln bf-blue bf-w2" x1="140" y1="110" x2="75" y2="60"/><circle class="bf-fblue" cx="75" cy="60" r="4.5"/><line class="bf-ln bf-blue bf-w2" x1="140" y1="110" x2="70" y2="150"/><circle class="bf-fblue" cx="70" cy="150" r="4.5"/><line class="bf-ln bf-blue bf-w2" x1="140" y1="110" x2="230" y2="40"/><circle class="bf-fblue" cx="230" cy="40" r="4.5"/><circle class="bf-fblue" cx="140" cy="110" r="4.5"/><text class="bf-t bf-it" x="140" y="122" text-anchor="middle" dominant-baseline="middle">q<tspan baseline-shift="sub" font-size="72%">0</tspan></text><text class="bf-t bf-it" x="230" y="29" text-anchor="middle" dominant-baseline="middle">q<tspan baseline-shift="sub" font-size="72%">n</tspan></text><path class="bf-obs" d="M430,25 C458.3,30 490,49.2 500,70 C510,90.8 503.3,130.8 490,150 C476.7,169.2 443.3,183.3 420,185 C396.7,186.7 366.7,174.2 350,160 C333.3,145.8 323.3,120 320,100 C316.7,80 311.7,52.5 330,40 C348.3,27.5 401.7,20 430,25 Z"/><text class="bf-tinv bf-it" x="440" y="150" text-anchor="middle" dominant-baseline="middle">C<tspan baseline-shift="sub" font-size="72%">obs</tspan></text><line class="bf-ln bf-grn bf-w3" x1="230" y1="40" x2="325" y2="58"/><line class="bf-dash" x1="325" y1="58" x2="460" y2="95"/><circle class="bf-node" cx="325" cy="58" r="5"/><text class="bf-t bf-it" x="317.5" y="49" text-anchor="end" dominant-baseline="middle">q<tspan baseline-shift="sub" font-size="72%">s</tspan></text><circle class="bf-tinv" cx="460" cy="95" r="3.6"/><text class="bf-tinv bf-it" x="460" y="107" text-anchor="middle" dominant-baseline="middle">α(i)</text></svg><figcaption><b>图 5.20</b>（据原书重绘）：有障碍时，从最近点 q<sub>n</sub> 朝 α(i) 伸出的边只走到碰撞检测允许的地方，也就是障碍边界前的 q<sub>s</sub>（绿色）；虚线那段不加进树里。</figcaption></figure>
+<!-- /bookfig 5.20 -->
+
+<div class="box algo" id="fig-5-21">
+  <div class="box-title"><a class="figref" href="#fig-5-21">图 5.21</a>　RDT(q₀)：有障碍的 RDT</div>
   <div class="pseudo">
     <span class="ln">G.init(q₀);</span>
     <span class="ln"><span class="kw">for</span> i = 1 <span class="kw">to</span> k <span class="kw">do</span></span>
@@ -630,23 +646,23 @@
 <p>stopping-configuration 给出沿 \(\alpha(i)\) 方向、在碰到 \(\mathcal{C}_{free}\) 边界之前能到达的最近位形。最近点 \(q_n\) 的定义不变（忽略障碍），但新边可能到不了 \(\alpha(i)\)，只到 \(q_s\)——撞上障碍前的最后一个点。能离障碍边界多近取决于 5.3.4 节的碰撞检查方法。若 \(q_n\) 已经在该方向上贴着边界，这一轮就不加新顶点。</p>
 
 <h3 id="s5-5-2">5.5.2 高效找最近点</h3>
-<p><b>精确解</b>：设 \(\mathcal{G}\) 的边都是 \(\mathbb{R}^m\) 中的线段。早期的边会被分裂很多次，但找最近点时最好把它当作一整条——称为<b>超线段 supersegment</b>（如图 5.19 中从根伸出的三条大枝）。需要一个常数时间的「点到线段距离」原语，nearest 就是遍历所有超线段取最小（也许可以再用层次数据结构剪掉大批超线段，但书中说这还有待实验检验）。边不是线段时更麻烦：例如 SO(3) 中的最短路径是 \(\mathbb{S}^3\) 上的圆弧。可以为 nearest 另外维护一套参数化——把 SO(3) 表示成 \([0,1]^3/\sim\)（即 \(\mathbb{RP}^3\)）用直线段，但这与 Haar 测度不一致，会引入偏差；或者用 4D 立方体紧紧包住 \(\mathbb{S}^3\)，把点向外投到立方体面上（由于对径等同，只需 8 个面中的 4 个），同一面上线性插值，跨面时在拐角处折成两段——扭曲更小但仍有；或者实现「点到圆弧」的距离原语，曲线更复杂时精确的 nearest 可能太贵。</p>
-<p><b>近似解</b>容易得多，但会引入分辨率参数：在长线段上插入中间顶点（图 5.22），保证 \(\mathcal{G}\) 中相邻顶点距离不超过 \(\Delta q\)；然后忽略边的内部，只找最近的<b>顶点</b>。这是迄今最容易实现的方法，也恰好符合 5.4.1 的框架。代价是 nearest 的时间与顶点数成线性，而顶点数会大大增加。可以把顶点放进高效的最近邻数据结构来弥补，最实用的是 <b>Kd 树</b>（图 5.23）。</p>
+<p><b>精确解</b>：设 \(\mathcal{G}\) 的边都是 \(\mathbb{R}^m\) 中的线段。早期的边会被分裂很多次，但找最近点时最好把它当作一整条——称为<b>超线段 supersegment</b>（如<a class="figref" href="#w-rdt-explore">图 5.19</a> 中从根伸出的三条大枝）。需要一个常数时间的「点到线段距离」原语，nearest 就是遍历所有超线段取最小（也许可以再用层次数据结构剪掉大批超线段，但书中说这还有待实验检验）。边不是线段时更麻烦：例如 SO(3) 中的最短路径是 \(\mathbb{S}^3\) 上的圆弧。可以为 nearest 另外维护一套参数化——把 SO(3) 表示成 \([0,1]^3/\sim\)（即 \(\mathbb{RP}^3\)）用直线段，但这与 Haar 测度不一致，会引入偏差；或者用 4D 立方体紧紧包住 \(\mathbb{S}^3\)，把点向外投到立方体面上（由于对径等同，只需 8 个面中的 4 个），同一面上线性插值，跨面时在拐角处折成两段——扭曲更小但仍有；或者实现「点到圆弧」的距离原语，曲线更复杂时精确的 nearest 可能太贵。</p>
+<p><b>近似解</b>容易得多，但会引入分辨率参数：在长线段上插入中间顶点（<a class="figref" href="#w-rrt-planner">图 5.22</a>），保证 \(\mathcal{G}\) 中相邻顶点距离不超过 \(\Delta q\)；然后忽略边的内部，只找最近的<b>顶点</b>。这是迄今最容易实现的方法，也恰好符合 5.4.1 的框架。代价是 nearest 的时间与顶点数成线性，而顶点数会大大增加。可以把顶点放进高效的最近邻数据结构来弥补，最实用的是 <b>Kd 树</b>（<a class="figref" href="#w-kdtree">图 5.23</a>）。</p>
 <p><b>Kd 树</b>是二叉搜索树的多维推广。\(\mathbb{R}^2\) 中：按 \(x\) 坐标排序，取中位点 \(p\)，用过 \(p\) 的竖直线把其余点分成两组；每组再按 \(y\) 坐标取中位点，用水平线分开；下一层又用竖直线……\(\mathbb{R}^n\) 中依次循环 \(n\) 个坐标。构造 \(k\) 个点的 Kd 树需要 \(O(nk\lg k)\) 时间；穿越树时要小心拓扑等同。查询时先下降到包含查询点的叶子，算出该叶子中数据点的距离、取最近者，再递归访问周围那些<b>可能有更近点</b>的叶子<sup class="fn"><a href="#fn-kd" id="fn-kd-ref">3</a></sup>。最近点能在关于 \(k\) 的对数时间内找到。可惜这些界里藏着一个随维数 \(n\) 指数增长的常数：实践中 Kd 树在约 20 维以内有用，再高就退化得太厉害。经验法则：点数多于 \(2^n\) 时 Kd 树应比朴素最近邻快。精确解、朴素近似、Kd 树近似之间要按具体应用权衡；实现复杂度大概是多数人选择「朴素最近邻 + 近似」的原因。</p>
 
-<div class="widget wide" data-widget="kdtree"></div>
+<div class="widget wide" data-widget="kdtree" id="w-kdtree"></div>
 <div class="box intuition"><div class="box-title">试一试</div><ul>
-  <li>点数 14（和图 5.23 一样）：对照左边的划分线和右边的树，蓝 = 竖直线（按 x 分），绿 = 水平线（按 y 分）。</li>
+  <li>点数 14（和<a class="figref" href="#w-kdtree">图 5.23</a> 一样）：对照左边的划分线和右边的树，蓝 = 竖直线（按 x 分），绿 = 水平线（按 y 分）。</li>
   <li>点数调到 300，拖动 q：距离计算次数通常只有十几次，而朴素扫描要 300 次；灰色整块被剪掉。</li>
   <li>把 q 放在两个区域交界附近：需要回头检查的兄弟子树变多——红色虚线圆跨过了分割线。</li>
 </ul></div>
 
 <h3 id="s5-5-3">5.5.3 用树来规划 <span class="en">Using the Trees for Planning</span></h3>
 <p>到目前为止只是在探索 \(\mathcal{C}_{free}\)。RRT/RDT 可以用在很多规划算法里（例如帮随机势场规划器逃离局部极小）。</p>
-<p><b>单树搜索</b>：用图 5.21 从 \(q_I\) 长树，并定期检查能否连到 \(q_G\)。简单做法是在稠密序列 \(\alpha\) 里按固定间隔插入 \(q_G\)（例如每 100 个样本插一次），每次就尝试从树上最近的顶点到达 \(q_G\)。用随机序列（RRT）时，书中推荐：每次迭代抛一枚正面概率 99/100 的硬币，正面取下一个伪随机样本作 \(\alpha(i)\)，反面令 \(\alpha(i)=q_G\)。1/100 是任意选的，但实验上在好用的范围内：偏置太强，RRT 会像随机势场一样贪心；太弱则没有把树连到 \(q_G\) 的动力。也可以给随机采样的密度加一个温和的朝目标偏置，但这种偏置很难选，应谨慎使用（或干脆避免）。</p>
+<p><b>单树搜索</b>：用<a class="figref" href="#fig-5-21">图 5.21</a> 从 \(q_I\) 长树，并定期检查能否连到 \(q_G\)。简单做法是在稠密序列 \(\alpha\) 里按固定间隔插入 \(q_G\)（例如每 100 个样本插一次），每次就尝试从树上最近的顶点到达 \(q_G\)。用随机序列（RRT）时，书中推荐：每次迭代抛一枚正面概率 99/100 的硬币，正面取下一个伪随机样本作 \(\alpha(i)\)，反面令 \(\alpha(i)=q_G\)。1/100 是任意选的，但实验上在好用的范围内：偏置太强，RRT 会像随机势场一样贪心；太弱则没有把树连到 \(q_G\) 的动力。也可以给随机采样的密度加一个温和的朝目标偏置，但这种偏置很难选，应谨慎使用（或干脆避免）。</p>
 <p><b>平衡的双向搜索</b>：从 \(q_I\)、\(q_G\) 各长一棵 RDT 通常好得多，尤其对 5.4.1 节的虫子陷阱。网格上的双向搜索很容易保证两边相遇；对 RDT 则要特别设计，使两棵树既能连上、又保持「快速探索」的性质。另一个想法是让搜索<b>平衡</b>：两棵树大小相同。</p>
-<div class="box algo">
-  <div class="box-title">图 5.24　RDT_BALANCED_BIDIRECTIONAL(q<sub>I</sub>, q<sub>G</sub>)</div>
+<div class="box algo" id="fig-5-24">
+  <div class="box-title"><a class="figref" href="#fig-5-24">图 5.24</a>　RDT_BALANCED_BIDIRECTIONAL(q<sub>I</sub>, q<sub>G</sub>)</div>
   <div class="pseudo">
     <span class="ln">T<sub>a</sub>.init(q<sub>I</sub>); T<sub>b</sub>.init(q<sub>G</sub>);</span>
     <span class="ln"><span class="kw">for</span> i = 1 <span class="kw">to</span> K <span class="kw">do</span></span>
@@ -665,10 +681,14 @@
     <span class="ln"><span class="kw">return</span> FAILURE</span>
   </div>
 </div>
-<p>\(T_a\) 和 \(T_b\) 一开始分别从 \(q_I\)、\(q_G\) 出发，之后可能交换，所以 \(T_a\) 不一定是含 \(q_I\) 的那棵。每次迭代，\(T_a\) 像图 5.16 那样朝 \(\alpha(i)\) 长一步；若加了新顶点 \(q_s\)，就让 \(T_b\) 朝 <b>\(q_s\)</b>（而不是 \(\alpha(i)\)）长，于是 \(T_b\) 试着长向 \(T_a\)。第 13 行检查两者是否连上。第 14 行是平衡搜索的关键：对图 5.13b 的虫子陷阱或图 1.2 的拼图尤其重要——<b>如果一棵树探索困难，就该把更多精力放在它身上，所以新的探索总是在较小的树上进行</b><sup class="fn"><a href="#fn-swap" id="fn-swap-ref">4</a></sup>。「较小」可以用顶点总数，也可以用所有线段的总长度。</p>
-<p><b>不平衡</b>的双向搜索则在每次迭代都交换两棵树。另外，\(\alpha\) 是确定性序列时要小心：即使 \(\alpha\) 稠密，分给两棵树之后每棵得到的样本未必稠密；让两棵树各用自己的确定性序列就能避免。用同一个（伪）随机序列做双向 RRT 则没有这个问题。<b>多于两棵树</b>对双虫子陷阱（图 5.13c）特别有帮助，可以从难以到达的地方（甚至随机位形）长新树；但树越多，如何在探索与连接之间分配时间、尝试哪些连接，就变成复杂的决策问题，仍有很多研究问题。极限情形是从每个 \(\alpha(i)\) 都长一棵新树、并尽量连接相邻的树——这就得到一张与查询无关、很好地覆盖空间的图，也就是下一节的主题。</p>
+<p>\(T_a\) 和 \(T_b\) 一开始分别从 \(q_I\)、\(q_G\) 出发，之后可能交换，所以 \(T_a\) 不一定是含 \(q_I\) 的那棵。每次迭代，\(T_a\) 像<a class="figref" href="#fig-5-16">图 5.16</a> 那样朝 \(\alpha(i)\) 长一步；若加了新顶点 \(q_s\)，就让 \(T_b\) 朝 <b>\(q_s\)</b>（而不是 \(\alpha(i)\)）长，于是 \(T_b\) 试着长向 \(T_a\)。第 13 行检查两者是否连上。第 14 行是平衡搜索的关键：对<a class="figref" href="#w-grid-search">图 5.13b</a> 的虫子陷阱或<a class="figref" href="#fig-1-2">图 1.2</a> 的拼图尤其重要——<b>如果一棵树探索困难，就该把更多精力放在它身上，所以新的探索总是在较小的树上进行</b><sup class="fn"><a href="#fn-swap" id="fn-swap-ref">4</a></sup>。「较小」可以用顶点总数，也可以用所有线段的总长度。</p>
+<!-- bookfig 1.2 -->
+<figure class="bookfig" id="fig-1-2"><div class="bf-photo"><p>原书这张图是三维渲染：两根像拧在一起的回形针那样相互缠绕的金属弯管（Alpha 1.0 拼图），配一串分解动作，展示怎样一步步把两根管子分开。目标是让两根管子彻底分离，管子不能变形，只能整体平移和转动。</p><a href="https://lavalle.pl/planning/par1.pdf#page=3" target="_blank" rel="noopener">在原书 PDF 里看这张图（par1.pdf 第 3 页）↗</a></div><figcaption><b>图 1.2</b>（原书照片，未重绘）：Alpha 1.0 拼图：把缠在一起的两根弯管分开。它没有魔方那样规则的结构，必须在连续空间里规划；5.5 节的方法在普通 PC 上几分钟就能解出。<span class="bf-note">（第 1 章的图，放在这里方便对照）</span></figcaption></figure>
+<!-- /bookfig 1.2 -->
 
-<div class="widget wide" data-widget="rrt-planner"></div>
+<p><b>不平衡</b>的双向搜索则在每次迭代都交换两棵树。另外，\(\alpha\) 是确定性序列时要小心：即使 \(\alpha\) 稠密，分给两棵树之后每棵得到的样本未必稠密；让两棵树各用自己的确定性序列就能避免。用同一个（伪）随机序列做双向 RRT 则没有这个问题。<b>多于两棵树</b>对双虫子陷阱（<a class="figref" href="#w-grid-search">图 5.13c</a>）特别有帮助，可以从难以到达的地方（甚至随机位形）长新树；但树越多，如何在探索与连接之间分配时间、尝试哪些连接，就变成复杂的决策问题，仍有很多研究问题。极限情形是从每个 \(\alpha(i)\) 都长一棵新树、并尽量连接相邻的树——这就得到一张与查询无关、很好地覆盖空间的图，也就是下一节的主题。</p>
+
+<div class="widget wide" data-widget="rrt-planner" id="w-rrt-planner"></div>
 <div class="box intuition"><div class="box-title">试一试</div><ul>
   <li>「虫子陷阱」：先用单树 RRT（偏置 0.01）跑，再换平衡双向。各点一次「批量跑 20 次」（同一组随机种子），比较成功率和迭代次数中位数。</li>
   <li>单树时把目标偏置拉到 0.3：在「杂乱障碍」上可能更快，在虫子陷阱里却容易一头撞在墙上——偏置太强就变贪心。</li>
@@ -687,8 +707,8 @@
   <li><b>预处理阶段</b>：投入大量精力构造 \(\mathcal{G}\)，使它在某种意义上从 \(\mathcal{C}_{free}\) 的每个部分都可达——所以称为路线图。</li>
   <li><b>查询阶段</b>：给定 \(q_I\)、\(q_G\)，用局部规划器把它们连进 \(\mathcal{G}\)，再用 2.2 节的任何离散搜索找出一串边，构成从 \(q_I\) 到 \(q_G\) 的路径。</li>
 </ul>
-<div class="box algo">
-  <div class="box-title">图 5.25　BUILD_ROADMAP：基于采样的路线图的基本构造</div>
+<div class="box algo" id="fig-5-25">
+  <div class="box-title"><a class="figref" href="#fig-5-25">图 5.25</a>　BUILD_ROADMAP：基于采样的路线图的基本构造</div>
   <div class="pseudo">
     <span class="ln">G.init(); i ← 0;</span>
     <span class="ln"><span class="kw">while</span> i &lt; N</span>
@@ -699,7 +719,7 @@
     <span class="ln">                G.add_edge(α(i), q);</span>
   </div>
 </div>
-<p>算法使用均匀稠密序列 \(\alpha\)。每次迭代先检查 \(\alpha(i)\in\mathcal{C}_{free}\)；若在 \(\mathcal{C}_{obs}\) 中就继续迭代，直到得到无碰撞样本。书中的图注说明：\(\alpha(i)\) 碰撞时 \(i\) 不增加，这样 \(i\) 正确地统计路线图的顶点数<sup class="fn"><a href="#fn-i" id="fn-i-ref">5</a></sup>。然后尝试把 \(\alpha(i)\) 连到附近的顶点 \(q\)：connect 是 5.4.1 节典型的 LPM，多数实现只检查 \(\alpha(i)\) 与 \(q\) 之间的最短路径；实验上用 5.3.4 节末尾的多分辨率、基于 van der Corput 的检查方法最高效。也可以用更复杂的连接方法（如图 5.24 的双向算法）。</p>
+<p>算法使用均匀稠密序列 \(\alpha\)。每次迭代先检查 \(\alpha(i)\in\mathcal{C}_{free}\)；若在 \(\mathcal{C}_{obs}\) 中就继续迭代，直到得到无碰撞样本。书中的图注说明：\(\alpha(i)\) 碰撞时 \(i\) 不增加，这样 \(i\) 正确地统计路线图的顶点数<sup class="fn"><a href="#fn-i" id="fn-i-ref">5</a></sup>。然后尝试把 \(\alpha(i)\) 连到附近的顶点 \(q\)：connect 是 5.4.1 节典型的 LPM，多数实现只检查 \(\alpha(i)\) 与 \(q\) 之间的最短路径；实验上用 5.3.4 节末尾的多分辨率、基于 van der Corput 的检查方法最高效。也可以用更复杂的连接方法（如<a class="figref" href="#fig-5-24">图 5.24</a> 的双向算法）。</p>
 <p>第 6 行的 <b>same_component</b> 条件保证 \(\alpha(i)\) 与 \(q\) 在不同连通分量里时才浪费时间做碰撞检查，于是每连一条边，连通分量数就减 1；用并查集实现几乎是常数时间。有些实现会去掉它，尤其是想得到多条不同解路径（例如不同同伦类）时：这时把条件换成 \(\mathcal{G}.\mathrm{vertex\_degree}(q) < K\)，\(K\) 取固定值（如 15）。</p>
 <p><b>选邻居</b>：几种实现里都最好把候选顶点<b>按到 \(\alpha(i)\) 的距离递增排序</b>——短路径检查更便宜、也更可能无碰撞；一旦连上，就省掉了那些终将属于同一分量的远处顶点的昂贵检查。</p>
 <ol>
@@ -709,12 +729,12 @@
   <li><b>Visibility</b>：5.6.2 节的变体值得尝试连接 \(\mathcal{G}\) 中的所有顶点。</li>
 </ol>
 <p>这些都要求 \(\mathcal{C}\) 是度量空间。一个还没得到多少关注的变体是让邻居相对 \(\alpha(i)\) 的<b>方向</b>分布均匀：如果最近的 20 个点都挤在同一个方向，也许值得改连一个更远但在相反方向的点。</p>
-<p><b>查询阶段</b>：假装 \(q_I\)、\(q_G\) 是从 \(\alpha\) 里抽到的，再跑两次图 5.25 的迭代把它们连进 \(\mathcal{G}\)；成功后在图中搜索一条连接两者的路径，它直接对应 \(\mathcal{C}_{free}\) 中的一条解路径。可惜若失败，<b>无法断定是否有解</b>。若知道 \(\alpha\) 的分散度，至少可以断言在规划器的分辨率下无解：若有解，它必须穿过一条宽度不超过最大空球半径的走廊。</p>
-<p><b>一点分析</b>：图 5.27 那样的弯曲细管里，connect 多半会失败，尽管连接存在；高维版本更难。很多规划问题要求机器人在间隙很小的地方运动，这在 \(\mathcal{C}_{free}\) 中形成窄通道。对路线图方法来说，即使穿过一条走廊也很难（除非用更复杂的 LPM）。设 \(V(q)\) 是 connect 方法能从 \(q\) 连到的所有位形——直观上就是视线可见的集合（图 5.28a）。\(\mathcal{C}_{free}\) 的 <b>ε-goodness</b> 定义为</p>
+<p><b>查询阶段</b>：假装 \(q_I\)、\(q_G\) 是从 \(\alpha\) 里抽到的，再跑两次<a class="figref" href="#fig-5-25">图 5.25</a> 的迭代把它们连进 \(\mathcal{G}\)；成功后在图中搜索一条连接两者的路径，它直接对应 \(\mathcal{C}_{free}\) 中的一条解路径。可惜若失败，<b>无法断定是否有解</b>。若知道 \(\alpha\) 的分散度，至少可以断言在规划器的分辨率下无解：若有解，它必须穿过一条宽度不超过最大空球半径的走廊。</p>
+<p><b>一点分析</b>：<a class="figref" href="#w-grid-search">图 5.27</a> 那样的弯曲细管里，connect 多半会失败，尽管连接存在；高维版本更难。很多规划问题要求机器人在间隙很小的地方运动，这在 \(\mathcal{C}_{free}\) 中形成窄通道。对路线图方法来说，即使穿过一条走廊也很难（除非用更复杂的 LPM）。设 \(V(q)\) 是 connect 方法能从 \(q\) 连到的所有位形——直观上就是视线可见的集合（<a class="figref" href="#w-visibility-roadmap">图 5.28a</a>）。\(\mathcal{C}_{free}\) 的 <b>ε-goodness</b> 定义为</p>
 <div class="eq">$$\epsilon(\mathcal{C}_{free}) = \min_{q\in\mathcal{C}_{free}}\left\{\frac{\mu(V(q))}{\mu(\mathcal{C}_{free})}\right\}, \tag{5.41}$$</div>
 <p>\(\mu\) 是测度。直观上 \(\epsilon\) 是从任何一点都能看到的 \(\mathcal{C}_{free}\) 的那一小部分。用 \(\epsilon\) 和顶点数可以给出找到解的概率界；但 ε-goodness 非常保守（对所有位形取最坏情况），而且它由 \(\mathcal{C}_{free}\) 的结构定义，无法高效计算。这类结果有助于理解采样规划，但很难用来判断某个算法在具体问题上表现如何。</p>
 
-<div class="widget wide" data-widget="prm"></div>
+<div class="widget wide" data-widget="prm" id="w-prm"></div>
 <div class="box intuition"><div class="box-title">试一试</div><ul>
   <li>「窄通道」、N = 120、均匀随机：常常是两侧两个不同颜色的分量，查询失败（我们用 10 个种子试过，约一半失败）。把采样换成「桥测试」：窄通道附近的顶点从不到 1 个变成二十多个，查询几乎总能成功——代价是「抽样次数」涨到几万。</li>
   <li>N 建好后拖动 qI、qG：查询几乎瞬间完成，不需要重建——这就是多查询的意义。</li>
@@ -722,12 +742,12 @@
 </ul></div>
 
 <h3 id="s5-6-2">5.6.2 可见性路线图 <span class="en">Visibility Roadmap</span></h3>
-<p>最有用的变体之一。它非常努力地让路线图<b>小而覆盖好</b>。运行时间往往比图 5.25 长，但如果彻底贯彻多查询的理念，额外开销通常值得。两种顶点：</p>
+<p>最有用的变体之一。它非常努力地让路线图<b>小而覆盖好</b>。运行时间往往比<a class="figref" href="#fig-5-25">图 5.25</a> 长，但如果彻底贯彻多查询的理念，额外开销通常值得。两种顶点：</p>
 <ul>
   <li><b>守卫 guard</b>：看不见其它守卫，即 \(V(q)\) 中没有别的守卫。</li>
   <li><b>连接点 connector</b>：至少看见两个守卫，即存在守卫 \(q_1,q_2\) 使 \(q\in V(q_1)\cap V(q_2)\)。</li>
 </ul>
-<p>构造过程类似图 5.25，但 neighborhood 返回 \(\mathcal{G}\) 的<b>所有</b>顶点。新意在于用一个严格的准则决定是否保留 \(\alpha(i)\) 及其边，共三种情形：</p>
+<p>构造过程类似<a class="figref" href="#fig-5-25">图 5.25</a>，但 neighborhood 返回 \(\mathcal{G}\) 的<b>所有</b>顶点。新意在于用一个严格的准则决定是否保留 \(\alpha(i)\) 及其边，共三种情形：</p>
 <ol>
   <li>\(\alpha(i)\) 连不到任何守卫：它获得成为新守卫的「特权」，插入 \(\mathcal{G}\)。</li>
   <li>\(\alpha(i)\) 能连到至少两个<b>不同连通分量</b>中的守卫：成为连接点，连同连到这些守卫的边一起插入。</li>
@@ -735,7 +755,7 @@
 </ol>
 <p>最后一条让路线图顶点数大幅减少。缺点是守卫不能被后来更好的守卫替换，守卫的位置强烈依赖 \(\alpha\) 中样本的顺序；早期守卫放得不好，方法可能表现很差。能在后续迭代中重新分配守卫的自适应方案会更好，但如何高效实现仍是开放问题。尽管丢弃了很多样本，用随机采样时算法仍是概率完备的，\(\alpha\) 稠密时仍是分辨率完备的。</p>
 
-<div class="widget wide" data-widget="visibility-roadmap"></div>
+<div class="widget wide" data-widget="visibility-roadmap" id="w-visibility-roadmap"></div>
 <div class="box intuition"><div class="box-title">试一试</div><ul>
   <li>点「单个样本」十几次：开头几乎每个样本都成为守卫（看不见任何守卫），之后开始出现连接点，最后绝大多数样本都被丢弃。</li>
   <li>点「+100」再看统计：几百个样本只留下十几二十个顶点——对比上面的 PRM。</li>
@@ -745,17 +765,17 @@
 <h3 id="s5-6-3">5.6.3 改进路线图的启发式</h3>
 <p>为了用采样构造好的路线图，出现了大量启发式。多数利用 C-space 形状和/或机器人与障碍的几何、运动学的特定性质，重点通常是大幅减少所需样本数。</p>
 <ul>
-  <li><b>顶点增强 vertex enhancement</b>：把力气花在图 5.25 中难以连接的顶点上。在 \(V\) 上定义概率分布 \(P(v)\)，反复按 \(P(v)\) 抽一个顶点，从它出发做一些随机运动到达新位形，把新位形加为顶点并按普通迭代的 neighborhood 尝试连接。推荐的统计量是 \(n_f/(n_t+1)\)，\(n_t\) 是对 \(v\) 尝试连接的总次数，\(n_f\) 是失败次数；\(P(v) = \frac{n_f/(n_t+1)}{m}\)，\(m\) 是所有顶点统计量之和（归一化）。</li>
-  <li><b>在 \(\mathcal{C}_{free}\) 边界上采样</b>（图 5.29a）：有时沿 \(\partial\mathcal{C}_{free}\) 采样比把样本浪费在大片空地上好。对每个落进 \(\mathcal{C}_{obs}\) 的 \(\alpha(i)\)，选若干随机方向（可用 5.2.2 的 \(\mathbb{S}^n\) 采样），沿每个方向二分查找一个尽量靠近 \(\mathcal{C}_{obs}\) 的 \(\mathcal{C}_{free}\) 样本：设 \(\tau(0)\in\mathcal{C}_{obs}\)、\(\tau(1)\in\mathcal{C}_{free}\)，先测中点 \(\tau(1/2)\)：在 \(\mathcal{C}_{free}\) 中就说明边界在 \(\tau(0)\) 与 \(\tau(1/2)\) 之间，否则在 \(\tau(1/2)\) 与 \(\tau(1)\) 之间；下一步测 \(\tau(1/4)\) 或 \(\tau(3/4)\)，递归直到所需分辨率。</li>
+  <li><b>顶点增强 vertex enhancement</b>：把力气花在<a class="figref" href="#fig-5-25">图 5.25</a> 中难以连接的顶点上。在 \(V\) 上定义概率分布 \(P(v)\)，反复按 \(P(v)\) 抽一个顶点，从它出发做一些随机运动到达新位形，把新位形加为顶点并按普通迭代的 neighborhood 尝试连接。推荐的统计量是 \(n_f/(n_t+1)\)，\(n_t\) 是对 \(v\) 尝试连接的总次数，\(n_f\) 是失败次数；\(P(v) = \frac{n_f/(n_t+1)}{m}\)，\(m\) 是所有顶点统计量之和（归一化）。</li>
+  <li><b>在 \(\mathcal{C}_{free}\) 边界上采样</b>（<a class="figref" href="#w-prm">图 5.29a</a>）：有时沿 \(\partial\mathcal{C}_{free}\) 采样比把样本浪费在大片空地上好。对每个落进 \(\mathcal{C}_{obs}\) 的 \(\alpha(i)\)，选若干随机方向（可用 5.2.2 的 \(\mathbb{S}^n\) 采样），沿每个方向二分查找一个尽量靠近 \(\mathcal{C}_{obs}\) 的 \(\mathcal{C}_{free}\) 样本：设 \(\tau(0)\in\mathcal{C}_{obs}\)、\(\tau(1)\in\mathcal{C}_{free}\)，先测中点 \(\tau(1/2)\)：在 \(\mathcal{C}_{free}\) 中就说明边界在 \(\tau(0)\) 与 \(\tau(1/2)\) 之间，否则在 \(\tau(1/2)\) 与 \(\tau(1)\) 之间；下一步测 \(\tau(1/4)\) 或 \(\tau(3/4)\)，递归直到所需分辨率。</li>
   <li><b>高斯采样 Gaussian sampling</b>：动机相同，但偏置更温和，由方差参数控制。先均匀随机取 \(q_1\in\mathcal{C}\)，再按以 \(q_1\) 为均值的高斯取 \(q_2\)（要照顾等同和边界）。若一个在 \(\mathcal{C}_{free}\)、另一个在 \(\mathcal{C}_{obs}\)，就把在 \(\mathcal{C}_{free}\) 的那个作为路线图顶点。某些例子中这能大幅减少所需顶点。</li>
-  <li><b>桥测试 bridge test</b>（图 5.29b）：再进一步，用一条线段上的三个样本：两端在 \(\mathcal{C}_{obs}\)、中间在 \(\mathcal{C}_{free}\) 时，中间那个成为顶点。直觉：窄走廊至少在一个方向上很薄，桥测试指出某点位于薄走廊中，而那里往往正是放顶点的要害位置。</li>
-  <li><b>中轴采样 medial-axis sampling</b>：反过来，让样本离边界尽可能远。在度量空间 \((X,\rho)\) 中，极大球 \(B(x,r)\subseteq X\) 是不被任何其它球真包含的球；所有极大球的中心构成<b>中轴 medial axis</b>（图 5.30：矩形的中轴是五条线段）。\(\mathcal{C}_{free}\) 的中轴基于能内切于 \(\mathrm{cl}(\mathcal{C}_{free})\) 的最大球。由于 \(\mathcal{C}_{free}\) 是隐式表示的，在中轴上采样一般很难：可以用碰撞检测给出的距离信息，从样本 \(\alpha(i)\) 出发反复扰动以增大它到 \(\partial\mathcal{C}_{free}\) 的距离；也有人提议在 \(\mathcal{W}\setminus\mathcal{O}\) 的中轴上采样——那更容易计算，可以启发式地引导 \(\mathcal{C}_{free}\) 中好顶点的放置。</li>
+  <li><b>桥测试 bridge test</b>（<a class="figref" href="#w-prm">图 5.29b</a>）：再进一步，用一条线段上的三个样本：两端在 \(\mathcal{C}_{obs}\)、中间在 \(\mathcal{C}_{free}\) 时，中间那个成为顶点。直觉：窄走廊至少在一个方向上很薄，桥测试指出某点位于薄走廊中，而那里往往正是放顶点的要害位置。</li>
+  <li><b>中轴采样 medial-axis sampling</b>：反过来，让样本离边界尽可能远。在度量空间 \((X,\rho)\) 中，极大球 \(B(x,r)\subseteq X\) 是不被任何其它球真包含的球；所有极大球的中心构成<b>中轴 medial axis</b>（<a class="figref" href="#w-prm">图 5.30</a>：矩形的中轴是五条线段）。\(\mathcal{C}_{free}\) 的中轴基于能内切于 \(\mathrm{cl}(\mathcal{C}_{free})\) 的最大球。由于 \(\mathcal{C}_{free}\) 是隐式表示的，在中轴上采样一般很难：可以用碰撞检测给出的距离信息，从样本 \(\alpha(i)\) 出发反复扰动以增大它到 \(\partial\mathcal{C}_{free}\) 的距离；也有人提议在 \(\mathcal{W}\setminus\mathcal{O}\) 的中轴上采样——那更容易计算，可以启发式地引导 \(\mathcal{C}_{free}\) 中好顶点的放置。</li>
 </ul>
 
 <div class="widget wide" data-widget="sampling-heuristics"></div>
 <div class="box intuition"><div class="box-title">试一试</div><ul>
   <li>「窄通道」地图，保留 150 个样本：比较「均匀随机」和「桥测试」在「窄通道里」的样本数，以及各自的尝试次数——桥测试拒绝了大量尝试，但留下的样本更有用。</li>
-  <li>「边界采样」：紫色线是最后几个样本的二分过程，数字 1–4 是图 5.29a 的测试顺序；所有样本都贴着障碍边缘。</li>
+  <li>「边界采样」：紫色线是最后几个样本的二分过程，数字 1–4 是<a class="figref" href="#w-prm">图 5.29a</a> 的测试顺序；所有样本都贴着障碍边缘。</li>
   <li>「中轴采样」+「弯曲细管」：紫色轨迹是爬坡过程，样本被推到通道中线上。调大高斯 / 桥测试的 σ，看样本离边界多远。</li>
 </ul></div>
 </section>
@@ -786,7 +806,7 @@
     <tr><td>随机势场</td><td>最佳优先 / 随机游走 / 回溯三模式，\(K\approx20\)；参数多；(5.39) 随机捷径平滑。</td></tr>
     <tr><td>RDT / RRT</td><td>连到 swath 上最近点（可能分裂边）；Voronoi 偏向；有障碍时 stopping-configuration；无分辨率参数。</td></tr>
     <tr><td>最近点</td><td>精确（超线段）或近似（中间顶点 + Kd 树，约 20 维以内有效，点数 > \(2^n\) 才划算）。</td></tr>
-    <tr><td>用 RRT 规划</td><td>单树 + 目标偏置（约 1/100）；平衡双向（图 5.24，探索较小的树）；不平衡（每轮交换）。</td></tr>
+    <tr><td>用 RRT 规划</td><td>单树 + 目标偏置（约 1/100）；平衡双向（<a class="figref" href="#fig-5-24">图 5.24</a>，探索较小的树）；不平衡（每轮交换）。</td></tr>
     <tr><td>PRM</td><td>预处理 + 查询；same_component + 并查集；邻域：Nearest K（≈15）、Component K（1）、Radius（≤20）、Visibility；失败不能断定无解；ε-goodness (5.41)。</td></tr>
     <tr><td>可见性路线图</td><td>守卫互不可见；连接点连接 ≥ 2 个分量；其余丢弃 → 很小的路线图。</td></tr>
     <tr><td>采样启发式</td><td>顶点增强、边界二分、高斯、桥测试（窄通道）、中轴。</td></tr>
@@ -836,7 +856,7 @@
   <li><b>隐式高分辨率网格 vs 直接在 C-space 上长树</b>：对照 5.4.2 节末尾「分辨率趋于无穷的极限」那段话。</li>
   <li><b>改进 (5.31)</b>：旋转点走的是圆弧，弦长 \(2r\sin(|\Delta\theta|/2)\) 比 \(r|\Delta\theta|\) 紧。（互动：「每个关节该用多大的步长」里对比「实际最大位移」与上界。）</li>
   <li><b>（开放问题）RRT 有 \(n+1\) 条主枝</b>：在「快速探索稠密树」图里多跑几次 45 步，数一数 2D 中的主枝——是否大致是 3 条、方向接近正三角形的三个顶点？</li>
-  <li>–26. <b>实现题</b>：21 → 「特征的 Voronoi 区域」；22 → 「PRM」「可见性路线图」「采样启发式」；23 → 「RRT 规划器」与「Kd 树」；24 → 在 RRT 规划器的基础上加更多树；25 → 对比 5.4.4 的扩展空间规划器；26 → 用第 4 章图 4.5 的平坦流形（圆柱、环面、Möbius 带……）替换本页的 [0,1]²。</li>
+  <li>–26. <b>实现题</b>：21 → 「特征的 Voronoi 区域」；22 → 「PRM」「可见性路线图」「采样启发式」；23 → 「RRT 规划器」与「Kd 树」；24 → 在 RRT 规划器的基础上加更多树；25 → 对比 5.4.4 的扩展空间规划器；26 → 用第 4 章<a class="figref" href="ch4-configuration-space.html#w-gluing">图 4.5</a> 的平坦流形（圆柱、环面、Möbius 带……）替换本页的 [0,1]²。</li>
 </ol>
 </section>
 
@@ -847,8 +867,8 @@
   <p id="fn-f" style="margin:0 0 6px"><sup>1</sup> 原书 5.3.1 节写「the real value in the range of \(f\)」，但这里的距离函数记作 \(d\)，应为 \(d\) 的值域。<a href="#fn-f-ref">↩</a></p>
   <p id="fn-v" style="margin:0 0 6px"><sup>2</sup> 原书写「no children of \(v_1\) have to be compared to children of \(v_1\)」，后一个 \(v_1\) 应为 \(v_2\)。<a href="#fn-v-ref">↩</a></p>
   <p id="fn-kd" style="margin:0 0 6px"><sup>3</sup> 原书说递归访问「比当前最近点<b>更远</b>（further）」的周围叶子。按 Kd 树查询的逻辑，应当访问那些<b>区域到查询点的距离小于</b>当前最近距离的叶子（其余的才可以剪掉），本页的 Kd 树互动图就是这样实现的。<a href="#fn-kd-ref">↩</a></p>
-  <p id="fn-swap" style="margin:0 0 6px"><sup>4</sup> 这是我们的判断：按字面，图 5.24 第 14 行在 \(|T_b| > |T_a|\) 时交换，交换后 \(T_a\) 是<b>较大</b>的树，而第 3–7 行用 \(\alpha(i)\) 做新探索的正是 \(T_a\)，这与正文「新的探索总是在较小的树上进行」不一致；与正文一致的写法是 \(|T_a| > |T_b|\) 时交换（保证 \(T_a\) 较小）。RRT 规划器里同时提供了两种写法，可以自己比较。我们在「虫子陷阱」地图上用 12 个固定随机种子各跑一次（上限 6000 次迭代）：按正文的平衡双向成功 11 次（迭代次数中位数约 700），按第 14 行字面只成功 1 次——被困在瓶子里的那棵树分不到探索机会。<a href="#fn-swap-ref">↩</a></p>
-  <p id="fn-i" style="margin:0"><sup>5</sup> 图 5.25 的伪代码里 \(i\) 同时扮演「样本序号」和「顶点计数」两个角色：按字面，第 4 行先执行 \(i\leftarrow i+1\)，第 5–7 行的 \(\alpha(i)\) 就成了下一个还没检查的样本，应理解为刚插入的那个；而 \(\alpha(i)\in\mathcal{C}_{obs}\) 时 \(i\) 不变，第 3 行又会反复检查同一个样本。实现时应把两者分成两个计数器（本页的 PRM 就是这样做的）。<a href="#fn-i-ref">↩</a></p>
+  <p id="fn-swap" style="margin:0 0 6px"><sup>4</sup> 这是我们的判断：按字面，<a class="figref" href="#fig-5-24">图 5.24</a> 第 14 行在 \(|T_b| > |T_a|\) 时交换，交换后 \(T_a\) 是<b>较大</b>的树，而第 3–7 行用 \(\alpha(i)\) 做新探索的正是 \(T_a\)，这与正文「新的探索总是在较小的树上进行」不一致；与正文一致的写法是 \(|T_a| > |T_b|\) 时交换（保证 \(T_a\) 较小）。RRT 规划器里同时提供了两种写法，可以自己比较。我们在「虫子陷阱」地图上用 12 个固定随机种子各跑一次（上限 6000 次迭代）：按正文的平衡双向成功 11 次（迭代次数中位数约 700），按第 14 行字面只成功 1 次——被困在瓶子里的那棵树分不到探索机会。<a href="#fn-swap-ref">↩</a></p>
+  <p id="fn-i" style="margin:0"><sup>5</sup> <a class="figref" href="#fig-5-25">图 5.25</a> 的伪代码里 \(i\) 同时扮演「样本序号」和「顶点计数」两个角色：按字面，第 4 行先执行 \(i\leftarrow i+1\)，第 5–7 行的 \(\alpha(i)\) 就成了下一个还没检查的样本，应理解为刚插入的那个；而 \(\alpha(i)\in\mathcal{C}_{obs}\) 时 \(i\) 不变，第 3 行又会反复检查同一个样本。实现时应把两者分成两个计数器（本页的 PRM 就是这样做的）。<a href="#fn-i-ref">↩</a></p>
 </div>
 </section>
 

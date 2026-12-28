@@ -431,3 +431,4 @@ a.figref { text-decoration: underline dotted; text-underline-offset: 2px; }
 .bf-box { fill: var(--surface); stroke: var(--text); stroke-width: 1.4; }
 .bookfig .bf-photo { border: 1px dashed var(--border-strong); border-radius: var(--radius); background: var(--surface-2); padding: 14px 16px; font-size: 14px; line-height: 1.65; }
 .bookfig .bf-photo p { margin: 0 0 8px; }
+.bf-tinv { fill: var(--surface); }
