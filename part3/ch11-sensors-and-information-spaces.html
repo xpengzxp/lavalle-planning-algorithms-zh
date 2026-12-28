@@ -111,7 +111,7 @@
 <section id="overview">
 <h2 style="border-top:0;margin-top:1em">本章导读</h2>
 
-<svg class="fig" viewBox="0 0 640 150" role="img" aria-label="图 11.1：决策者 M 与环境 E">
+<svg id="fig-11-1" class="fig" viewBox="0 0 640 150" role="img" aria-label="图 11.1：决策者 M 与环境 E">
   <defs><marker id="f111" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
   <rect x="150" y="40" width="110" height="70" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
   <text x="205" y="72" text-anchor="middle" font-size="18" fill="var(--text)">M</text>
@@ -124,7 +124,7 @@
   <text x="320" y="50" text-anchor="middle" font-size="12.5" fill="var(--text)">感知 Sensing</text>
   <text x="320" y="110" text-anchor="middle" font-size="12.5" fill="var(--text)">执行 Actuation</text>
 </svg>
-<p class="small muted" style="text-align:center">图 11.1 的重画：环境的状态是未知的。可以用来推断它的，只有传感器观测的历史、已施加的动作和初始条件——这段历史就是<b>信息状态</b>。</p>
+<p class="small muted" style="text-align:center"><a class="figref" href="#fig-11-1">图 11.1</a> 的重画：环境的状态是未知的。可以用来推断它的，只有传感器观测的历史、已施加的动作和初始条件——这段历史就是<b>信息状态</b>。</p>
 
 <p>关于状态的信息有三个来源：</p>
 <ol>
@@ -202,7 +202,7 @@
 <h3 id="s11-1-2">11.1.2 定义历史信息空间 <span class="en">Defining the History Information Space</span></h3>
 <p>这一节定义最基本、最自然的 I-空间，后面的许多 I-空间（11.2 节）都由它派生。设 \(X\)、\(U\)、\(f\) 如 Formulation 10.1，阶段如 Formulation 2.2。执行计划时产生状态序列 \(x_1,x_2,\ldots\) 和动作序列 \(u_1,u_2,\ldots\)，但现在状态序列是<b>未知的</b>，每个阶段得到一个观测 \(y_k\)：</p>
 
-<svg class="fig" viewBox="0 0 560 130" role="img" aria-label="图 11.2：每个阶段得到观测，状态对决策者隐藏">
+<svg id="fig-11-2" class="fig" viewBox="0 0 560 130" role="img" aria-label="图 11.2：每个阶段得到观测，状态对决策者隐藏">
   <defs><marker id="f112" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
   <g font-size="15" fill="var(--text)" text-anchor="middle">
     <text x="60" y="100" fill="var(--muted)">x₁</text><text x="160" y="100" fill="var(--accent)">u₁</text><text x="260" y="100" fill="var(--muted)">x₂</text><text x="360" y="100" fill="var(--accent)">u₂</text><text x="460" y="100" fill="var(--muted)">x₃</text><text x="530" y="100" fill="var(--muted)">⋯</text>
@@ -214,7 +214,7 @@
   </g>
   <g fill="none" stroke="var(--border-strong)" stroke-dasharray="4 3"><circle cx="60" cy="95" r="15"/><circle cx="260" cy="95" r="15"/><circle cx="460" cy="95" r="15"/></g>
 </svg>
-<p class="small muted" style="text-align:center">图 11.2 的重画：每个阶段收到观测 \(y_k\in Y\)，施加动作 \(u_k\in U\)；状态 \(x_k\)（虚线圈）对决策者隐藏。</p>
+<p class="small muted" style="text-align:center"><a class="figref" href="#fig-11-2">图 11.2</a> 的重画：每个阶段收到观测 \(y_k\in Y\)，施加动作 \(u_k\in U\)；状态 \(x_k\)（虚线圈）对决策者隐藏。</p>
 
 <p>以前的表述允许动作集合 \(U(x)\) 随 \(x\) 变化。现在 \(x\) 未知，再这样做就很奇怪——光看哪些动作可用，就能推断状态<sup class="fn"><a href="#fn-ux" id="fn-ux-ref">注</a></sup>。所以默认 \(U\) 对所有 \(x\) 相同；某些特殊场合可以放开。</p>
 <p><b>初始条件</b>有三种（统一记作 \(\eta_0\)）：</p>
@@ -299,7 +299,7 @@
 <h3 id="s11-2-1">11.2.1 信息映射 <span class="en">Information Mappings</span></h3>
 <p>形式上，设 \(\kappa:\mathcal{I}_{hist}\to\mathcal{I}_{der}\) 是从历史 I-空间到<b>派生 I-空间 derived I-space</b> \(\mathcal{I}_{der}\) 的函数，称为<b>信息映射 information mapping</b>，简称 <b>I-map</b>。派生 I-空间可以是任何集合，定义 I-map 的自由度很大（理想情况下 \(\kappa\) 应是到 \(\mathcal{I}_{der}\) 上的满射，但为了方便不作要求）。</p>
 
-<svg class="fig" viewBox="0 0 560 200" role="img" aria-label="图 11.3：多种信息映射">
+<svg id="fig-11-3" class="fig" viewBox="0 0 560 200" role="img" aria-label="图 11.3：多种信息映射">
   <defs><marker id="f113" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
   <g font-size="15" fill="var(--text)" text-anchor="middle">
     <text x="70" y="40">𝓘<tspan font-size="11" dy="4">hist</tspan></text>
@@ -319,7 +319,7 @@
     <text x="190" y="28">κ_ndet</text><text x="405" y="28">κ₂</text><text x="210" y="80">κ_prob</text><text x="405" y="118">κ₃</text><text x="40" y="110">κ_est</text><text x="132" y="110">κ₁</text>
   </g>
 </svg>
-<p class="small muted" style="text-align:center">图 11.3 的重画：从 \(\mathcal{I}_{hist}\) 出发可以定义许多 I-map，每个都得到一个派生 I-空间。\(\kappa_{ndet}\)、\(\kappa_{prob}\) 是 11.2.2、11.2.3 节的主角；\(\kappa_{est}\) 用历史估计状态（例 11.11）；\(\mathcal{I}_2\)、\(\mathcal{I}_3\) 由复合得到。</p>
+<p class="small muted" style="text-align:center"><a class="figref" href="#fig-11-3">图 11.3</a> 的重画：从 \(\mathcal{I}_{hist}\) 出发可以定义许多 I-map，每个都得到一个派生 I-空间。\(\kappa_{ndet}\)、\(\kappa_{prob}\) 是 11.2.2、11.2.3 节的主角；\(\kappa_{est}\) 用历史估计状态（例 11.11）；\(\mathcal{I}_2\)、\(\mathcal{I}_3\) 由复合得到。</p>
 <p>一般地，I-map 甚至可以把一个派生 I-空间映到另一个，\(\kappa:\mathcal{I}_{der}\to\mathcal{I}'_{der}\)；I-map 的复合仍是 I-map。</p>
 
 <h4>更小的信息反馈计划</h4>
@@ -340,7 +340,7 @@
 <div class="eq">$$\kappa(\eta_{k+1}) = f_{\mathcal{I}_{der}}(\kappa(\eta_k),u_k,y_{k+1}). \tag{11.27}$$</div>
 <p>这意味着 \(\mathcal{I}_{der}\) 就是问题「所在」的新 I-空间，决策者没有理由再考虑历史。这一点对许多规划算法的成功至关重要。11.2.2、11.2.3 节的不确定 / 概率 I-空间都来自充分 I-map；例 11.12 的 \(\kappa_{stage}\) 也是充分的；例 11.11 的估计 I-map 通常<b>不</b>充分，因为要给出更好的估计还需要一些历史。</p>
 
-<svg class="fig" viewBox="0 0 640 190" role="img" aria-label="图 11.4：充分性的交换图">
+<svg id="fig-11-4" class="fig" viewBox="0 0 640 190" role="img" aria-label="图 11.4：充分性的交换图">
   <defs><marker id="f114" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
   <g font-size="14" fill="var(--text)" text-anchor="middle">
     <text x="50" y="30">𝓘<tspan font-size="10" dy="4">hist</tspan></text><text x="250" y="30">𝓘<tspan font-size="10" dy="4">hist</tspan></text>
@@ -359,10 +359,10 @@
     <text x="150" y="180" font-style="normal">(a) 两条路径必须得到同一个结果</text><text x="470" y="180" font-style="normal">(b) κ⁻¹ 可能含许多历史</text>
   </g>
 </svg>
-<p class="small muted" style="text-align:center">图 11.4 的重画：(a) 要使 I-map 充分，从左上到右下无论走哪条路，结果必须相同；(b) 问题在于 \(\kappa\) 通常不可逆，\(\kappa^{-1}(\eta_{der})\) 是一组历史，对它们施加 \(f_{\mathcal{I}}\) 再施加 \(\kappa\) 可能得到多个派生 I-state。</p>
+<p class="small muted" style="text-align:center"><a class="figref" href="#fig-11-4">图 11.4</a> 的重画：(a) 要使 I-map 充分，从左上到右下无论走哪条路，结果必须相同；(b) 问题在于 \(\kappa\) 通常不可逆，\(\kappa^{-1}(\eta_{der})\) 是一组历史，对它们施加 \(f_{\mathcal{I}}\) 再施加 \(\kappa\) 可能得到多个派生 I-state。</p>
 <p>如果在所有情况下都得到单点，就得到了需要的 \(f_{\mathcal{I}_{der}}\)；否则当前派生 I-state 上出现了新的不确定性——可以再在 I-空间上定义 I-空间来处理，但书中避开了这种麻烦。既然 I-map 可以从任何派生 I-空间定义到另一个，这一节的概念不必以 \(\mathcal{I}_{hist}\) 为起点：\(\kappa:\mathcal{I}_{der}\to\mathcal{I}'_{der}\) 可以称为「相对于 \(\mathcal{I}_{der}\) 充分」。</p>
 
-<div class="widget wide" data-widget="sufficiency"></div>
+<div class="widget wide" data-widget="sufficiency" id="w-sufficiency"></div>
 <div class="box intuition"><div class="box-title">试一试（补充：书中没有这个检验器）</div><ul>
   <li>依次切换 κ_ndet、κ_sf、κ₁、κ₂、κ_stage：全是「充分」——包括只记最新观测的 κ_sf 和只记阶段号的 κ_stage。充分 ≠ 有用：充分性只是说「派生 I-state 能自己往前推」。</li>
   <li>切到「估计 = 最小的状态」：检验器找出两段历史，估计相同、接上同样的 (u, y) 后估计却不同——这就是例 11.11 说的「估计 I-map 通常不充分」（参考代码第 4 项）。</li>
@@ -370,14 +370,18 @@
 </ul></div>
 
 <h3 id="s11-2-2">11.2.2 不确定信息空间 <span class="en">Nondeterministic Information Spaces</span></h3>
-<p>这一节定义图 11.3 中的 I-map \(\kappa_{ndet}\)：把每个历史 I-state 转换成所有可能的当前状态构成的集合。自然按非确定模型处理——除了从 \(\Theta\)、\(\Psi\) 中选，对它一无所知。假设用 11.1.1 节的状态-自然传感器映射。由于模型不涉及概率，\(\eta_0\) 代表一个集合 \(X_1\subseteq X\)。令 \(\kappa_{ndet}(\eta_k)\) 为给定 \(\eta_k\) 时已知 \(x_k\) 所在的<b>最小</b>子集，称为<b>不确定 I-state nondeterministic I-state</b>，记作 \(X_k(\eta_k)\)。重要的是：它要在与 \(\eta_k\) 相容的前提下尽可能小。</p>
+<p>这一节定义<a class="figref" href="#fig-11-3">图 11.3</a> 中的 I-map \(\kappa_{ndet}\)：把每个历史 I-state 转换成所有可能的当前状态构成的集合。自然按非确定模型处理——除了从 \(\Theta\)、\(\Psi\) 中选，对它一无所知。假设用 11.1.1 节的状态-自然传感器映射。由于模型不涉及概率，\(\eta_0\) 代表一个集合 \(X_1\subseteq X\)。令 \(\kappa_{ndet}(\eta_k)\) 为给定 \(\eta_k\) 时已知 \(x_k\) 所在的<b>最小</b>子集，称为<b>不确定 I-state nondeterministic I-state</b>，记作 \(X_k(\eta_k)\)。重要的是：它要在与 \(\eta_k\) 相容的前提下尽可能小。</p>
 <p>由 (11.6)，每个观测 \(y_k\) 给出一个可能值的集合 \(H(y_k)\)，这是不确定 I-state 的粗略估计：肯定有 \(X_k(\eta_k)\subseteq H(y_k)\)。若从初始条件出发，仔细地沿状态转移方程施加约束，就能得到 \(H(y_k)\) 的恰当子集。由状态转移函数定义集合值函数</p>
 <div class="eq">$$F(x,u) = \{x'\in X\mid\exists\theta\in\Theta(x,u)\ \text{使得}\ x' = f(x,u,\theta)\}. \tag{11.28}$$</div>
 <p>\(F\) 和 \(H\) 都是集合值函数，把自然动作「消掉」了——自然的作用体现在得到的集合里。下面归纳地计算 \(X_k(\eta_k)\)。<b>基础情形</b> \(k=1\)：</p>
 <div class="eq">$$X_1(\eta_1) = X_1(\eta_0,y_1) = X_1\cap H(y_1). \tag{11.29}$$</div>
 <p>第一个等号把 \(\eta_1\) 写成更长的 \((\eta_0,y_1)\)；第二部分用交集让两条信息一致：初始状态在 \(X_1\) 里，且 \(H(y_1)\) 中的状态与观测相容。<b>归纳步骤</b>：设已算出 \(X_k(\eta_k)\)，要算 \(X_{k+1}(\eta_{k+1})\)。由 (11.15)，\(\eta_{k+1} = (\eta_k,u_k,y_{k+1})\)，新信息只有施加了 \(u_k\) 和观测到 \(y_{k+1}\)，分两步考虑。若 \(x_k\) 已知，施加 \(u_k\) 后状态可能在 \(F(x_k,u_k)\) 中任何地方；\(x_k\) 实际未知，但已知 \(x_k\in X_k(\eta_k)\)，所以</p>
 <div class="eq">$$X_{k+1}(\eta_k,u_k) = \bigcup_{x_k\in X_k(\eta_k)} F(x_k,u_k). \tag{11.30}$$</div>
-<p>这是从 \(X_k(\eta_k)\) 中某个状态出发，施加 \(u_k\) 和任意 \(\theta_k\in\Theta(x_k,u_k)\) 能到达的所有状态（书中图 11.5：对每个可能的 \(x_k\) 画出 \(F(x_k,u_k)\)，再取并）。下一步考虑观测 \(y_{k+1}\)：单凭它就知道 \(x_{k+1}\in H(y_{k+1})\)，于是取交集：</p>
+<p>这是从 \(X_k(\eta_k)\) 中某个状态出发，施加 \(u_k\) 和任意 \(\theta_k\in\Theta(x_k,u_k)\) 能到达的所有状态（书中<a class="figref" href="#fig-11-5">图 11.5</a>：对每个可能的 \(x_k\) 画出 \(F(x_k,u_k)\)，再取并）。下一步考虑观测 \(y_{k+1}\)：单凭它就知道 \(x_{k+1}\in H(y_{k+1})\)，于是取交集：</p>
+<!-- bookfig 11.5 -->
+<figure class="bookfig" id="fig-11-5"><svg viewBox="0 0 600 210" role="img" aria-label="计算非确定 I-state 的第一步：对 Xk(ηk) 里所有可能的 xk 取 F(xk, uk) 的并" xmlns="http://www.w3.org/2000/svg"><path class="bf-sblue" d="M196.6,69.3 C189.7,63.8 181.7,54.6 175,55.1 C168.3,55.6 163.3,67.1 156.1,72.5 C148.9,77.9 133.6,80.6 131.6,87.3 C129.6,94.1 139,105.7 144.1,112.8 C149.2,120 155.1,128.6 162.1,130.5 C169,132.5 177.6,127 185.8,124.6 C194,122.2 206.3,122.1 211.4,116 C216.5,109.9 218.8,95.5 216.4,87.7 C213.9,79.9 203.5,74.7 196.6,69.3 Z"/><line class="bf-ln" x1="50" y1="120" x2="155.9" y2="93"/><polygon class="bf-head" points="160,92 155,96.9 153.3,90.1"/><circle class="bf-pt" cx="50" cy="120" r="3.4"/><text class="bf-t bf-it" x="50" y="132" text-anchor="middle" dominant-baseline="middle">x<tspan baseline-shift="sub" font-size="72%">k</tspan></text><text class="bf-t bf-it" x="175" y="175" text-anchor="middle" dominant-baseline="middle">F(x<tspan baseline-shift="sub" font-size="72%">k</tspan>, u<tspan baseline-shift="sub" font-size="72%">k</tspan>)</text><circle class="bf-ln" cx="345" cy="100" r="48"/><circle class="bf-pt" cx="356.3" cy="67.3" r="3"/><circle class="bf-pt" cx="351.7" cy="94.3" r="3"/><circle class="bf-pt" cx="363.8" cy="123.3" r="3"/><circle class="bf-pt" cx="328.6" cy="134" r="3"/><circle class="bf-pt" cx="335" cy="124.1" r="3"/><circle class="bf-pt" cx="325" cy="106.1" r="3"/><text class="bf-t bf-it" x="345" y="175" text-anchor="middle" dominant-baseline="middle">X<tspan baseline-shift="sub" font-size="72%">k</tspan>(η<tspan baseline-shift="sub" font-size="72%">k</tspan>)</text><text class="bf-t" x="420" y="100" text-anchor="middle" dominant-baseline="middle" style="font-size:22px">⇒</text><path class="bf-sblue" d="M539.9,56.4 C535.2,51.1 530.1,42.6 524.7,42.1 C519.2,41.5 513.7,50 507.1,53.3 C500.6,56.5 488,56.6 485.5,61.7 C483,66.7 488.9,77.3 491.9,83.8 C494.9,90.2 498.5,97.8 503.7,100.4 C509,102.9 516.6,99.8 523.5,99 C530.4,98.2 540.2,99.9 545.1,95.7 C550,91.5 553.9,80.4 553,73.9 C552.2,67.3 544.6,61.7 539.9,56.4 Z"/><path class="bf-sblue" d="M527.7,71.2 C521.2,68.2 513.3,62.3 508.1,64 C502.8,65.6 501,75.6 496.3,81.1 C491.6,86.7 480,91.7 479.7,97.3 C479.3,103 488.9,110.4 494.2,115.2 C499.5,119.9 505.8,125.6 511.6,125.8 C517.4,126.1 523.2,120.3 529.2,116.9 C535.3,113.4 544.9,111.2 547.8,105.4 C550.7,99.6 550,87.9 546.6,82.2 C543.3,76.5 534.1,74.3 527.7,71.2 Z"/><path class="bf-sblue" d="M526.9,91.5 C519.8,91.2 510.2,88.9 506,92.5 C501.9,96 504.1,105.9 501.9,112.9 C499.7,119.8 491,128.9 492.9,134.3 C494.8,139.6 506.5,142.7 513.3,145 C520,147.3 528,150.1 533.4,148 C538.9,146 541.9,138.4 546.2,132.9 C550.4,127.4 558.4,121.5 558.8,115.1 C559.2,108.6 553.9,98.1 548.6,94.2 C543.3,90.2 534,91.8 526.9,91.5 Z"/><path class="bf-sblue" d="M488,101.5 C481.4,104 471.6,105.6 469.2,110.5 C466.8,115.4 472.7,123.6 473.4,130.9 C474.1,138.2 469.6,149.9 473.5,154.1 C477.3,158.3 489.3,156.6 496.4,156.1 C503.5,155.5 511.9,155 516.1,151 C520.4,147 520.2,138.8 521.9,132 C523.7,125.3 528.8,116.8 526.6,110.7 C524.5,104.6 515.5,97 509.1,95.4 C502.6,93.9 494.7,98.9 488,101.5 Z"/><path class="bf-sblue" d="M483.8,99.1 C478.6,104 470.3,109.3 470,114.8 C469.7,120.3 478.3,125.5 481.8,131.9 C485.3,138.3 485.8,150.9 490.9,153.2 C496.1,155.6 506.5,149.4 512.8,146.1 C519.1,142.8 526.6,139 529,133.7 C531.4,128.3 527.9,120.9 526.9,114 C525.9,107.1 527.3,97.3 522.9,92.5 C518.6,87.7 507.3,84.2 500.8,85.3 C494.3,86.4 488.9,94.2 483.8,99.1 Z"/><path class="bf-sblue" d="M469.3,93.4 C466.5,99.9 460.9,108.1 462.8,113.2 C464.6,118.4 474.6,119.8 480.3,124.4 C486,128.9 491.4,140.3 497.1,140.4 C502.8,140.6 509.9,130.8 514.4,125.3 C519,119.8 524.4,113.4 524.5,107.5 C524.5,101.7 518.5,96.2 514.9,90.2 C511.3,84.3 508.7,74.7 502.8,72 C496.9,69.3 485.2,70.5 479.6,74.1 C474,77.6 472.1,86.8 469.3,93.4 Z"/><text class="bf-t bf-it" x="510" y="190" text-anchor="middle" dominant-baseline="middle">X<tspan baseline-shift="sub" font-size="72%">k+1</tspan>(η<tspan baseline-shift="sub" font-size="72%">k</tspan>, u<tspan baseline-shift="sub" font-size="72%">k</tspan>)</text></svg><figcaption><b>图 11.5</b>（据原书重绘）：计算非确定 I-state 的第一步：x<sub>k</sub> 本身不知道，只知道它在 X<sub>k</sub>(η<sub>k</sub>) 里，于是对其中每个可能的 x<sub>k</sub> 取 F(x<sub>k</sub>, u<sub>k</sub>)，把它们全部并起来，就得到 X<sub>k+1</sub>(η<sub>k</sub>, u<sub>k</sub>)，见 (11.30)。</figcaption></figure>
+<!-- /bookfig 11.5 -->
+
 <div class="eq">$$X_{k+1}(\eta_{k+1}) = X_{k+1}(\eta_k,u_k,y_{k+1}) = X_{k+1}(\eta_k,u_k)\cap H(y_{k+1}). \tag{11.31}$$</div>
 <p>从 (11.29) 出发反复迭代 (11.30)、(11.31) 就能算出任意阶段的不确定 I-state。由于它总是 \(X\) 的子集，<b>不确定 I-空间</b>是 \(\mathcal{I}_{ndet} = \operatorname{pow}(X)\)。若 \(X\) 有限，\(\mathcal{I}_{ndet}\) 也有限——而 \(\mathcal{I}_{hist}\) 随阶段增长。阶段数无界或相对 \(|X|\) 很大时，不确定 I-state 更可取。</p>
 <p>还有：\(\kappa_{ndet}\) 是<b>充分</b> I-map。(11.30)、(11.31) 表明 \(X_{k+1}(\eta_{k+1})\) 能只由 \(X_k(\eta_k)\)、\(u_k\)、\(y_{k+1}\) 算出，派生信息转移方程存在。所以规划问题可以完全用 \(\mathcal{I}_{ndet}\) 表达，不必维护历史；目标区域可以直接写成不确定 I-state，规划任务就是在某个满足 \(X_k(\eta_k)\subseteq X_G\) 的 I-state 终止。不确定 I-空间也可以当作「又一个状态空间」——许多历史映到同一个不确定 I-state，而我们假设决策时一旦知道 \(X_k(\eta_k)\)，具体是哪段历史就无关紧要了。</p>
@@ -406,10 +410,10 @@
 <div class="eq">$$P(y_{k+1}|x_{k+1},\eta_k,u_k) = P(y_{k+1}|x_{k+1}), \tag{11.40}$$</div>
 <p>因为传感器映射只依赖状态（自然传感动作的概率模型也只依赖状态）。\(P(y_{k+1}|x_{k+1})\) 是传感模型的一部分，于是我们知道了如何从 \(P(x_k|\eta_k)\)、\(u_k\)、\(y_{k+1}\) 得到 \(P(x_{k+1}|\eta_{k+1})\)：\(\mathcal{I}_{prob}\) 又是一个可以当作状态空间的 I-空间。</p>
 <p><b>概率 I-空间</b> \(\mathcal{I}_{prob}\) 是 \(X\) 上所有概率分布的集合。(11.38)、(11.39) 说明 \(\kappa_{prob}\) 是充分的，规划问题可以完全用 \(\mathcal{I}_{prob}\) 表达，不必维护历史。目标区域可以写成对概率的约束，例如对某个特定 \(x\)，目标是到达任何满足 \(P(x_k|\eta_k) > 1/2\) 的概率 I-state。</p>
-<p><b>例 11.14（三状态例子再访）</b>：回到例 11.13，这次用概率模型。记 \(p_i\) 为当前状态是 \(i\) 的概率，任何概率 I-state 都可以写成 \((p_0,p_1,p_2)\in\mathbb{R}^3\)，于是 I-空间可以漂亮地嵌在 \(\mathbb{R}^3\) 里。由概率公理（9.1.2 节），\(p_0+p_1+p_2=1\)——一个平面方程，把 \(\mathcal{I}_{prob}\) 限制成二维集合；又每个 \(0\le p_i\le1\)，于是 \(\mathcal{I}_{prob}\) 是 \(\mathbb{R}^3\) 里的一个三角形区域（<b>2-单纯形</b>）。三个顶点 \((0,0,1)\)、\((0,1,0)\)、\((1,0,0)\) 对应完美状态信息的三种情形；某种意义上，离顶点的距离就是状态不确定性的大小，均匀分布 \((1/3,1/3,1/3)\) 离三个顶点等远。投影到 \(\mathbb{R}^2\)（图 11.6）：\(p_0\)、\(p_1\) 确定平面上的一点，\(p_2 = 1-p_0-p_1\) 自动确定。</p>
+<p><b>例 11.14（三状态例子再访）</b>：回到例 11.13，这次用概率模型。记 \(p_i\) 为当前状态是 \(i\) 的概率，任何概率 I-state 都可以写成 \((p_0,p_1,p_2)\in\mathbb{R}^3\)，于是 I-空间可以漂亮地嵌在 \(\mathbb{R}^3\) 里。由概率公理（9.1.2 节），\(p_0+p_1+p_2=1\)——一个平面方程，把 \(\mathcal{I}_{prob}\) 限制成二维集合；又每个 \(0\le p_i\le1\)，于是 \(\mathcal{I}_{prob}\) 是 \(\mathbb{R}^3\) 里的一个三角形区域（<b>2-单纯形</b>）。三个顶点 \((0,0,1)\)、\((0,1,0)\)、\((1,0,0)\) 对应完美状态信息的三种情形；某种意义上，离顶点的距离就是状态不确定性的大小，均匀分布 \((1/3,1/3,1/3)\) 离三个顶点等远。投影到 \(\mathbb{R}^2\)（<a class="figref" href="#w-belief-simplex">图 11.6</a>）：\(p_0\)、\(p_1\) 确定平面上的一点，\(p_2 = 1-p_0-p_1\) 自动确定。</p>
 <p>这个三角形区域是<b>不可数</b>无穷集，而固定初始条件时历史 I-空间只是可数无穷。这看起来奇怪，其实没错：对固定的初始条件，一般不可能到达 \(\mathcal{I}_{prob}\) 的所有点；如果初始条件可以是 \(\mathcal{I}_{prob}\) 中任何一点，即 \(\mathcal{I}_0 = \mathcal{I}_{prob}\)，那么整个概率 I-空间都被覆盖。</p>
 
-<div class="widget wide" data-widget="belief-simplex"></div>
+<div class="widget wide" data-widget="belief-simplex" id="w-belief-simplex"></div>
 <div class="box intuition"><div class="box-title">试一试</div><ul>
   <li>选「例 11.13 的模型」（补充：书中例 11.14 没给概率，这里让 θ、ψ 都取均匀分布），按 y=2、u=1、y=3 操作：概率 I-state 的<b>支撑集</b>依次是 {0,2}、{0,1,2}、{1,2}——正是 (11.29)、(11.33)、(11.34) 的不确定 I-state（参考代码第 5 项）。概率 I-state 比不确定 I-state 多了「各有多大可能」。</li>
   <li>点「回放习题 5 的历史 (11.96)」：最后的分布约为 [0.147, 0.556, 0.297]。注意习题 5 的数据需要先更正才能用<sup class="fn"><a href="#fn-16" id="fn-16-ref">16</a></sup>。</li>
@@ -443,7 +447,7 @@
   <li>换成「ψ 随机」：运气好时两个观测从两侧夹住，区间会缩短甚至缩成一点——但这不是保证（参考代码第 7 项：随机 ψ 下 2000 次试验区间最宽 11）。</li>
 </ul></div>
 
-<p>图 11.7 的问题有两个用途。第一，它是<b>无传感器规划 sensorless planning</b> 的例子（11.5.4、12.5.2 节）：完全没有观测。这类问题很有意思，因为看上去无法获得任何关于状态的信息；与直觉相反，对这个例子和很多其它例子，都能设计出<b>估计状态</b>的计划。第二，它展示 11.2.1 节的 I-map 能把 I-空间压缩得多厉害：标准的不确定 I-空间有 \(2^{19}\) 个 I-state，却可以映到只有几个元素的派生 I-空间。</p>
+<p><a class="figref" href="#w-corridor">图 11.7</a> 的问题有两个用途。第一，它是<b>无传感器规划 sensorless planning</b> 的例子（11.5.4、12.5.2 节）：完全没有观测。这类问题很有意思，因为看上去无法获得任何关于状态的信息；与直觉相反，对这个例子和很多其它例子，都能设计出<b>估计状态</b>的计划。第二，它展示 11.2.1 节的 I-map 能把 I-空间压缩得多厉害：标准的不确定 I-空间有 \(2^{19}\) 个 I-state，却可以映到只有几个元素的派生 I-空间。</p>
 <p><b>例 11.17（在 L 形走廊里移动）</b>：状态空间有 19 个状态，各对应一个白格子。记状态为 \((i,j)\)：10 个<b>底部状态</b> \((1,1),(2,1),\ldots,(10,1)\)，10 个<b>左边状态</b> \((1,1),(1,2),\ldots,(1,10)\)；\((1,1)\) 既是底部又是左边，称为<b>拐角状态</b>。没有传感器观测，但自然干扰状态转移：试图走一步时，自然可能让它走两步或三步。建模为</p>
 <div class="eq">$$U = \{(1,0),(-1,0),(0,1),(0,-1)\}, \tag{11.44}$$</div>
 <p>\(\Theta = \{1,2,3\}\)，没被挡住（撞到死胡同）时 \(f(x,u,\theta) = x+\theta u\)。例如 \(x=(5,1)\)、\(u=(-1,0)\)、\(\theta=2\) 时下一状态是 \((5,1)+2(-1,0) = (3,1)\)。若可能被挡住，状态就尽量走，直到被挡住；因为会被挡，甚至可能 \(f(x,u,\theta) = x\)。没有观测，所以第 \(k\) 阶段的历史 I-state 是</p>
@@ -455,7 +459,7 @@
 <p>（原书左边印的是 \(X(\eta)\)<sup class="fn"><a href="#fn-4" id="fn-4b-ref">4</a></sup>。）根据前面的成功计划，\(\mathcal{I}_3\) 上的解是 \(\pi(g)=u_T\)、\(\pi(l)=(0,1)\)、\(\pi(a)=(-1,0)\)。它比 \(\mathbb{N}\) 上的计划更简单，但有一个缺点：<b>\(\kappa_3\) 不充分</b>。执行时还得维护更多的不确定 I-state，否则无法知道某些转移何时发生：例如在 \(a\) 施加 \((-1,0)\)，机器人怎么判断下一阶段到达 \(l\) 还是仍是 \(a\)？这用不确定 I-state 很容易判断。</p>
 <p>为此考虑新的 I-map \(\kappa_{19}:\mathcal{I}_{ndet}\to\mathcal{I}_{19}\)，它是<b>充分</b>的。有 19 个派生 I-state：\(g\)、\(l_j\)（\(1\le j\le9\)）、\(a_i\)（\(2\le i\le10\)）。定义：若 \(X(\eta)=\{(1,10)\}\)，\(\kappa_{19}(X(\eta)) = g\)；否则若存在 \(i\) 使 \(X(\eta)\subseteq\{(1,i),\ldots,(1,10)\}\)，取最小的这样的 \(i\)，\(\kappa_{19}(X(\eta)) = l_i\)；否则取最小的 \(i\) 使 \(X(\eta)\subseteq\{(1,1),\ldots,(1,10),(2,1),\ldots,(i,1)\}\)，\(\kappa_{19}(X(\eta))=a_i\)。计划定义为 \(\pi(g)=u_T\)、\(\pi(l_i)=(0,1)\)、\(\pi(a_i)=(-1,0)\)。计划变大了，但机器人不必表示完整的不确定 I-state，正确的转移会自然发生：在 \(a_5\) 施加 \((-1,0)\) 得到 \(a_4\)；在 \(a_2\) 施加得到 \(l_1\)；再施加 \((0,1)\) 得到 \(l_2\)，如此反复直到 \(l_9\)，最后到达 \(g\)。不过得到的计划并没有比原来的开环计划更好。</p>
 
-<div class="widget wide" data-widget="corridor"></div>
+<div class="widget wide" data-widget="corridor" id="w-corridor"></div>
 <div class="box intuition"><div class="box-title">试一试</div><ul>
   <li>点 18 次「按 κ_stage 计划走一步」：九步后蓝色只剩拐角，再九步只剩 (1,10)。换成「X₁ = X」重来——同一个计划也行（参考代码第 8 项：F 对集合单调）。</li>
   <li>点格子自定义初始集合，比如只选 (2,1)，看 κ₃ 是 a；施加一次 ← 后变成 l。再只选 (3,1)：同样是 a，施加 ← 后却还是 a。这就是 κ₃ 不充分的反例。</li>
@@ -463,8 +467,8 @@
 </ul></div>
 
 <h3 id="s11-3-2">11.3.2 非确定有限自动机 <span class="en">Nondeterministic Finite Automata</span></h3>
-<p>本章的思想与计算理论中的有限自动机理论有一个有趣的联系。2.1 节提到过：判断是否存在被 DFA 接受的串，等价于一个离散可行规划问题。把不可预测性引入模型，就得到<b>非确定有限自动机 nondeterministic finite automaton (NFA)</b>（图 11.8）。它是理论计算机科学中最简单的非确定性例子之一；这类模型是定义计算模型及其复杂性类的强大工具，也给出了有趣的 I-空间例子。</p>
-<p>NFA 通常画成有向图（图 11.8b），看作特殊的有限状态机：每个顶点是一个状态，边是可能的转移。机器读入一个有限长的<b>输入串 input string</b>（通常是 0、1 序列）。初始状态由一个没有起点的箭头指出（指向 a），机器从这里开始读第一个符号并据此转移。DFA 必须对每个状态的每个输入（0 和 1）指定下一状态；NFA 中对一个符号可以有任意多条（包括零条）出边——例如从 c 读 0 有两条出边（c 到 b 的箭头其实是两条有向边，一条对应 0、一条对应 1）。还有标着特殊符号 \(\epsilon\) 的边：状态可以不读符号就沿 \(\epsilon\) 边转移，而且可以对遇到的 \(\epsilon\) 边任意次地这样做。非确定性来自：同一个输入和 \(\epsilon\) 转移有多条边可选，而没有传感器指出实际选了哪一条。</p>
+<p>本章的思想与计算理论中的有限自动机理论有一个有趣的联系。2.1 节提到过：判断是否存在被 DFA 接受的串，等价于一个离散可行规划问题。把不可预测性引入模型，就得到<b>非确定有限自动机 nondeterministic finite automaton (NFA)</b>（<a class="figref" href="#w-nfa">图 11.8</a>）。它是理论计算机科学中最简单的非确定性例子之一；这类模型是定义计算模型及其复杂性类的强大工具，也给出了有趣的 I-空间例子。</p>
+<p>NFA 通常画成有向图（<a class="figref" href="#w-nfa">图 11.8b</a>），看作特殊的有限状态机：每个顶点是一个状态，边是可能的转移。机器读入一个有限长的<b>输入串 input string</b>（通常是 0、1 序列）。初始状态由一个没有起点的箭头指出（指向 a），机器从这里开始读第一个符号并据此转移。DFA 必须对每个状态的每个输入（0 和 1）指定下一状态；NFA 中对一个符号可以有任意多条（包括零条）出边——例如从 c 读 0 有两条出边（c 到 b 的箭头其实是两条有向边，一条对应 0、一条对应 1）。还有标着特殊符号 \(\epsilon\) 的边：状态可以不读符号就沿 \(\epsilon\) 边转移，而且可以对遇到的 \(\epsilon\) 边任意次地这样做。非确定性来自：同一个输入和 \(\epsilon\) 转移有多条边可选，而没有传感器指出实际选了哪一条。</p>
 <p>计算理论的常见解释是：有多种选择时，机器<b>克隆</b>自己，每个副本走一种选择——就像有多个平行宇宙，自然在其中同时采取每一种可能的动作。某个状态与输入的组合没有出边，那个克隆就死掉。双圈的状态（如 a）是<b>接受状态 accept states</b>；输入串读完时，只要<b>至少有一个</b>平行宇宙的最终状态是接受状态，NFA 就<b>接受</b>这个串。</p>
 
 <div class="box def formulation">
@@ -477,7 +481,7 @@
     <li><b>接受状态</b>集合 \(A\subseteq X\)。</li>
   </ol>
 </div>
-<p><b>例 11.18（三状态 NFA）</b>：图 11.8 可以写成 \(X=\{a,b,c\}\)，\(\Sigma = \{0,1\}\)，\(\Sigma_\epsilon=\{0,1,\epsilon\}\)，\(x_0 = a\)，\(A=\{a\}\)；状态转移要对每个 \(x\in X\) 和 \(\Sigma_\epsilon\) 中的符号给出：</p>
+<p><b>例 11.18（三状态 NFA）</b>：<a class="figref" href="#w-nfa">图 11.8</a> 可以写成 \(X=\{a,b,c\}\)，\(\Sigma = \{0,1\}\)，\(\Sigma_\epsilon=\{0,1,\epsilon\}\)，\(x_0 = a\)，\(A=\{a\}\)；状态转移要对每个 \(x\in X\) 和 \(\Sigma_\epsilon\) 中的符号给出：</p>
 <div class="table-wrap"><table class="data" style="width:auto;margin:0 auto">
   <tr><th></th><th>0</th><th>1</th><th>ε</th></tr>
   <tr><td>a</td><td>∅</td><td>{c}</td><td>{b}</td></tr>
@@ -503,7 +507,7 @@
 <p>的计划，使得 \(X_{K+1}(\eta_{K+1})\in\mathcal{I}_{ndet}\) 满足 \(X_{K+1}(\eta_{K+1})\cap X_G\ne\emptyset\)：施加终止动作后，NFA 至少有一个可能的状态在 \(X_G\) 中。这比一般的规划要求<b>弱</b>得多——用最坏情况分析，通常会要求<b>每个</b>可能的 NFA 状态都在 \(X_G\) 中。</p>
 <p>Formulation 11.3 并不严格是 Formulation 11.1 的特例：为方便起见直接定义了 \(F\)，而不是要求用自然动作 \(\Theta(x,u)\) 定义 \(f\)（对 NFA，\(\Theta\) 同时依赖 \(x\) 和 \(u\)）。还有一个小问题：本书的规划问题总假设存在当前状态，而 NFA 某个输入没有出边时克隆会死掉，甚至可能所有克隆都死掉，没有任何当前状态。可以给 \(X\) 加一个额外的<b>死亡 dead</b> 状态来表示克隆死亡：它永远不在 \(X_G\) 中，一旦转移进去就永远留下。本节没有这样增广，但 NFA 的表述很容易与 Formulation 11.3 保持一致。</p>
 <p>和计算理论中 NFA 的标准用法比较：NFA 的<b>语言 language</b> 是它接受的所有输入串的集合。这里的规划问题判断是否存在被 NFA 接受的串（一个以终止动作结尾的计划）；等价地，规划算法判断 NFA 的语言是否为空。构造所有成功计划的集合，等价于求出 NFA 的语言。</p>
-<p><b>例 11.19（为三状态 NFA 规划）</b>：图 11.8 用 Formulation 11.3 表达<sup class="fn"><a href="#fn-5" id="fn-5-ref">5</a></sup>：\(X=\{a,b,c\}\)，\(\Sigma=\{0,1\}\)，\(x_0 = a\)，\(X_G=\{a\}\)。函数 \(F(x,u)\) 为</p>
+<p><b>例 11.19（为三状态 NFA 规划）</b>：<a class="figref" href="#w-nfa">图 11.8</a> 用 Formulation 11.3 表达<sup class="fn"><a href="#fn-5" id="fn-5-ref">5</a></sup>：\(X=\{a,b,c\}\)，\(\Sigma=\{0,1\}\)，\(x_0 = a\)，\(X_G=\{a\}\)。函数 \(F(x,u)\) 为</p>
 <div class="table-wrap"><table class="data" style="width:auto;margin:0 auto">
   <tr><th></th><th>0</th><th>1</th></tr>
   <tr><td>a</td><td>∅</td><td>{c}</td></tr>
@@ -515,7 +519,7 @@
 <div class="eq">$$\{a,b\}\xrightarrow{1}\{c\}\xrightarrow{0}\{b,c\}\xrightarrow{0}\{a,b,c\}\xrightarrow{u_T}\{a,b,c\}. \tag{11.52}$$</div>
 <p>有限自动机理论的一个基本定理：对 NFA 接受的串集合，存在一个接受同样集合的 DFA（确定的）。证明的方法正是<b>直接从不确定 I-空间构造 DFA</b>：每个不确定 I-state 看作 DFA 的一个状态；原 NFA 有 \(n\) 个状态，DFA 就有 \(2^n\) 个状态；DFA 的转移直接由不确定 I-state 之间的转移得到——给一个输入（动作），就从 \(X\) 的一个子集转到另一个。这个构造很好地说明了 I-空间是原状态未知时出现的<b>新状态空间</b>：I-空间通常比原状态空间大，但它的状态总是已知的，于是行为看起来就像完美状态信息的情形。这个想法非常一般，适用于 DFA、NFA 之外的许多问题（12.1.2 节）。</p>
 
-<div class="widget wide" data-widget="nfa"></div>
+<div class="widget wide" data-widget="nfa" id="w-nfa"></div>
 <div class="box intuition"><div class="box-title">试一试</div><ul>
   <li>点「“100”」，再用「◀ 单步」「单步 ▶」看 (11.52) 的每一步：左边 NFA 里亮着的状态就是所有活着的克隆，右边是同一个 I-state 在 DFA 里的位置。</li>
   <li>空串就已经被接受（初始 I-state {a,b} 含 a）；「0」「00」也都接受。输入「111」：所有克隆都死了，I-state 变成 ∅。</li>
@@ -569,19 +573,19 @@
 <p>设用非确定的不确定性，并对不确定 I-state 做近似。定义 I-map \(\kappa_{app}:\mathcal{I}_{ndet}\to\mathcal{I}_{app}\)，\(\mathcal{I}_{app}\) 是 \(X\) 的某一族子集。例如 \(\mathcal{I}_{app}\) 可以是所有球形子集：若 \(X=\mathbb{R}^2\)，球就是圆盘，只需三个参数 \((x,y,r)\)（圆心与半径），于是 \(\mathcal{I}_{app}\subset\mathbb{R}^3\)——比 \(\mathcal{I}_{ndet}\)（\(\mathbb{R}^2\) 中复杂区域的集合）简单得多。要让 \(\mathcal{I}_{app}\) 更小，可以要求 \(x\)、\(y\)、\(r\) 是整数（或按 5.2.3 节的某种分散度采样）。若 \(\mathcal{I}_{app}\) 有界，派生 I-state 的个数就有限——代价是 \(\mathcal{I}_{ndet}\) 可能被近似得很差。</p>
 <p>对一个固定的动作序列 \((u_1,u_2,\ldots)\)，不确定 I-state 的序列是</p>
 <div class="eq">$$X_1(\eta_1)\xrightarrow{u_1,y_2}X_2(\eta_2)\xrightarrow{u_2,y_3}X_3(\eta_3)\xrightarrow{u_3,y_4}\cdots \tag{11.59}$$</div>
-<p>（图 11.9：这些区域可能复杂得难以甚至无法计算）。I-map 必须为每个不确定 I-state 选一个包围区域。从历史 I-state \(\eta\) 出发，可以先算出 \(X_k(\eta_k)\)，再施加 \(\kappa_{app}\) 得到包围区域<sup class="fn"><a href="#fn-misc" id="fn-misc2-ref">注</a></sup>。若对任何 \(\eta_k\) 都能高效算出 \(X_k(\eta_k)\)，那么 \(\mathcal{I}_{app}\) 上的计划可能比 \(\mathcal{I}_{ndet}\) 或 \(\mathcal{I}_{hist}\) 上的简单得多。</p>
-<p>如果 \(X_k(\eta_k)\) 难以计算，一个可能是按 11.2.1 节定义派生信息转移方程。麻烦在于 \(\kappa_{app}\) 通常<b>不充分</b>：想计算 \(\kappa_{app}(X_{k+1}(\eta_{k+1}))\)，可以从 \(X_k(\eta_k)\) 出发用 (11.30)、(11.31) 更新，再施加 \(\kappa_{app}\)；而从包围区域 \(\kappa_{app}(X_k(\eta_k))\) 出发、用 (11.30)(11.31) 更新再施加 \(\kappa_{app}\)，结果一般不同。所以不再丢失信息，就无法完全在 \(\mathcal{I}_{app}\) 里表达转移。但如果能容忍这种损失，<b>破坏信息的近似</b>仍可能有用：每次迭代给不确定 I-state 一个包围区域，记第 \(k\) 阶段的包围区域为 \(\hat X_k\)。要小心：如图 11.9、11.10 所示，派生 I-state 的序列会分叉——图 11.10 的序列<b>不是</b>简单地给每个算出的 I-state 套一个 \(\mathcal{I}_{app}\) 元素，整个序列都不同。</p>
+<p>（<a class="figref" href="#w-approx-robot">图 11.9</a>：这些区域可能复杂得难以甚至无法计算）。I-map 必须为每个不确定 I-state 选一个包围区域。从历史 I-state \(\eta\) 出发，可以先算出 \(X_k(\eta_k)\)，再施加 \(\kappa_{app}\) 得到包围区域<sup class="fn"><a href="#fn-misc" id="fn-misc2-ref">注</a></sup>。若对任何 \(\eta_k\) 都能高效算出 \(X_k(\eta_k)\)，那么 \(\mathcal{I}_{app}\) 上的计划可能比 \(\mathcal{I}_{ndet}\) 或 \(\mathcal{I}_{hist}\) 上的简单得多。</p>
+<p>如果 \(X_k(\eta_k)\) 难以计算，一个可能是按 11.2.1 节定义派生信息转移方程。麻烦在于 \(\kappa_{app}\) 通常<b>不充分</b>：想计算 \(\kappa_{app}(X_{k+1}(\eta_{k+1}))\)，可以从 \(X_k(\eta_k)\) 出发用 (11.30)、(11.31) 更新，再施加 \(\kappa_{app}\)；而从包围区域 \(\kappa_{app}(X_k(\eta_k))\) 出发、用 (11.30)(11.31) 更新再施加 \(\kappa_{app}\)，结果一般不同。所以不再丢失信息，就无法完全在 \(\mathcal{I}_{app}\) 里表达转移。但如果能容忍这种损失，<b>破坏信息的近似</b>仍可能有用：每次迭代给不确定 I-state 一个包围区域，记第 \(k\) 阶段的包围区域为 \(\hat X_k\)。要小心：如<a class="figref" href="#w-approx-robot">图 11.9</a>、<a class="figref" href="#w-approx-robot">11.10</a> 所示，派生 I-state 的序列会分叉——<a class="figref" href="#w-approx-robot">图 11.10</a> 的序列<b>不是</b>简单地给每个算出的 I-state 套一个 \(\mathcal{I}_{app}\) 元素，整个序列都不同。</p>
 <p>初始时选 \(\hat X_1\) 使 \(X_1(\eta_1)\subseteq\hat X_1\)。每个归纳步骤把 \(\hat X_k\) 当作真正的不确定 I-state（而不是近似）。用 (11.30)、(11.31)，考虑 \(u_k\) 和 \(y_{k+1}\) 的更新是</p>
 <div class="eq">$$\hat X'_{k+1} = \Big(\bigcup_{x_k\in\hat X_k}F(x_k,u_k)\Big)\cap H(y_{k+1}). \tag{11.60}$$</div>
 <p>一般 \(\hat X'_{k+1}(\eta_{k+1})\) 不在 \(\mathcal{I}_{app}\) 中，于是在 \(\hat X'_{k+1}\subseteq\hat X_{k+1}\) 的约束下选一个 \(\hat X_{k+1}\in\mathcal{I}_{app}\) 来近似。这就完成了归纳步骤，与基础情形一起得到序列</p>
 <div class="eq">$$\hat X_1\xrightarrow{u_1,y_2}\hat X_2\xrightarrow{u_2,y_3}\hat X_3\xrightarrow{u_3,y_4}\cdots \tag{11.61}$$</div>
-<p>（图 11.10）。现在计划 \(\pi:\mathcal{I}_{app}\to U\) 和信息转移都可以定义在 \(\mathcal{I}_{app}\) 上。为了保证计划是可靠的，近似必须是<b>保守的</b>：若某次迭代中 \(\hat X_{k+1}(\eta_{k+1})\subset\hat X'_{k+1}(\eta_{k+1})\)，真实状态就不一定在近似 I-state 里——例如派生 I-state 说机器人不可能碰撞，而它实际上在碰撞状态。保持保守就能避免这种糟糕的行为。极端情况下，总令 \(\hat X_{k+1}(\eta_{k+1}) = X\) 就非常保守，但毫无用处——唯一可能的计划只能在每个阶段施加一个固定动作。近似好一些时，也可能仍然无法在近似 I-state 之间引起需要的转移。要保证规划问题有解，就要让包围体尽量贴近派生 I-state。</p>
+<p>（<a class="figref" href="#w-approx-robot">图 11.10</a>）。现在计划 \(\pi:\mathcal{I}_{app}\to U\) 和信息转移都可以定义在 \(\mathcal{I}_{app}\) 上。为了保证计划是可靠的，近似必须是<b>保守的</b>：若某次迭代中 \(\hat X_{k+1}(\eta_{k+1})\subset\hat X'_{k+1}(\eta_{k+1})\)，真实状态就不一定在近似 I-state 里——例如派生 I-state 说机器人不可能碰撞，而它实际上在碰撞状态。保持保守就能避免这种糟糕的行为。极端情况下，总令 \(\hat X_{k+1}(\eta_{k+1}) = X\) 就非常保守，但毫无用处——唯一可能的计划只能在每个阶段施加一个固定动作。近似好一些时，也可能仍然无法在近似 I-state 之间引起需要的转移。要保证规划问题有解，就要让包围体尽量贴近派生 I-state。</p>
 <p>包围体的简单性与计算代价之间的取舍在 5.3.2 节碰撞检测中也见过：用更简单的形状能大幅提升性能，但在这里可能导致解不出问题。用球作为包围体给出的界可能不太紧；用实心椭球会紧一些，但 \(\mathcal{I}_{app}\) 的维数随 \(X\) 的维数二次增长：球的方程一般要 \(n+1\) 个参数，椭球要 \(\binom{n}{2}+2n\) 个（参考代码第 10 项）。\(X\) 的维数高时，椭球近似可能困难甚至不可行。非凸包围形状能给出更好的近似，但即使 \(X=\mathbb{R}^2\)，所需参数也可能多到无法处理。不过对非常特殊的问题，也许能设计出既好处理、又能紧密近似不确定 I-state 的形状族——这带来很多有趣的研究问题。</p>
 
-<div class="widget wide" data-widget="approx-robot"></div>
+<div class="widget wide" data-widget="approx-robot" id="w-approx-robot"></div>
 <div class="box intuition"><div class="box-title">试一试（模型是 11.5.3 节的例 11.23）</div><ul>
-  <li>选「不近似」，点几次「下一步」：预测（浅蓝）是环形扇区的并（图 11.25、11.26c），观测后与橙色圆求交（图 11.26b、11.27）。不确定 I-state 的边界由圆弧和线段组成（习题 13）。</li>
-  <li>选「包围圆」：黄色虚线是按 (11.60)(11.61) 一路传下来的 X̂_k。它总包住蓝色（保守），但「近似 / 真实」的面积比会变大——包围圆从一开始就比真实的 I-state 胖，用它去预测又会更胖：这就是图 11.10 说的「整个序列都不同」。</li>
+  <li>选「不近似」，点几次「下一步」：预测（浅蓝）是环形扇区的并（<a class="figref" href="#w-approx-robot">图 11.25</a>、<a class="figref" href="#w-approx-robot">11.26c</a>），观测后与橙色圆求交（<a class="figref" href="#w-approx-robot">图 11.26b</a>、<a class="figref" href="#w-approx-robot">11.27</a>）。不确定 I-state 的边界由圆弧和线段组成（习题 13）。</li>
+  <li>选「包围圆」：黄色虚线是按 (11.60)(11.61) 一路传下来的 X̂_k。它总包住蓝色（保守），但「近似 / 真实」的面积比会变大——包围圆从一开始就比真实的 I-state 胖，用它去预测又会更胖：这就是<a class="figref" href="#w-approx-robot">图 11.10</a> 说的「整个序列都不同」。</li>
   <li>把 ε_u 调大到 40°、传感器 r 调小：真实 I-state 主要由传感器决定，近似也被拉回来；r 调大则近似越来越松。换成「轴对齐包围盒」比较两种 I_app。</li>
 </ul></div>
 
@@ -617,7 +621,7 @@
 <p><b>线性传感模型 linear sensing models</b> 主要在控制理论文献中发展，是最常见、最重要的一族。设 \(X=Y=\mathbb{R}^n\)（非奇异线性变换允许传感器空间的维数更低）。最简单的是<b>恒等传感器</b> \(y=x\)：状态立即已知；如果每个阶段都有它，I-空间就通过 I-map \(\kappa_{sf}:\mathcal{I}_{hist}\to X\) 塌缩成 \(X\)。</p>
 <p>现在用自然传感动作破坏完美的观测：\(y = h(x,\psi) = x+\psi\)。设 \(y\) 是 \(x\) 的估计，误差不超过常数 \(r\in(0,\infty)\)，可以对每个 \(x\) 令 \(\Psi(x)\) 是以原点为心、半径 \(r\) 的闭球：</p>
 <div class="eq">$$\Psi = \{\psi\in\mathbb{R}^n\mid\|\psi\|\le r\}. \tag{11.67}$$</div>
-<p>（图 11.11：收到 \(y\) 后，真实状态在以 \(y\) 为心、半径 \(r\) 的球里——这就是原像 \(H(y)\)，见 (11.11)。）要使模型成为概率的，可以在 \(\Psi\) 上定义密度，例如均匀密度（不太现实：在边界处概率质量不连续地跳到零）。更典型的概率模型令 \(\Psi(x) = \mathbb{R}^n\)，在整个 \(\mathbb{R}^n\) 上定义密度（这个传感器的非确定版本毫无用处）。最容易处理的选择之一是多元高斯密度</p>
+<p>（<a class="figref" href="#w-approx-robot">图 11.11</a>：收到 \(y\) 后，真实状态在以 \(y\) 为心、半径 \(r\) 的球里——这就是原像 \(H(y)\)，见 (11.11)。）要使模型成为概率的，可以在 \(\Psi\) 上定义密度，例如均匀密度（不太现实：在边界处概率质量不连续地跳到零）。更典型的概率模型令 \(\Psi(x) = \mathbb{R}^n\)，在整个 \(\mathbb{R}^n\) 上定义密度（这个传感器的非确定版本毫无用处）。最容易处理的选择之一是多元高斯密度</p>
 <div class="eq">$$p(\psi) = \frac{1}{\sqrt{(2\pi)^n|\Sigma|}}\,e^{-\frac12\psi^T\Sigma^{-1}\psi}, \tag{11.68}$$</div>
 <p>\(\Sigma\) 是协方差矩阵 (11.64)，\(|\Sigma|\) 是它的行列式<sup class="fn"><a href="#fn-9" id="fn-9-ref">9</a></sup>。书中把二次型展开为</p>
 <div class="eq">$$\psi^T\Sigma\psi = \sum_{i=1}^{n}\sum_{j=1}^{n}\sigma_{i,j}\psi_i\psi_j. \tag{11.69}$$</div>
@@ -638,27 +642,27 @@
 <p>机械系统的动力学要到 Part IV 才考虑，但值得一提几种传感器：那时状态空间扩展到包含速度甚至加速度参数。<b>速度计 speedometer</b> 测速度向量或标量速率；也有测<b>角速度 angular velocity</b> 的传感器；<b>加速度计 accelerometer</b> 测加速度参数。这些模型都可以用自然传感动作表示测量误差。</p>
 
 <h4>边界传感器</h4>
-<p>状态空间有有意思的边界时（比如运动规划的 \(\mathcal{C}_{free}\)），可以基于检测边界来表述许多重要的<b>边界传感器 boundary sensors</b>（图 11.12）。设状态空间是边界清晰的闭集；为了和运动规划联系，设 \(X = \mathrm{cl}(\mathcal{C}_{free})\)。<b>接触传感器 contact sensor</b> 判断是否碰到边界：\(Y=\{0,1\}\)，\(x\in\partial X\) 时 \(h(x)=1\)，否则 \(h(x)=0\)。这种传感器不告诉你沿边界哪里发生了接触。在移动机器人中与障碍物接触可能是灾难性的，常改用<b>接近传感器 proximity sensor</b>：状态离 \(\partial X\) 不超过给定常数 \(r\) 时 \(h(x)=1\)。机器人操作、触觉界面等机器与环境有物理交互的应用中，可以用<b>力传感器 force sensor</b>：除了指示接触，还能给出力的大小和方向（模型必须能从给定状态推出预期的力）。</p>
+<p>状态空间有有意思的边界时（比如运动规划的 \(\mathcal{C}_{free}\)），可以基于检测边界来表述许多重要的<b>边界传感器 boundary sensors</b>（<a class="figref" href="#w-sensor-catalog">图 11.12</a>）。设状态空间是边界清晰的闭集；为了和运动规划联系，设 \(X = \mathrm{cl}(\mathcal{C}_{free})\)。<b>接触传感器 contact sensor</b> 判断是否碰到边界：\(Y=\{0,1\}\)，\(x\in\partial X\) 时 \(h(x)=1\)，否则 \(h(x)=0\)。这种传感器不告诉你沿边界哪里发生了接触。在移动机器人中与障碍物接触可能是灾难性的，常改用<b>接近传感器 proximity sensor</b>：状态离 \(\partial X\) 不超过给定常数 \(r\) 时 \(h(x)=1\)。机器人操作、触觉界面等机器与环境有物理交互的应用中，可以用<b>力传感器 force sensor</b>：除了指示接触，还能给出力的大小和方向（模型必须能从给定状态推出预期的力）。</p>
 
 <h4>地标传感器</h4>
 <p>许多重要的传感模型可以用<b>地标 landmarks</b> 定义：状态空间中能被传感器以某种方式检测到的特殊点或区域。古老的例子是靠星星在海上导航：根据星星相对船的位置推断船的朝向。在陌生城市里你也许也用过地标：墨西哥城四周的山、巴黎的埃菲尔铁塔都能用来判断方向；巴黎的街道很复杂，但只要看得见埃菲尔铁塔，朝它走就能走到。这类模型在分析在线算法的<b>竞争比 competitive ratio</b> 框架中很常见。</p>
 <p>一般地，一组状态都可以作为地标，常见的模型是令 \(x_G\) 为唯一的地标。机器人学中地标可以看作世界 \(\mathcal{W}\) 中的点，也可以从点推广到地标区域，但这里保持简单。以下设 \(X=\mathbb{R}^2\)，状态 \(x=(x_1,x_2)\)，只有一个地标 \(l=(l_1,l_2)\)：</p>
 <ul>
-  <li><b>归航传感器 homing sensor</b>（图 11.13）：值在 \(Y=\mathbb{S}^1\) 中，\(h(x) = \operatorname{atan2}(l_1-x_1,l_2-x_2)\)<sup class="fn"><a href="#fn-10" id="fn-10-ref">10</a></sup>，atan2 给出正确象限的角度。</li>
+  <li><b>归航传感器 homing sensor</b>（<a class="figref" href="#w-sensor-catalog">图 11.13</a>）：值在 \(Y=\mathbb{S}^1\) 中，\(h(x) = \operatorname{atan2}(l_1-x_1,l_2-x_2)\)<sup class="fn"><a href="#fn-10" id="fn-10-ref">10</a></sup>，atan2 给出正确象限的角度。</li>
   <li><b>盖革计数器 Geiger counter</b>（辐射强度）：\(Y=[0,\infty)\)，\(h(x)=\|x-l\|\)，只报告到地标的距离，没有方向信息。</li>
   <li>接触传感器与地标结合得到 <b>pebble</b>：「碰到」pebble 时报告 1，否则 0。推广到区域：有<b>地标区域</b> \(X_l\subset X\)，\(x\in X_l\) 时<b>地标区域检测器 landmark region detector</b> 报告 1，否则 0。</li>
 </ul>
 <p>用多个地标能表述很多有用的传感模型，例如用三个<b>不共线</b>的归航传感器就能重建确切状态（习题 12）。在状态空间里布满地标区域及其检测器，可以造出很多有趣的问题；移动机器人中可以通过在环境中放置固定相机或其它传感器来实现——它们告诉你哪些相机此刻看得见机器人，也许还给出离每个相机的距离。</p>
 
 <h4>深度映射传感器</h4>
-<p>许多机器人应用中，机器人可能没有障碍物地图，这时感知既用来学习环境，也用来确定自己在环境中的位置和朝向。设机器人被放进图 11.14a 那样的环境——状态同时表示机器人的位置和障碍物本身，12.3 节会详细说明。这里给出几个这类问题的传感模型，它们和图 11.12 的边界、接近传感器有关，但机器人不在边界上时给出更多信息。</p>
-<p>移动机器人中最古老的传感器之一是声学<b>声呐 sonar</b>：向某个方向发出高频声波，测量它从墙反射回来所需的时间（声呐常同时充当扬声器和麦克风）。根据声速和飞行时间可以估计到墙的距离。有时声波根本不回来，可以用自然建模；距离估计的误差也可以用自然建模。一般地，单个声呐的观测空间是 \([0,\infty]\)，\(\infty\) 表示声波没回来；\(Y\) 可以解释为飞行时间，也可以已经换算成估计距离。若有 \(k\) 个声呐、各指一个方向，\(Y=[0,\infty]^k\)，每个声呐给出一个读数（图 11.14b 有四个声呐，每个观测是 \(\mathbb{R}^4\) 中的一点）。</p>
-<p>现代激光扫描技术能以很高的角密度做非常精确的距离测量，例如 SICK LMS-200 至少每 1/2 度测一次距离，每秒扫描 360 度至少 30 次，室内的测量精度通常在几毫米量级。设想极限情形，相当于有连续统那么多声呐，\(\mathbb{S}^1\) 中每个角度一个，就得到<b>距离扫描仪 range scanner</b> 或<b>可见性传感器 visibility sensor</b>：对每个 \(s\in\mathbb{S}^1\) 给出一个距离（图 11.15）。更弱的传感器只指出深度扫描中出现不连续（<b>间隙 gap</b>）的那些 \(\mathbb{S}^1\) 中的点，称为<b>间隙传感器 gap sensor</b>（图 11.16）；甚至可能只给出这些间隙在 \(\mathbb{S}^1\) 上的循环顺序，而不知道它们之间的相对角度或到每个间隙的距离。12.3.4 节给出基于这个传感模型的规划器。</p>
+<p>许多机器人应用中，机器人可能没有障碍物地图，这时感知既用来学习环境，也用来确定自己在环境中的位置和朝向。设机器人被放进<a class="figref" href="#w-sensor-catalog">图 11.14a</a> 那样的环境——状态同时表示机器人的位置和障碍物本身，12.3 节会详细说明。这里给出几个这类问题的传感模型，它们和<a class="figref" href="#w-sensor-catalog">图 11.12</a> 的边界、接近传感器有关，但机器人不在边界上时给出更多信息。</p>
+<p>移动机器人中最古老的传感器之一是声学<b>声呐 sonar</b>：向某个方向发出高频声波，测量它从墙反射回来所需的时间（声呐常同时充当扬声器和麦克风）。根据声速和飞行时间可以估计到墙的距离。有时声波根本不回来，可以用自然建模；距离估计的误差也可以用自然建模。一般地，单个声呐的观测空间是 \([0,\infty]\)，\(\infty\) 表示声波没回来；\(Y\) 可以解释为飞行时间，也可以已经换算成估计距离。若有 \(k\) 个声呐、各指一个方向，\(Y=[0,\infty]^k\)，每个声呐给出一个读数（<a class="figref" href="#w-sensor-catalog">图 11.14b</a> 有四个声呐，每个观测是 \(\mathbb{R}^4\) 中的一点）。</p>
+<p>现代激光扫描技术能以很高的角密度做非常精确的距离测量，例如 SICK LMS-200 至少每 1/2 度测一次距离，每秒扫描 360 度至少 30 次，室内的测量精度通常在几毫米量级。设想极限情形，相当于有连续统那么多声呐，\(\mathbb{S}^1\) 中每个角度一个，就得到<b>距离扫描仪 range scanner</b> 或<b>可见性传感器 visibility sensor</b>：对每个 \(s\in\mathbb{S}^1\) 给出一个距离（<a class="figref" href="#w-sensor-catalog">图 11.15</a>）。更弱的传感器只指出深度扫描中出现不连续（<b>间隙 gap</b>）的那些 \(\mathbb{S}^1\) 中的点，称为<b>间隙传感器 gap sensor</b>（<a class="figref" href="#w-sensor-catalog">图 11.16</a>）；甚至可能只给出这些间隙在 \(\mathbb{S}^1\) 上的循环顺序，而不知道它们之间的相对角度或到每个间隙的距离。12.3.4 节给出基于这个传感模型的规划器。</p>
 
 <h4>里程计传感器</h4>
 <p>最后一类给出了 11.1.1 节定义的<b>基于历史</b>的传感器映射的有趣例子。移动机器人常有<b>里程计 odometry sensors</b>，根据车轮转了多少来指示机器人走了多远。这种测量常不准确：车轮打滑、表面缺陷、小的建模误差。给定状态历史 \(\tilde x_t\)，传感器可以估计走过的总距离：\(Y=[0,\infty)\)，\(y = h(\tilde x_t)\)，\(h\) 的参数是到时刻 \(t\) 为止的整个状态历史。另一种建模方式是让传感器报告自上一阶段以来走过的估计距离——避免依赖整个历史，但距离估计的误差可能更难建模。有些文献把动作历史 \(\tilde u_k\) 称为里程计（例如每个动作对应自行车踏板转一整圈，踏板转过的圈数就是里程读数）；这些信息已经在 \(\eta_k\) 中，本书不把它当作感知过程的一部分。对自行车的例子，若里程计的测量基于踏板运动以外的因素，就适合建模成基于历史的传感器。另一种基于历史的传感器是<b>墙钟 wall clock</b>，告诉你从初始阶段以来过了多少时间；与其它信息（比如机器人的速度）结合，可以对状态做出强有力的推断。</p>
 
-<div class="widget wide" data-widget="sensor-catalog"></div>
+<div class="widget wide" data-widget="sensor-catalog" id="w-sensor-catalog"></div>
 <div class="box intuition"><div class="box-title">试一试（补充：房间与容差 δ 是我们设计的）</div><ul>
   <li>「距离扫描仪」+「朝向已知」：原像几乎就是机器人所在的一小块。切到「朝向未知」：另一块出现在关于房间中心对称的位置——这个房间中心对称，转 180° 之后的扫描完全一样。这正是 12.2 节「定位」问题的难处。</li>
   <li>依次试「盖革计数器」（一个圆环）、「归航传感器」（一条射线）、「三个归航信标」（一个点）：两个原像的交集就是同时用两个传感器时的原像。</li>
@@ -669,54 +673,58 @@
 <p>这一节给出传感器映射为 \(y=h(x)\)、\(h\) 是一个投影（暴露部分状态变量、隐藏其余）时的 I-空间例子。例子都是连续时间的，重点主要在不确定 I-空间 \(\mathcal{I}_{ndet}\)。假设没有动作（\(U=\emptyset\)），但允许影响状态转移的自然动作 \(\Theta(x)\)。既没有机器人动作，也没有自然传感动作，所有不确定性都来自「\(h\) 是投影」以及「影响状态转移的自然动作未知」。这本身就是一类非常重要、有趣的问题；允许控制动作集 \(U\) 可以让例子更复杂，但这里的目的是说明 I-空间的概念，所以不需要。</p>
 <p><b>例 11.20（在正弦曲线上移动）</b>：状态空间是平面上位于正弦曲线上的点：</p>
 <div class="eq">$$X = \{(x_1,x_2)\in\mathbb{R}^2\mid x_2 = \sin x_1\}. \tag{11.72}$$</div>
-<p>令 \(U=\emptyset\)，于是没有动作历史。观测空间 \(Y=[-1,1]\)，传感器映射 \(y=h(x)=x_2\)：点在正弦曲线上的高度（图 11.17）。自然动作空间 \(\Theta=\{-1,1\}\)：\(-1\) 表示沿曲线以单位速率向 \(-x_1\) 方向移动，\(1\) 表示向 \(x_1\) 方向。于是对任何自然动作历史 \(\tilde\theta_t\)，积分可以确定一条沿曲线移动的状态轨迹 \(\tilde x_t\)。</p>
-<p>历史 I-state 形如 \(\eta_t = (X_0,\tilde y_t)\)，含初始条件 \(X_0\subseteq X\) 和到时刻 \(t\) 的观测历史。这个问题的不确定 I-state 非常有意思。对每个观测 \(y\)，原像 \(H(y)\) 是可数无穷个点——\(X\) 与高度 \(y\) 的水平线的交点（图 11.18）。这个问题的不确定性总可以用「真实状态可能在其中哪些交点上」来刻画。设 \(X_0=X\)：没有任何状态轨迹能减少不确定性；点沿 \(X\) 移动时，靠传感器总知道高度，但 \(x_1\) 坐标只能缩小到某个交点。</p>
-<p>反之设 \(X_0=\{x_0\}\)，\(x_0\) 是 \(X\) 上某个特定点。如果从 \(t=0\) 开始的一段时间里 \(y\) 一直在 \((-1,1)\) 内，那么 \(x(t)\) 是已知的，因为包含状态的那一段单调的正弦曲线是确切知道的。然而一旦点到达<b>极值</b>、即 \(y=-1\) 或 \(y=1\)<sup class="fn"><a href="#fn-11" id="fn-11-ref">11</a></sup>，就不知道它接下来往哪走：从这时起，传感器无法区分向 \(-x_1\) 和向 \(x_1\) 移动，不确定性增长（图 11.19）。观测到 \(y=1\) 之后，当前状态有两种可能，取决于 \(y=1\) 时自然采取了哪个动作，不确定 I-state 有两个状态；若继续运动到 \(y=-1\)，不确定 I-state 里就有四个状态。可惜在这个例子里不确定性只会增长，无法用传感器缩小不确定 I-state。</p>
+<p>令 \(U=\emptyset\)，于是没有动作历史。观测空间 \(Y=[-1,1]\)，传感器映射 \(y=h(x)=x_2\)：点在正弦曲线上的高度（<a class="figref" href="#w-sine-curve">图 11.17</a>）。自然动作空间 \(\Theta=\{-1,1\}\)：\(-1\) 表示沿曲线以单位速率向 \(-x_1\) 方向移动，\(1\) 表示向 \(x_1\) 方向。于是对任何自然动作历史 \(\tilde\theta_t\)，积分可以确定一条沿曲线移动的状态轨迹 \(\tilde x_t\)。</p>
+<p>历史 I-state 形如 \(\eta_t = (X_0,\tilde y_t)\)，含初始条件 \(X_0\subseteq X\) 和到时刻 \(t\) 的观测历史。这个问题的不确定 I-state 非常有意思。对每个观测 \(y\)，原像 \(H(y)\) 是可数无穷个点——\(X\) 与高度 \(y\) 的水平线的交点（<a class="figref" href="#w-sine-curve">图 11.18</a>）。这个问题的不确定性总可以用「真实状态可能在其中哪些交点上」来刻画。设 \(X_0=X\)：没有任何状态轨迹能减少不确定性；点沿 \(X\) 移动时，靠传感器总知道高度，但 \(x_1\) 坐标只能缩小到某个交点。</p>
+<p>反之设 \(X_0=\{x_0\}\)，\(x_0\) 是 \(X\) 上某个特定点。如果从 \(t=0\) 开始的一段时间里 \(y\) 一直在 \((-1,1)\) 内，那么 \(x(t)\) 是已知的，因为包含状态的那一段单调的正弦曲线是确切知道的。然而一旦点到达<b>极值</b>、即 \(y=-1\) 或 \(y=1\)<sup class="fn"><a href="#fn-11" id="fn-11-ref">11</a></sup>，就不知道它接下来往哪走：从这时起，传感器无法区分向 \(-x_1\) 和向 \(x_1\) 移动，不确定性增长（<a class="figref" href="#w-sine-curve">图 11.19</a>）。观测到 \(y=1\) 之后，当前状态有两种可能，取决于 \(y=1\) 时自然采取了哪个动作，不确定 I-state 有两个状态；若继续运动到 \(y=-1\)，不确定 I-state 里就有四个状态。可惜在这个例子里不确定性只会增长，无法用传感器缩小不确定 I-state。</p>
 
-<div class="widget wide" data-widget="sine-curve"></div>
+<div class="widget wide" data-widget="sine-curve" id="w-sine-curve"></div>
 <div class="box intuition"><div class="box-title">试一试</div><ul>
   <li>选「一直向右」，看候选点个数 1 → 2 → 4 → 6 → 8……（补充：书中只说到 4；往后每碰一个极值加 2，因为相邻分支在峰顶会合——参考代码第 11 项）。</li>
   <li>「自然随机掉头」：如果在到达极值之前掉头，候选个数不变——y 还在 (−1, 1) 内时所在的单调段是确定的。</li>
   <li>选「X₀ = X」：从一开始就是可数无穷个候选，永远不会减少。</li>
 </ul></div>
 
-<p>上一个例子可以推广到观测平面拓扑图上移动点的一个坐标（图 11.20a）。模型大部分与例 11.20 相同，只是状态空间变成图；自然动作集合 \(\Theta(x)\) 要扩展：若 \(x\) 是图的顶点，则每条关联边对应一个输入——这些是点可能移动的方向。</p>
-<p><b>例 11.21（观测图上的点）</b>：考虑图 11.20b 中有四条边的图（这个例子是与 Rob Ghrist 讨论之后大大改进的）。点在最右边那条边的内部移动时，状态可以从传感器推出：\(H(y)\) 只含最右边上的一个点。点在其它边的内部移动时，\(H(y)\) 含三个点，在 \(y\) 上方的每条边各一个。这导致不确定 I-state 有七种可能情形（图 11.21）：这些边的任何非空子集都可能是不确定 I-state。</p>
-<p>图 11.21 的八块 \(\mathcal{I}_{ndet}\) 以有趣的方式连在一起。设点在最右边那条边上并向左移动，越过顶点后，I-state 必然是图 11.21 右上角的情形——点可能在两条边之一上。若点从某个左边的 I-state 向右走，就总会到达右下角的 I-state；但不一定能回到左边原来的 I-state。所以一般地 \(\mathcal{I}_{ndet}\) 上有<b>方向性约束</b>。还要注意：从左下角的 I-state 出发，一直向右移动不可能到达右下角的 I-state<sup class="fn"><a href="#fn-12" id="fn-12-ref">12</a></sup>——从图的结构可以知道这是不可能的。</p>
+<p>上一个例子可以推广到观测平面拓扑图上移动点的一个坐标（<a class="figref" href="#w-graph-point">图 11.20a</a>）。模型大部分与例 11.20 相同，只是状态空间变成图；自然动作集合 \(\Theta(x)\) 要扩展：若 \(x\) 是图的顶点，则每条关联边对应一个输入——这些是点可能移动的方向。</p>
+<p><b>例 11.21（观测图上的点）</b>：考虑<a class="figref" href="#w-graph-point">图 11.20b</a> 中有四条边的图（这个例子是与 Rob Ghrist 讨论之后大大改进的）。点在最右边那条边的内部移动时，状态可以从传感器推出：\(H(y)\) 只含最右边上的一个点。点在其它边的内部移动时，\(H(y)\) 含三个点，在 \(y\) 上方的每条边各一个。这导致不确定 I-state 有七种可能情形（<a class="figref" href="#w-graph-point">图 11.21</a>）：这些边的任何非空子集都可能是不确定 I-state。</p>
+<p><a class="figref" href="#w-graph-point">图 11.21</a> 的八块 \(\mathcal{I}_{ndet}\) 以有趣的方式连在一起。设点在最右边那条边上并向左移动，越过顶点后，I-state 必然是<a class="figref" href="#w-graph-point">图 11.21</a> 右上角的情形——点可能在两条边之一上。若点从某个左边的 I-state 向右走，就总会到达右下角的 I-state；但不一定能回到左边原来的 I-state。所以一般地 \(\mathcal{I}_{ndet}\) 上有<b>方向性约束</b>。还要注意：从左下角的 I-state 出发，一直向右移动不可能到达右下角的 I-state<sup class="fn"><a href="#fn-12" id="fn-12-ref">12</a></sup>——从图的结构可以知道这是不可能的。</p>
 
-<div class="widget wide" data-widget="graph-point"></div>
+<div class="widget wide" data-widget="graph-point" id="w-graph-point"></div>
 <div class="box intuition"><div class="box-title">试一试</div><ul>
   <li>选「已知在最右边」运行：越过交汇顶点向左之后，I-state 立刻是 {M,B}（右上角那块）；之后最多再变成 {T,M,B}，单元素的左边 I-state 再也回不去（参考代码第 12 项列出了全部转移）。</li>
   <li>选「已知在 T」：T 的右端是死胡同，一直向右只会撞墙折返；必须先回到左端顶点、变成 {T,M}，才可能走到最右边。</li>
-  <li>右边 8 个小图的排列与图 11.21 相同，角上的数字记录每块来过几次——这就是在 I_ndet 这个「状态空间」里走出的路径。</li>
+  <li>右边 8 个小图的排列与<a class="figref" href="#w-graph-point">图 11.21</a> 相同，角上的数字记录每块来过几次——这就是在 I_ndet 这个「状态空间」里走出的路径。</li>
 </ul></div>
-<p>图上的例子可以大大推广，以反映机器人学等领域出现的各种问题。例如图 11.22 中点在多边形里移动，只观测一个坐标，得到的不确定 I-空间有类似例 11.21 的「层」。这些思想可以推广到任何维数；用 11.5.1 节的简单投影传感器（如位置传感器或指南针）能构造有趣的模型。12.4 节的追逃博弈会用可见性传感器寻找移动目标，那里也会出现这种层。</p>
+<p>图上的例子可以大大推广，以反映机器人学等领域出现的各种问题。例如<a class="figref" href="#fig-11-22">图 11.22</a> 中点在多边形里移动，只观测一个坐标，得到的不确定 I-空间有类似例 11.21 的「层」。这些思想可以推广到任何维数；用 11.5.1 节的简单投影传感器（如位置传感器或指南针）能构造有趣的模型。12.4 节的追逃博弈会用可见性传感器寻找移动目标，那里也会出现这种层。</p>
+<!-- bookfig 11.22 -->
+<figure class="bookfig" id="fig-11-22" style="max-width:529px"><svg viewBox="0 0 460 250" role="img" aria-label="点在平面多边形区域里移动，传感器只报告横坐标 h(x)" xmlns="http://www.w3.org/2000/svg"><rect class="bf-obs" x="40" y="20" width="380" height="180"/><polygon class="bf-free" points="110,50 250,60 230,95 330,120 300,40 400,55 385,180 130,190 80,140 150,120 200,140 290,165 250,120 180,90"/><line class="bf-dash" x1="262" y1="12" x2="262" y2="225"/><circle class="bf-pt" cx="262" cy="165" r="3.4"/><text class="bf-t bf-it" x="270" y="165" text-anchor="start" dominant-baseline="middle">x</text><text class="bf-t bf-it" x="150" y="70" text-anchor="middle" dominant-baseline="middle">X</text><line class="bf-ln" x1="420" y1="225" x2="44.2" y2="225"/><polygon class="bf-head" points="40,225 46.1,221.5 46.1,228.5"/><text class="bf-t bf-it" x="30" y="225" text-anchor="end" dominant-baseline="middle">Y</text><circle class="bf-pt" cx="262" cy="225" r="3.2"/><text class="bf-t bf-it" x="262" y="237" text-anchor="middle" dominant-baseline="middle">h(x)</text></svg><figcaption><b>图 11.22</b>（据原书重绘）：图上的点那个例子可以推广到一块平面区域：点在 X 里移动，传感器只报告它的横坐标 h(x)。这时非确定 I-space 里同样会出现一层一层的结构。</figcaption></figure>
+<!-- /bookfig 11.22 -->
+
 
 <h3 id="s11-5-3">11.5.3 有自然传感动作的例子 <span class="en">Examples with Nature Sensing Actions</span></h3>
 <p>这一节说明自然传感动作的影响，但只针对非确定情形；计算概率 I-state 的一般方法在 11.6 节。</p>
-<p><b>例 11.22（在圆盘上方还是下方？）</b>：连续时间。任务是收集信息，判断状态轨迹是从状态空间里某个指定区域的上方还是下方经过（图 11.23）。设 \(X=\mathbb{R}^2\)，运动由积分速度 \((\dot x,\dot y)\) 产生，\(\dot x = \cos(u(t)+\theta(t))\)、\(\dot y = \sin(u(t)+\theta(t))\)。为简单起见，设所有时间都施加 \(u(t)=0\)，即命令向右移动；自然动作 \(\theta(t)\in\Theta=[-\pi/4,\pi/4]\) 干扰结果。机器人想沿正 \(x_1\) 方向前进，但自然的干扰让它难以预测 \(x_2\) 方向：没有自然时 \(x_2\) 坐标不会变，有自然时 \(t\) 秒之后 \(x_2\) 方向的误差可能达到 \(t\)。图 11.24 画出了可能的运动（一个扇形）。</p>
-<p>传感器观测会减轻不断增长的不确定性锥。用图 11.11 的传感模型，设测量误差 \(r = 1\)。若圆盘半径大于 1（图 11.23a），由于真实状态离测得的状态从不超过 1，总能判断状态是从圆盘上方还是下方经过。图 11.23a 画了多条可能的观测历史（观测历史甚至不必连续，只是为了方便画成连续的）。圆盘半径小于 1 时，可能存在某些观测历史，无法判断真实状态从上方还是下方经过（图 11.23b）；对另一些观测历史仍然可能判断，例如图 11.23b 最上面那条轨迹，可以确定真实状态从上方经过。</p>
+<p><b>例 11.22（在圆盘上方还是下方？）</b>：连续时间。任务是收集信息，判断状态轨迹是从状态空间里某个指定区域的上方还是下方经过（<a class="figref" href="#w-above-below">图 11.23</a>）。设 \(X=\mathbb{R}^2\)，运动由积分速度 \((\dot x,\dot y)\) 产生，\(\dot x = \cos(u(t)+\theta(t))\)、\(\dot y = \sin(u(t)+\theta(t))\)。为简单起见，设所有时间都施加 \(u(t)=0\)，即命令向右移动；自然动作 \(\theta(t)\in\Theta=[-\pi/4,\pi/4]\) 干扰结果。机器人想沿正 \(x_1\) 方向前进，但自然的干扰让它难以预测 \(x_2\) 方向：没有自然时 \(x_2\) 坐标不会变，有自然时 \(t\) 秒之后 \(x_2\) 方向的误差可能达到 \(t\)。<a class="figref" href="#w-above-below">图 11.24</a> 画出了可能的运动（一个扇形）。</p>
+<p>传感器观测会减轻不断增长的不确定性锥。用<a class="figref" href="#w-approx-robot">图 11.11</a> 的传感模型，设测量误差 \(r = 1\)。若圆盘半径大于 1（<a class="figref" href="#w-above-below">图 11.23a</a>），由于真实状态离测得的状态从不超过 1，总能判断状态是从圆盘上方还是下方经过。<a class="figref" href="#w-above-below">图 11.23a</a> 画了多条可能的观测历史（观测历史甚至不必连续，只是为了方便画成连续的）。圆盘半径小于 1 时，可能存在某些观测历史，无法判断真实状态从上方还是下方经过（<a class="figref" href="#w-above-below">图 11.23b</a>）；对另一些观测历史仍然可能判断，例如<a class="figref" href="#w-above-below">图 11.23b</a> 最上面那条轨迹，可以确定真实状态从上方经过。</p>
 
-<div class="widget wide" data-widget="above-below"></div>
+<div class="widget wide" data-widget="above-below" id="w-above-below"></div>
 <div class="box intuition"><div class="box-title">试一试</div><ul>
   <li>圆盘半径 1.4、r = 1、ψ 对手式：真实轨迹从上方绕过时，绿色（上方）留下、棕色（下方）被观测排除——「可以断定」。</li>
-  <li>把圆盘半径调到 0.6（小于 r）：对手式的 ψ 把观测一直拉在中线附近，上下两类相容轨迹都活着——图 11.23b 的情形。</li>
+  <li>把圆盘半径调到 0.6（小于 r）：对手式的 ψ 把观测一直拉在中线附近，上下两类相容轨迹都活着——<a class="figref" href="#w-above-below">图 11.23b</a> 的情形。</li>
   <li>换成「ψ 随机」：同样小的圆盘，很多时候运气好也能分清；但「总能分清」的保证没有了。</li>
 </ul></div>
 
-<p><b>例 11.23（简单的移动机器人模型）</b>：机器人被建模成在 \(X=\mathbb{R}^2\) 中移动的点。传感模型与例 11.22 相同，但用离散阶段代替连续时间，可以想象每个阶段代表一段固定时长（比如 1 秒）。用动作 \(u_k\in U=\mathbb{S}^1\) 给出运动命令。自然以两种方式干扰运动：(1) 机器人想走距离 \(d\)，但有误差 \(\epsilon_d>0\)，已知真实走过的距离 \(d'\) 满足 \(|d'-d|<\epsilon_d\)；(2) 机器人想沿方向 \(u\) 移动，但有误差 \(\epsilon_u>0\)，已知真实方向 \(u'\) 满足 \(|u-u'|<\epsilon_u\)。这两个独立的误差可以用二维的自然动作集 \(\Theta(x)\) 建模。状态转移方程这样定义：前向投影 \(F(x,u)\) 如图 11.25 所示（环形的扇区）。</p>
+<p><b>例 11.23（简单的移动机器人模型）</b>：机器人被建模成在 \(X=\mathbb{R}^2\) 中移动的点。传感模型与例 11.22 相同，但用离散阶段代替连续时间，可以想象每个阶段代表一段固定时长（比如 1 秒）。用动作 \(u_k\in U=\mathbb{S}^1\) 给出运动命令。自然以两种方式干扰运动：(1) 机器人想走距离 \(d\)，但有误差 \(\epsilon_d>0\)，已知真实走过的距离 \(d'\) 满足 \(|d'-d|<\epsilon_d\)；(2) 机器人想沿方向 \(u\) 移动，但有误差 \(\epsilon_u>0\)，已知真实方向 \(u'\) 满足 \(|u-u'|<\epsilon_u\)。这两个独立的误差可以用二维的自然动作集 \(\Theta(x)\) 建模。状态转移方程这样定义：前向投影 \(F(x,u)\) 如<a class="figref" href="#w-approx-robot">图 11.25</a> 所示（环形的扇区）。</p>
 <p>现在构造一些不确定 I-state。设初始状态 \(x_1\) 已知，历史 I-state 形如</p>
 <div class="eq">$$\eta_k = (x_1,u_1,\ldots,u_{k-1},y_1,\ldots,y_k). \tag{11.73}$$</div>
-<p>第一个观测 \(y_1\) 没用，因为初始状态已知：由 (11.29) 得 \(H(y_1)\cap\{x_1\}=\{x_1\}\)。设施加 \(u_1 = 0\)（向右水平移动），由 (11.30) 得 \(X_2(\eta_1,u_1)\)，它和图 11.25 的 \(F(x,u)\) 一样。设收到图 11.26a 所示的观测 \(y_2\)，取 \(H(y_2)\) 与 \(X_2(\eta_1,u_1)\) 的交得到 \(X_2(\eta_2)\)（图 11.26b）。下一步复杂得多：设 \(u_2=0\)，用 (11.30) 从 \(X_2(\eta_2)\) 算 \(X_3(\eta_2,u_2)\)：对所有可能的 \(x_2\in X_2(\eta_2)\) 取 \(F(x_2,u_2)\) 的并，得到图 11.26c 的形状，由圆弧和直线段组成（习题 13）。得到 \(y_3\) 后再取交 \(X_3(\eta_3) = X_3(\eta_2,u_2)\cap H(y_3)\)（图 11.27）。按需要的阶段数重复这个过程。图 11.26c 中区域的复杂性正是 11.4.3 节近似方法的动机，例如不确定 I-state 可以很好地用椭球区域近似。（互动图在 11.4.3 节「简单移动机器人：不确定 I-state 与保守近似」。）</p>
+<p>第一个观测 \(y_1\) 没用，因为初始状态已知：由 (11.29) 得 \(H(y_1)\cap\{x_1\}=\{x_1\}\)。设施加 \(u_1 = 0\)（向右水平移动），由 (11.30) 得 \(X_2(\eta_1,u_1)\)，它和<a class="figref" href="#w-approx-robot">图 11.25</a> 的 \(F(x,u)\) 一样。设收到<a class="figref" href="#w-approx-robot">图 11.26a</a> 所示的观测 \(y_2\)，取 \(H(y_2)\) 与 \(X_2(\eta_1,u_1)\) 的交得到 \(X_2(\eta_2)\)（<a class="figref" href="#w-approx-robot">图 11.26b</a>）。下一步复杂得多：设 \(u_2=0\)，用 (11.30) 从 \(X_2(\eta_2)\) 算 \(X_3(\eta_2,u_2)\)：对所有可能的 \(x_2\in X_2(\eta_2)\) 取 \(F(x_2,u_2)\) 的并，得到<a class="figref" href="#w-approx-robot">图 11.26c</a> 的形状，由圆弧和直线段组成（习题 13）。得到 \(y_3\) 后再取交 \(X_3(\eta_3) = X_3(\eta_2,u_2)\cap H(y_3)\)（<a class="figref" href="#w-approx-robot">图 11.27</a>）。按需要的阶段数重复这个过程。<a class="figref" href="#w-approx-robot">图 11.26c</a> 中区域的复杂性正是 11.4.3 节近似方法的动机，例如不确定 I-state 可以很好地用椭球区域近似。（互动图在 11.4.3 节「简单移动机器人：不确定 I-state 与保守近似」。）</p>
 
 <h3 id="s11-5-4">11.5.4 不用传感器也能获得信息 <span class="en">Gaining Information Without Sensors</span></h3>
 <p>对某些问题，值得注意的是，甚至不用传感器就能减少不确定性。回忆例 11.17。这有违直觉，因为似乎关于状态的信息只能从传感中获得。但也可以从「执行了某些动作」以及它们在状态转移上应有的效果中获得信息。这一节的例子受<b>无传感器操作规划 sensorless manipulation planning</b> 工作的启发（12.5.2 节有更多内容）。这个话题强调了用 I-空间推理（而不是要求能做出准确的状态估计）的好处。</p>
-<p><b>例 11.24（托盘倾斜 tray tilting）</b>：状态空间 \(X\subset\mathbb{R}^2\) 表示一个在平面上滚动的球的位置（图 11.28），球被限制在图示多边形区域里滚动。可以想象球在一个托盘上滚，托盘上粘了几道挡板来限制它的运动（在家里试试这个实验！）。托盘倾斜时，假设球沿重力诱导的方向滚动（就像球滚到弹珠台底部一样）。托盘的倾斜看作机器人可以选择的动作。设球的初始位置（初始状态）未知，也没有传感器能估计状态。任务是找一些倾斜动作，<b>无论初始位置在哪</b>，都保证把球放到图 11.28 所示的位置。</p>
+<p><b>例 11.24（托盘倾斜 tray tilting）</b>：状态空间 \(X\subset\mathbb{R}^2\) 表示一个在平面上滚动的球的位置（<a class="figref" href="#w-tray">图 11.28</a>），球被限制在图示多边形区域里滚动。可以想象球在一个托盘上滚，托盘上粘了几道挡板来限制它的运动（在家里试试这个实验！）。托盘倾斜时，假设球沿重力诱导的方向滚动（就像球滚到弹珠台底部一样）。托盘的倾斜看作机器人可以选择的动作。设球的初始位置（初始状态）未知，也没有传感器能估计状态。任务是找一些倾斜动作，<b>无论初始位置在哪</b>，都保证把球放到<a class="figref" href="#w-tray">图 11.28</a> 所示的位置。</p>
 <p>这个问题可以用连续时间建模，但会让设计复杂。若托盘按某个朝向倾斜，假设球沿某个方向滚（可能沿着边界），直到静止。这可以看作离散阶段的转移：球在某个静止状态，施加一个倾斜动作，然后进入另一个静止状态；所以用离散阶段的状态转移方程 \(x_{k+1} = f(x_k,u_k)\)。描述倾斜动作，可以正式地从 \(\mathbb{S}^2\) 的上半球选托盘向上的法向量方向；但只要球会滚到新的平衡状态，倾斜的陡峭程度并不重要，所以可以化为一维集合：动作集 \(U=\mathbb{S}^1\)，方向 \(u\in\mathbb{S}^1\) 表示球受重力滚动的方向。施加任何动作之前，托盘最初是水平的（法向量平行于重力方向）。实践中应该更仔细地建模托盘在两个动作之间的运动，这里因为例子只是示意而忽略了；可以引入表示托盘朝向的新状态变量，或使用连续时间的动作，来得到这一层细节——那样动作实质上提供了需要的状态信息，动作函数就必须是连续的。这里只假设施加了一串 \(\mathbb{S}^1\) 中的动作。初始条件是 \(X_1=X\)，历史 I-state 是</p>
 <div class="eq">$$\eta_k = (X_1,u_1,u_2,\ldots,u_{k-1}). \tag{11.74}$$</div>
-<p>没有观测，所以穿过 I-空间的路径是可预测的；对任何想要的 \(K\)，计划 \(\pi\) 就是一个动作序列 \(\pi = (u_1,u_2,\ldots,u_K)\)。用不确定 I-state（每个对应球可能所在的位置集合）来推理，解这个任务出奇地简单：图 11.29 所示的六个动作足以保证球最后停在目标位置，不论初始位置在哪。</p>
+<p>没有观测，所以穿过 I-空间的路径是可预测的；对任何想要的 \(K\)，计划 \(\pi\) 就是一个动作序列 \(\pi = (u_1,u_2,\ldots,u_K)\)。用不确定 I-state（每个对应球可能所在的位置集合）来推理，解这个任务出奇地简单：<a class="figref" href="#w-tray">图 11.29</a> 所示的六个动作足以保证球最后停在目标位置，不论初始位置在哪。</p>
 
-<div class="widget wide" data-widget="tray"></div>
+<div class="widget wide" data-widget="tray" id="w-tray"></div>
 <div class="box intuition"><div class="box-title">试一试（补充：托盘是我们画的栅格版本，滚动规则见图上方）</div><ul>
   <li>先自己倾斜几次，看蓝点（球可能在的格子）怎样合并：每倾斜一次，很多格子滚到同一个角落。按「按最短计划执行」看规划器在 I_ndet 里广度优先搜索出的 6 步计划（参考代码第 13 项：从 X 出发可达的不确定 I-state 只有 135 个）。</li>
   <li>点别的格子换目标：大多数格子<b>不能</b>作为目标——不管怎么倾斜，都无法让所有可能的球停在那里（比如长通道的中间）。能作为目标的都是某种「角落」。</li>
@@ -768,11 +776,15 @@
 <h3 id="s11-6-2">11.6.2 基于采样的方法 <span class="en">Sampling-Based Approaches</span></h3>
 <p>连续空间上的概率 I-空间计算涉及复杂的、可能高维的积分，所以很有动力使用基于采样的方法。若问题是非线性和 / 或非高斯的，这类方法可能是计算概率 I-state 唯一实际的办法。这里考虑两种：网格采样和粒子滤波。这些技术最常见的应用之一是移动机器人定位（12.2 节）。</p>
 <h4>基于网格的方法</h4>
-<p>数值计算概率 I-state 最直接的办法，也许是在网格上近似概率密度函数，用数值积分求 (11.57)、(11.58) 中的积分。可以用网格算一个近似连续概率密度的离散分布。例如用图 5.5a 的 Sukharev 网格（或适合状态空间的类似网格），用有限集 \(S\subset X\) 近似概率密度 \(p(x)\)：每个点周围的 Voronoi 区域可以看作装概率质量的「桶」，每个样本关联一个概率，定义为 \(p(x)\) 在该点的 Voronoi 区域上的积分。这样，样本 \(S\) 和它们的离散分布 \(P(s)\)（\(s\in S\)）近似了 \(X\) 上的 \(p(x)\)。记 \(P(s_k)\) 为第 \(k\) 阶段网格样本集 \(S_k\) 上的分布。</p>
+<p>数值计算概率 I-state 最直接的办法，也许是在网格上近似概率密度函数，用数值积分求 (11.57)、(11.58) 中的积分。可以用网格算一个近似连续概率密度的离散分布。例如用<a class="figref" href="../part2/ch5-sampling-based-planning.html#w-sample-compare">图 5.5a</a> 的 Sukharev 网格（或适合状态空间的类似网格），用有限集 \(S\subset X\) 近似概率密度 \(p(x)\)：每个点周围的 Voronoi 区域可以看作装概率质量的「桶」，每个样本关联一个概率，定义为 \(p(x)\) 在该点的 Voronoi 区域上的积分。这样，样本 \(S\) 和它们的离散分布 \(P(s)\)（\(s\in S\)）近似了 \(X\) 上的 \(p(x)\)。记 \(P(s_k)\) 为第 \(k\) 阶段网格样本集 \(S_k\) 上的分布。</p>
 <p>初始步骤中，在每个样本的 Voronoi 区域上数值积分 \(p(x_1)\) 得到 \(P(s)\)；也可以从 \(p(x_1)\) 抽随机样本、记录落进每个桶（Voronoi 区域）的个数来估计，把计数归一化得到 \(P(s_1)\)。几乎没有点的桶可以视所需精度从后续计算中删掉。令 \(S_1\) 为有非零概率的样本。</p>
 <p>设已在 \(S_k\) 上算出 \(P(s_k|\eta_k)\)，要根据 \(u_k\)、\(y_{k+1}\) 算 \(P(s_{k+1}|\eta_{k+1})\)。可以用网格和桶按上面的方式算出 \(p(x_{k+1}|x_k,u_k)\) 的离散近似 \(P(s_{k+1}|s_k,u_k)\)。这时 (11.57) 需要的密度都已被离散分布近似，于是可以在 \(S_k\) 上施加 (11.38) 得到 \(S_{k+1}\) 上基于网格的分布（同样可以删掉概率质量不够的桶），即 \(P(s_{k+1}|\eta_k,u_k)\)。下一步考虑 \(y_{k+1}\)：同样可以算一个离散分布，用网格样本以 \(P(s_{k+1}|y_{k+1})\) 近似 \(p(x_{k+1}|y_{k+1})\)，于是 (11.58) 可以换成离散的对应物 (11.39)，施加在样本上。得到的分布 \(P(s_{k+1}|\eta_{k+1})\) 就是近似的概率 I-state。</p>
 <h4>粒子滤波</h4>
-<p>离散分布可以用样本估计。事实上，样本上的 Voronoi 区域甚至不需要仔细考虑：可以直接用从初始概率密度 \(p(x_1)\) 随机抽取的一组样本工作。这种一般方法称为<b>粒子滤波 particle filtering</b>，在实验移动机器人的应用中表现很好（回忆图 1.7，见 12.2.3 节）。</p>
+<p>离散分布可以用样本估计。事实上，样本上的 Voronoi 区域甚至不需要仔细考虑：可以直接用从初始概率密度 \(p(x_1)\) 随机抽取的一组样本工作。这种一般方法称为<b>粒子滤波 particle filtering</b>，在实验移动机器人的应用中表现很好（回忆<a class="figref" href="#fig-1-7">图 1.7</a>，见 12.2.3 节）。</p>
+<!-- bookfig 1.7 -->
+<figure class="bookfig" id="fig-1-7"><div class="bf-photo"><p>原书这张图是六幅灰度地图，(a)→(f) 是同一次建图的不同阶段。白色是已经确认为空的区域，黑线是检测到的墙。机器人在 Intel 研究实验室里边走边用激光测距，地图从一小块逐渐扩展到整层楼，最后得到一张完整的平面图。</p><a href="https://lavalle.pl/planning/par1.pdf#page=5" target="_blank" rel="noopener">在原书 PDF 里看这张图（par1.pdf 第 5 页）↗</a></div><figcaption><b>图 1.7</b>（原书照片，未重绘）：移动机器人一边定位一边建图（Intel Research Lab），靠激光扫描和在信息空间上的贝叶斯计算完成。<span class="bf-note">（第 1 章的图，放在这里方便对照）</span></figcaption></figure>
+<!-- /bookfig 1.7 -->
+
 <p>设 \(S\subset X\) 是有限样本集，\(S\) 上定义了概率分布；样本集连同它的分布被看作 \(X\) 上概率密度的近似。由于 \(S\) 用来表示概率 I-state，记 \(P_k\) 为第 \(k\) 阶段用历史 I-state \(\eta_k\) 算出的 \(S_k\) 上的分布。于是每个阶段都有新的样本集 \(S_k\) 和概率分布 \(P_k\)。计算概率 I-state 更新的一般方法如下：对某个很大的数 \(m\)，迭代 \(m\) 次：</p>
 <ol>
   <li>按分布 \(P_k\) 选一个状态 \(x_k\in S_k\)。</li>
@@ -799,16 +811,16 @@
 <p>从 11.1 节应该清楚：I-空间总是相对于一个状态空间定义的。10.5.1 节虽然没有正式引入状态空间，但定义一个并不难：令状态空间 \(X\) 为 \(N\)——博弈树所有顶点的集合。设两个玩家进行序贯零和博弈。沿用 10.5.1 节的记号，\(N_1\)、\(N_2\) 分别是 \(\mathrm{P}_1\)、\(\mathrm{P}_2\) 的决策顶点。考虑 \(N\) 上的不确定 I-空间 \(\mathcal{I}_{ndet}\)，记 \(\eta\) 为不确定 I-state，于是每个 \(\eta\in\mathcal{I}_{ndet}\) 是 \(N\) 的子集。</p>
 <p>玩家做决策时可能出现许多困惑。例如某个 \(\eta\) 同时含 \(N_1\) 和 \(N_2\) 的顶点，玩家就不知道是不是轮到自己决策；若 \(\eta\) 还含叶子，博弈甚至可能已经结束而玩家浑然不觉。大多数博弈树表述避开这些奇怪的情形，通常假设玩家至少知道何时轮到自己决策，还常假设他们知道博弈进行到哪一阶段，这就从 \(\mathcal{I}_{ndet}\) 中去掉了许多集合。</p>
 <p>博弈进行时，每个玩家有自己的不确定 I-state，因为玩家可以对彼此隐藏决策。记 \(\eta_1\)、\(\eta_2\) 为 \(\mathrm{P}_1\)、\(\mathrm{P}_2\) 的不确定 I-state。对每个玩家，\(\mathcal{I}_{ndet}\) 中的许多集合被去掉：有的为了避免上面提到的困惑；我们还要求 \(\eta_i\subseteq N_i\)（\(i=1,2\)）——只关心玩家轮到自己决策时的 I-state，所以不确定 I-state 应该告诉我们 \(\mathrm{P}_i\) 面临决策时可能在 \(N_i\) 中的哪些决策顶点。令 \(\mathcal{I}_1\)、\(\mathcal{I}_2\) 为去掉所有不可能 I-state 之后 \(\mathrm{P}_1\)、\(\mathrm{P}_2\) 的不确定 I-空间。</p>
-<p>\(\mathcal{I}_1\)、\(\mathcal{I}_2\) 通常直接在博弈树上定义：把属于同一个 I-state 的顶点圈起来。它们构成树的每一层（叶子除外）顶点的划分；事实上 \(\mathcal{I}_i\) 甚至构成每个玩家的 \(N_i\) 的划分。图 11.30 对图 10.13 的例子画出了四种这样定义的信息模型。前三种直接对应 10.5.1 节允许的模型：交替行动模型里每个玩家总知道决策顶点，对应完美状态信息；阶段式模型里 \(\mathrm{P}_1\) 总知道决策顶点，\(\mathrm{P}_2\) 知道 \(\mathrm{P}_1\) 上一次在哪个顶点做决策，但不知道选了哪个分支；开环模型的信息最少：只有 \(\mathrm{P}_1\) 在博弈开始时知道自己的决策顶点，之后对选了什么动作一无所知——玩家甚至不记得自己以前的动作。图 11.30d 的信息模型不属于前三种，会出现非常奇怪的行为：若 \(\mathrm{P}_1\)、\(\mathrm{P}_2\) 一开始都选右分支，所得决策顶点是已知的；但若 \(\mathrm{P}_2\) 选了左分支，\(\mathrm{P}_1\) 就会忘记自己施加了哪个动作（就像 \(\mathrm{P}_2\) 的动作让 \(\mathrm{P}_1\) 失忆了！）。</p>
-<p><b>例 11.26（一个不寻常的信息模型）</b>：图 11.31 的博弈不符合 10.5.1 节的任何信息模型，它实际上是图 10.12 博弈的变体：部分像交替行动模型、部分像阶段式模型。这个问题可以照常自底向上求解：在 \(\mathrm{P}_2\) 决策那一层，为每个不确定 I-state 算一个值。左边 I-state 的值是 5，对应 \(\mathrm{P}_1\) 选 1、\(\mathrm{P}_2\) 回应 3；右边 I-state 的值是 4，来自 \(\mathrm{P}_1\)、\(\mathrm{P}_2\) 之间一个 \(2\times3\) 矩阵博弈的确定性鞍点。整个博弈有确定性鞍点：\(\mathrm{P}_1\) 选 3、\(\mathrm{P}_2\) 选 3，博弈值为 4。</p>
+<p>\(\mathcal{I}_1\)、\(\mathcal{I}_2\) 通常直接在博弈树上定义：把属于同一个 I-state 的顶点圈起来。它们构成树的每一层（叶子除外）顶点的划分；事实上 \(\mathcal{I}_i\) 甚至构成每个玩家的 \(N_i\) 的划分。<a class="figref" href="#w-game-tree">图 11.30</a> 对<a class="figref" href="ch10-sequential-decision-theory.html#w-game-tree">图 10.13</a> 的例子画出了四种这样定义的信息模型。前三种直接对应 10.5.1 节允许的模型：交替行动模型里每个玩家总知道决策顶点，对应完美状态信息；阶段式模型里 \(\mathrm{P}_1\) 总知道决策顶点，\(\mathrm{P}_2\) 知道 \(\mathrm{P}_1\) 上一次在哪个顶点做决策，但不知道选了哪个分支；开环模型的信息最少：只有 \(\mathrm{P}_1\) 在博弈开始时知道自己的决策顶点，之后对选了什么动作一无所知——玩家甚至不记得自己以前的动作。<a class="figref" href="#w-game-tree">图 11.30d</a> 的信息模型不属于前三种，会出现非常奇怪的行为：若 \(\mathrm{P}_1\)、\(\mathrm{P}_2\) 一开始都选右分支，所得决策顶点是已知的；但若 \(\mathrm{P}_2\) 选了左分支，\(\mathrm{P}_1\) 就会忘记自己施加了哪个动作（就像 \(\mathrm{P}_2\) 的动作让 \(\mathrm{P}_1\) 失忆了！）。</p>
+<p><b>例 11.26（一个不寻常的信息模型）</b>：<a class="figref" href="#w-game-tree">图 11.31</a> 的博弈不符合 10.5.1 节的任何信息模型，它实际上是<a class="figref" href="ch10-sequential-decision-theory.html#w-game-tree">图 10.12</a> 博弈的变体：部分像交替行动模型、部分像阶段式模型。这个问题可以照常自底向上求解：在 \(\mathrm{P}_2\) 决策那一层，为每个不确定 I-state 算一个值。左边 I-state 的值是 5，对应 \(\mathrm{P}_1\) 选 1、\(\mathrm{P}_2\) 回应 3；右边 I-state 的值是 4，来自 \(\mathrm{P}_1\)、\(\mathrm{P}_2\) 之间一个 \(2\times3\) 矩阵博弈的确定性鞍点。整个博弈有确定性鞍点：\(\mathrm{P}_1\) 选 3、\(\mathrm{P}_2\) 选 3，博弈值为 4。</p>
 <p>计划直接定义成 I-空间上的函数。\(\mathrm{P}_1\) 的<b>（确定性）计划</b>是 \(\mathcal{I}_1\) 上的函数 \(\pi_1\)：对每个 \(\eta_1\in\mathcal{I}_1\) 给出动作 \(u\in U(\eta_1)\)，\(U(\eta_1)\) 是从 I-state \(\eta_1\) 可以推断出的动作集合（假设 \(\eta_1\) 中所有决策顶点的这个集合都相同）。同理 \(\mathrm{P}_2\) 的（确定性）计划是 \(\mathcal{I}_2\) 上的函数 \(\pi_2\)，对每个 \(\eta_2\in\mathcal{I}_2\) 给出 \(v\in V(\eta_2)\)。</p>
 <p>用 I-空间定义随机化计划一般有两种选择。第一种是<b>全局随机化计划 globally randomized plan</b>：所有确定性计划集合上的概率分布；执行时，在开始前就按分布抽出一整个确定性计划。另一种是在每个 I-state 需要时才抽动作：记 \(W(\eta_1)\)、\(Z(\eta_2)\) 为 \(U(\eta_1)\)、\(V(\eta_2)\) 上所有概率分布的集合，\(\mathrm{P}_1\) 的<b>局部随机化计划 locally randomized plan</b> 是对每个 \(\eta_1\in\mathcal{I}_1\) 给出 \(w\in W(\eta_1)\) 的函数；同理 \(\mathrm{P}_2\) 的局部随机化计划是从 \(\mathcal{I}_2\) 到 \(Z(\eta_2)\) 的函数。表示成 I-state 函数的局部随机化计划在博弈论文献里常称为<b>行为策略 behavioral strategies</b>。</p>
 <p>在局部随机化计划空间上，并非所有序贯博弈都存在随机化鞍点。这很遗憾，因为这种随机化方式最符合执行时决策的方式。至少对阶段式模型，局部随机化计划空间上总存在随机化鞍点；对开环模型，随机化鞍点只保证在全局随机化计划下存在（10.5.1 节实际上就是这样做的）。为了理解这个问题，设博弈树是有 \(k\) 个阶段（因而 \(2k\) 层）的平衡二叉树。每个玩家有 \(2^k\) 个确定性计划，所以可以独立指定 \(2^k-1\) 个概率值（最后一个被和为 1 约束）来定义确定性计划空间上的全局随机化计划。定义局部随机化计划时，每个玩家有 \(k\) 个 I-state，每个搜索阶段一个；每个阶段在只含两个元素的动作集上定义概率分布，每个分布只有一个独立参数，所以这样指定的随机化计划只用 \(k\) 个独立参数<sup class="fn"><a href="#fn-14" id="fn-14-ref">14</a></sup>。由于 \(k\) 远小于 \(2^k-1\)，有许多全局随机化计划无法表示成局部随机化计划。可惜在某些博弈里，局部随机化的表示恰好丢掉了随机化鞍点。</p>
 <p>这个奇怪的结果主要是因为玩家会随时间<b>遗忘</b>信息。有<b>完美回忆 perfect recall</b> 的玩家记得自己的动作，也从不忘记以前知道的任何信息。Kuhn 证明：全局随机化计划空间等价于局部随机化计划空间，当且仅当玩家有完美记忆。因此只要坚持所有玩家都有完美回忆的博弈，随机化鞍点总存在于局部随机化计划空间中。Kuhn 的结果对更一般的情形（局部随机化计划空间上随机化 Nash 均衡的存在性）也成立。</p>
 <p>不确定 I-state 可以用在有更多玩家的博弈树里，相应地可以定义确定性、全局随机化、局部随机化计划。Kuhn 的结果适用于任意多个玩家：玩家有完美回忆当且仅当局部随机化策略空间上存在随机化 Nash 均衡。一般来说，最好利用这一点，把博弈树分解成更小的矩阵博弈（10.5.1 节）。允许这样做的精确条件是博弈树必须是 <b>ladder-nested</b>：存在（根以外的）决策顶点满足 (1) 要在那里决策的玩家知道自己在那个顶点（不确定 I-state 是单点）；(2) 不确定 I-state 不会离开以该顶点为根的子树（画博弈树时，子树之外的顶点不能被圈进来）。这时可以在这些特殊的决策顶点处分解博弈树，用博弈值代替子树。可惜多个 Nash 均衡的麻烦仍然存在。</p>
-<p>不确定 I-state 没有从历史 I-空间派生就直接定义了，这也许显得奇怪。其实不难定义一个传感模型，引出这一节使用的不确定 I-state。很多情况下 I-state 只用动作历史的一个子集就能表示：记 \(\tilde u_k\)、\(\tilde v_k\) 为 \(\mathrm{P}_1\)、\(\mathrm{P}_2\) 的动作历史，交替行动模型在第 \(k\) 阶段的历史 I-state 对 \(\mathrm{P}_1\) 是 \((\tilde u_{k-1},\tilde v_{k-1})\)，对 \(\mathrm{P}_2\) 是 \((\tilde u_k,\tilde v_{k-1})\)；阶段式模型对两个玩家都是 \((\tilde u_{k-1},\tilde v_{k-1})\)。这一节用的不确定 I-state 可以由这些历史推出。对其它模型（比如图 11.31），还需要一个传感模型，因为只出现关于某些动作的部分信息——这就引出下一节的表述：既有传感模型，又有状态空间。</p>
+<p>不确定 I-state 没有从历史 I-空间派生就直接定义了，这也许显得奇怪。其实不难定义一个传感模型，引出这一节使用的不确定 I-state。很多情况下 I-state 只用动作历史的一个子集就能表示：记 \(\tilde u_k\)、\(\tilde v_k\) 为 \(\mathrm{P}_1\)、\(\mathrm{P}_2\) 的动作历史，交替行动模型在第 \(k\) 阶段的历史 I-state 对 \(\mathrm{P}_1\) 是 \((\tilde u_{k-1},\tilde v_{k-1})\)，对 \(\mathrm{P}_2\) 是 \((\tilde u_k,\tilde v_{k-1})\)；阶段式模型对两个玩家都是 \((\tilde u_{k-1},\tilde v_{k-1})\)。这一节用的不确定 I-state 可以由这些历史推出。对其它模型（比如<a class="figref" href="#w-game-tree">图 11.31</a>），还需要一个传感模型，因为只出现关于某些动作的部分信息——这就引出下一节的表述：既有传感模型，又有状态空间。</p>
 
-<div class="widget wide" data-widget="game-tree"></div>
+<div class="widget wide" data-widget="game-tree" id="w-game-tree"></div>
 <div class="box intuition"><div class="box-title">试一试</div><ul>
   <li>依次切换 (a)–(d)：交替行动和阶段式的值都是 1（有确定性鞍点），开环和 (d) 的上值 3、下值 1，随机化值 2——信息越少，P₁ 越吃亏（参考代码第 16 项，与第 10 章的 (10.105)(10.106) 一致）。</li>
   <li>(d) 下看「完美回忆」：两个玩家都是「否」。P₁ 在 {LL, LR, RL} 这个 I-state 里分不清自己第一步走的是 L 还是 R——这就是书中说的「失忆」。</li>
@@ -851,10 +863,10 @@
 </div>
 <p>存在一个或多个连续空间时的推广见博弈论文献；加入目标集合和终止条件、让阶段无限进行也不难。Formulation 11.4 一个有趣的特例是所有玩家的代价函数相同。这<b>不</b>等价于只有一个玩家，因为玩家的 I-state 不同。例如一个任务可能要几个机器人去找宝藏，但它们之间通信有限，于是 I-state 不同：它们都想合作，却在不知道状态的情况下无法合作。这类问题属于<b>团队理论 team theory</b>。</p>
 <p>和 Formulation 10.4 的博弈一样，每个玩家有自己的计划。由于玩家不一定知道状态，决策基于 I-state。确定性计划、全局随机化计划、局部随机化计划的定义与 11.7.1 节基本相同，唯一的区别是这里定义了更一般的 I-空间。可以为 Formulation 11.4 的一般博弈定义鞍点、Nash 均衡等各种解概念；局部随机化鞍点和 Nash 均衡的存在性一般依赖具体的信息模型。</p>
-<p><b>例 11.27（战舰 Battleship）</b>：许多有趣的 I-空间来自经典棋盘游戏。这里简要说明战舰：交替轮流模型下的序贯博弈。两个玩家 \(\mathrm{P}_1\)、\(\mathrm{P}_2\) 各有一组战舰，秘密地布在 \(10\times10\) 的网格上（图 11.32）。状态指定双方网格上所有战舰的确切位置，状态空间给出两个玩家所有可能的战舰布局。每个玩家总知道自己战舰的位置；战舰一旦布好就不能移动。玩家轮流猜一个网格（用行和列表示），猜它是否有船。可能的观测是「中 hit」和「不中 miss」，取决于那个位置是否有船。每回合猜一次，双方轮流进行，直到某个玩家对每个被船占据的格子都观测到「中」。这个游戏有意思的地方在于：一旦发现「中」，就应该在附近继续找，因为同一艘船占着几个相邻的格子；唯一的问题是船的精确位置和朝向未知。好的玩家实质上是在用不确定 I-state 来提高下一次命中的机会。</p>
+<p><b>例 11.27（战舰 Battleship）</b>：许多有趣的 I-空间来自经典棋盘游戏。这里简要说明战舰：交替轮流模型下的序贯博弈。两个玩家 \(\mathrm{P}_1\)、\(\mathrm{P}_2\) 各有一组战舰，秘密地布在 \(10\times10\) 的网格上（<a class="figref" href="#w-battleship">图 11.32</a>）。状态指定双方网格上所有战舰的确切位置，状态空间给出两个玩家所有可能的战舰布局。每个玩家总知道自己战舰的位置；战舰一旦布好就不能移动。玩家轮流猜一个网格（用行和列表示），猜它是否有船。可能的观测是「中 hit」和「不中 miss」，取决于那个位置是否有船。每回合猜一次，双方轮流进行，直到某个玩家对每个被船占据的格子都观测到「中」。这个游戏有意思的地方在于：一旦发现「中」，就应该在附近继续找，因为同一艘船占着几个相邻的格子；唯一的问题是船的精确位置和朝向未知。好的玩家实质上是在用不确定 I-state 来提高下一次命中的机会。</p>
 <p><b>例 11.28（公主与怪物 The Princess and the Monster）</b>：博弈论里一个不涉及感知的经典例子。公主和怪物在一个二维环境里移动，假设简单的运动模型，例如在网格上走单步。公主想不被怪物发现，游戏在完全的黑暗中进行；怪物和公主处在同一个网格点时游戏结束。游戏中没有任何可用的反馈，但可以为玩家构造不确定 I-state。对大多数环境，怪物不可能保证获胜；但对某些环境，它能保证成功。这个例子可以看作一种特殊的<b>追逃博弈 pursuit-evasion game</b>；12.4 节讲一个涉及 I-空间的连续时间追逃博弈。</p>
 
-<div class="widget wide" data-widget="battleship"></div>
+<div class="widget wide" data-widget="battleship" id="w-battleship"></div>
 <div class="box intuition"><div class="box-title">试一试（补充：7×7 小棋盘，船长 4、3、2，只玩一方猜）</div><ul>
   <li>开局 I-state 有 205 692 个布局，格子的颜色是「多少比例的相容布局在这里有船」——中间格子最深。打中一格后，四周立刻变深：这就是书中说的「在附近继续找」。</li>
   <li>连点「替我选」：它总挑 I-state 里最常有船的格子（习题 21 的一种简单策略），通常 20 发左右打完。</li>
@@ -925,9 +937,9 @@
   <li><b>NFA → DFA</b>：(a) 用子集构造（互动：「NFA」右图就是答案的可达部分）；(b) 把 DFA 的状态当作 Formulation 2.1 的状态，接受状态当目标。</li>
   <li><b>例 11.14 的概率 I-state</b>：先按脚注 16 更正数据（行 = 当前状态、(11.92) 的 5/5 改成 4/5、下标减 1），然后交替用 (11.39) 和 (11.38)。互动：「回放习题 5 的历史」。</li>
   <li><b>例 11.7 的可达性</b>：不确定 I-state 总是 \(\{y-1,y,y+1\}\) 的子集，而且是连续整数段；比如 {0, 2} 永远到不了。想想没有动作时 I-state 怎样随观测变化。</li>
-  <li><b>图 11.33a 的图</b>：仿照例 11.21，按观测坐标的区间把 I-state 分「层」，再在两个竖直对齐的顶点处讨论转移；利用上下对称性减少情形。互动：「图上的点」的转移规则是模板。</li>
+  <li><b><a class="figref" href="#fig-11-33">图 11.33a</a> 的图</b>：仿照例 11.21，按观测坐标的区间把 I-state 分「层」，再在两个竖直对齐的顶点处讨论转移；利用上下对称性减少情形。互动：「图上的点」的转移规则是模板。</li>
   <li><b>例 11.17 的三个派生 I-state</b>：\(\kappa_3\) 就是答案（不充分但能写出计划）。</li>
-  <li><b>图 11.33b</b>：仿照 \(\kappa_{19}\)：每条分支走廊各一组「l」型标签，用「离死胡同还有几格」作下标；(b) 仿照 \(\kappa_3\)。</li>
+  <li><b><a class="figref" href="#fig-11-33">图 11.33b</a></b>：仿照 \(\kappa_{19}\)：每条分支走廊各一组「l」型标签，用「离死胡同还有几格」作下标；(b) 仿照 \(\kappa_3\)。</li>
   <li><b>\(\kappa_2\circ\kappa_1\) 是否相对 \(\mathcal{I}_1\) 充分</b>：把两个派生信息转移方程复合起来看。提示：\(\kappa_2(\kappa_1(\eta_{k+1})) = \kappa_2(f_{\mathcal{I}_2}(\kappa_1(\eta_k),u_k,y_{k+1}))\)，再用 \(\kappa_2\) 的充分性。</li>
   <li><b>例 11.16 用更少的不确定 I-state</b>：I-state 是长度 ≤ 11 的区间；只需要记「区间相对目标的位置」，或者干脆找一个传感器反馈计划（互动：「整数线」里看计划只用了什么信息）。</li>
   <li><b>三个归航信标</b>：(a) 两个方向确定两条直线，交于一点；不共线保证第三条用来排除退化情形。(b) 两个信标时，位于两信标连线上的点无法确定（两条线重合）。互动：「传感器目录」的「三个归航信标」。</li>
@@ -939,6 +951,10 @@
   <li><b>21 点算牌</b>：历史 I-state 是已出的全部牌；I-map 把它压成计数（如高低牌之差与剩余牌数），计划依赖这个计数。</li>
   <li>–21. <b>实现题</b>：19 → 「卡尔曼滤波」；20 → 「网格法、粒子滤波与矩近似」（推广到二维多边形）；21 → 「战舰」的「替我选」就是一个基于不确定 I-state 的简单策略。</li>
 </ol>
+<!-- bookfig 11.33 -->
+<figure class="bookfig" id="fig-11-33"><svg viewBox="0 0 600 230" role="img" aria-label="(a) 一个点在上面移动的拓扑图；(b) 例 11.17 的一个变体" xmlns="http://www.w3.org/2000/svg"><ellipse class="bf-ln" cx="150" cy="110" rx="115" ry="34"/><circle class="bf-ln" cx="150" cy="72" r="34"/><circle class="bf-pt" cx="116" cy="76" r="3.2"/><circle class="bf-pt" cx="184" cy="76" r="3.2"/><circle class="bf-pt" cx="35" cy="110" r="3.2"/><circle class="bf-pt" cx="265" cy="110" r="3.2"/><line class="bf-ln" x1="265" y1="110" x2="300" y2="110"/><circle class="bf-pt" cx="300" cy="110" r="3.2"/><text class="bf-t bf-it" x="20" y="85" text-anchor="middle" dominant-baseline="middle">X</text><line class="bf-ln" x1="35" y1="180" x2="300" y2="180"/><text class="bf-t bf-it" x="20" y="180" text-anchor="middle" dominant-baseline="middle">Y</text><text class="bf-tm" x="165" y="215" text-anchor="middle" dominant-baseline="middle">(a)</text><rect class="bf-box" x="488" y="20" width="16" height="16"/><circle class="bf-pt" cx="496" cy="28" r="2"/><rect class="bf-box" x="488" y="36" width="16" height="16"/><circle class="bf-pt" cx="496" cy="44" r="2"/><rect class="bf-box" x="488" y="52" width="16" height="16"/><circle class="bf-pt" cx="496" cy="60" r="2"/><rect class="bf-box" x="488" y="68" width="16" height="16"/><circle class="bf-pt" cx="496" cy="76" r="2"/><rect class="bf-box" x="488" y="84" width="16" height="16"/><circle class="bf-pt" cx="496" cy="92" r="2"/><rect class="bf-box" x="488" y="100" width="16" height="16"/><circle class="bf-pt" cx="496" cy="108" r="2"/><rect class="bf-box" x="488" y="116" width="16" height="16"/><circle class="bf-pt" cx="496" cy="124" r="2"/><rect class="bf-box" x="488" y="132" width="16" height="16"/><circle class="bf-pt" cx="496" cy="140" r="2"/><rect class="bf-box" x="488" y="148" width="16" height="16"/><circle class="bf-pt" cx="496" cy="156" r="2"/><rect class="bf-box" x="488" y="164" width="16" height="16"/><circle class="bf-pt" cx="496" cy="172" r="2"/><rect class="bf-box" x="488" y="180" width="16" height="16"/><circle class="bf-pt" cx="496" cy="188" r="2"/><rect class="bf-box" x="408" y="20" width="16" height="16"/><circle class="bf-pt" cx="416" cy="28" r="2"/><rect class="bf-box" x="424" y="20" width="16" height="16"/><circle class="bf-pt" cx="432" cy="28" r="2"/><rect class="bf-box" x="440" y="20" width="16" height="16"/><circle class="bf-pt" cx="448" cy="28" r="2"/><rect class="bf-box" x="456" y="20" width="16" height="16"/><circle class="bf-pt" cx="464" cy="28" r="2"/><rect class="bf-box" x="472" y="20" width="16" height="16"/><circle class="bf-pt" cx="480" cy="28" r="2"/><rect class="bf-box" x="408" y="84" width="16" height="16"/><circle class="bf-pt" cx="416" cy="92" r="2"/><rect class="bf-box" x="424" y="84" width="16" height="16"/><circle class="bf-pt" cx="432" cy="92" r="2"/><rect class="bf-box" x="440" y="84" width="16" height="16"/><circle class="bf-pt" cx="448" cy="92" r="2"/><rect class="bf-box" x="456" y="84" width="16" height="16"/><circle class="bf-pt" cx="464" cy="92" r="2"/><rect class="bf-box" x="472" y="84" width="16" height="16"/><circle class="bf-pt" cx="480" cy="92" r="2"/><rect class="bf-box" x="408" y="148" width="16" height="16"/><circle class="bf-pt" cx="416" cy="156" r="2"/><rect class="bf-box" x="424" y="148" width="16" height="16"/><circle class="bf-pt" cx="432" cy="156" r="2"/><rect class="bf-box" x="440" y="148" width="16" height="16"/><circle class="bf-pt" cx="448" cy="156" r="2"/><rect class="bf-box" x="456" y="148" width="16" height="16"/><circle class="bf-pt" cx="464" cy="156" r="2"/><rect class="bf-box" x="472" y="148" width="16" height="16"/><circle class="bf-pt" cx="480" cy="156" r="2"/><rect class="bf-box" x="504" y="116" width="16" height="16"/><circle class="bf-pt" cx="512" cy="124" r="2"/><rect class="bf-box" x="520" y="116" width="16" height="16"/><circle class="bf-pt" cx="528" cy="124" r="2"/><rect class="bf-box" x="536" y="116" width="16" height="16"/><circle class="bf-pt" cx="544" cy="124" r="2"/><rect class="bf-box" x="552" y="116" width="16" height="16"/><circle class="bf-pt" cx="560" cy="124" r="2"/><rect class="bf-box" x="568" y="116" width="16" height="16"/><circle class="bf-pt" cx="576" cy="124" r="2"/><line class="bf-ln" x1="404" y1="68" x2="414.9" y2="34.4"/><polygon class="bf-head" points="416,31 417.3,36.9 411.5,35"/><text class="bf-t bf-it" x="400" y="78" text-anchor="middle" dominant-baseline="middle" style="font-size:12px">x<tspan baseline-shift="sub" font-size="72%">G</tspan></text><text class="bf-tm" x="500" y="215" text-anchor="middle" dominant-baseline="middle">(b)</text></svg><figcaption><b>图 11.33</b>（据原书重绘）：习题用图：(a) 一个点在上面移动的拓扑图（注意有两个顶点上下对齐），观测是它在 Y 上的投影；(b) 例 11.17 的一个变体：带分支的走廊，目标是 x<sub>G</sub>。</figcaption></figure>
+<!-- /bookfig 11.33 -->
+
 </section>
 
 <section id="notes">
@@ -957,8 +973,8 @@
   <p id="fn-8" style="margin:0 0 6px"><sup>8</sup> 第 597 页 (11.63)（严格说）：\(\int x_ix_jp(x|\eta)dx\) 是<b>原点</b>二阶矩 \(E[x_ix_j]\)；协方差通常指中心二阶矩 \(\int(x_i-\bar x_i)(x_j-\bar x_j)p(x|\eta)dx = E[x_ix_j]-\bar x_i\bar x_j\)。两者只差由均值决定的一项，所以「用一阶、二阶矩」得到的 \(\mathcal{I}_{mom}\) 维数和信息量都不变，但 (11.64) 的 \(\Sigma\) 若要当作高斯 (11.68) 的协方差，必须用中心矩。<a href="#fn-8-ref">↩</a></p>
   <p id="fn-9" style="margin:0 0 6px"><sup>9</sup> 第 600 页 (11.68)：原书指数是 \(-\tfrac12\psi^T\Sigma\psi\)。多元高斯的指数应含协方差的<b>逆</b>：\(-\tfrac12\psi^T\Sigma^{-1}\psi\)（\(n=1\) 时就是 \(e^{-\psi^2/(2\sigma^2)}\)，而不是 \(e^{-\sigma^2\psi^2/2}\)）。(11.69) 只是一般二次型的展开，用于 \(\Sigma^{-1}\) 时 \(\sigma_{i,j}\) 应理解为 \(\Sigma^{-1}\) 的元素。本页已按正确形式写出 (11.68)。<a href="#fn-9-ref">↩</a></p>
   <p id="fn-10" style="margin:0 0 6px"><sup>10</sup> 第 603 页：原书 \(h(x)=\operatorname{atan2}(l_1-x_1,l_2-x_2)\)。第 3 章 (3.47) 用的约定是 \(\operatorname{atan2}(\text{纵},\text{横})\)（如 \(\alpha=\operatorname{atan2}(r_{21},r_{11})\)），按这个约定，从 \(x_1\) 轴逆时针量起的方向角应是 \(\operatorname{atan2}(l_2-x_2,l_1-x_1)\)。书中写法给出的是从 \(x_2\) 轴量起、顺时针方向的角，两者差一个固定的双射，作为 \(\mathbb{S}^1\) 上的读数信息量相同，所以只是约定不一致。<a href="#fn-10-ref">↩</a></p>
-  <p id="fn-11" style="margin:0 0 6px"><sup>11</sup> 第 608 页例 11.20：原书写「If \(y\) remains within \((0,1)\)」和「reaches an extremum, which results in \(y=0\) or \(y=1\)」。正弦曲线的极值是 \(\pm1\)（同一段稍后就说「continues until \(y=-1\)」，图 11.19 的图注也是「\(y=1\) or \(y=-1\)」），应为 \((-1,1)\) 与 \(y=-1\) 或 \(y=1\)。<a href="#fn-11-ref">↩</a></p>
-  <p id="fn-12" style="margin:0 0 6px"><sup>12</sup> 第 609 页例 11.21：原书两次写「the I-state shown in the bottom right of Figure 11.20」「from the I-state on the lower left of Figure 11.20」。I-state 的八块画在图 11.21 里（图 11.20 是图本身），应为图 11.21。<a href="#fn-12-ref">↩</a></p>
+  <p id="fn-11" style="margin:0 0 6px"><sup>11</sup> 第 608 页例 11.20：原书写「If \(y\) remains within \((0,1)\)」和「reaches an extremum, which results in \(y=0\) or \(y=1\)」。正弦曲线的极值是 \(\pm1\)（同一段稍后就说「continues until \(y=-1\)」，<a class="figref" href="#w-sine-curve">图 11.19</a> 的图注也是「\(y=1\) or \(y=-1\)」），应为 \((-1,1)\) 与 \(y=-1\) 或 \(y=1\)。<a href="#fn-11-ref">↩</a></p>
+  <p id="fn-12" style="margin:0 0 6px"><sup>12</sup> 第 609 页例 11.21：原书两次写「the I-state shown in the bottom right of <a class="figref" href="#w-graph-point">Figure 11.20</a>」「from the I-state on the lower left of <a class="figref" href="#w-graph-point">Figure 11.20</a>」。I-state 的八块画在<a class="figref" href="#w-graph-point">图 11.21</a> 里（<a class="figref" href="#w-graph-point">图 11.20</a> 是图本身），应为<a class="figref" href="#w-graph-point">图 11.21</a>。<a href="#fn-12-ref">↩</a></p>
   <p id="fn-13" style="margin:0 0 6px"><sup>13</sup> 第 618 页 (11.83)：原书印作 \(\big(C_k\Sigma'_kC_k^T+H_k\Sigma_\psi H_k\big)^{-1}\)，最后的 \(H_k\) 少了转置。观测噪声 \(H_k\psi_k\) 的协方差是 \(H_k\Sigma_\psi H_k^T\)，与 (11.79) 的 \(H_1\Sigma_\psi H_1^T\) 一致。参考代码第 14 项用例 11.25 的矩阵和一个不对称的 \(H\) 核对：带转置时与直接做高斯条件化的差为 \(10^{-15}\) 量级，照印的写法差约 0.09。<a href="#fn-13-ref">↩</a></p>
   <p id="fn-14" style="margin:0 0 6px"><sup>14</sup> 第 623 页：原书写「A randomized plan is specified in this way using \(k-1\) independent parameters. Since \(k-1\) is much less than \(2^k-1\) …」。前一句刚说每个玩家有 \(k\) 个 I-state、每个 I-state 上的分布有一个独立参数，所以应是 \(k\) 个参数（结论「远小于 \(2^k-1\)」不变）。<a href="#fn-14-ref">↩</a></p>
   <p id="fn-15" style="margin:0 0 6px"><sup>15</sup> 第 626 页 Formulation 11.4：第 4 条「for each \(i\) such that \(1\le i\le m\)」应为 \(1\le i\le n\)（\(n\) 是玩家数）；第 5 条「\(\theta\in\Theta(x,u)\)」应为 \(\Theta(x,u^1,\ldots,u^n)\)；(11.89) 左边「\(\tilde u^1_K,\ldots,\tilde u^2_K\)」应到 \(\tilde u^n_K\)，右边的 \(l\)、\(l_F\) 应带上标 \(i\)——否则所有玩家的代价相同，就成了下文专门讨论的「团队」特例。本页已按更正后的形式写出。<a href="#fn-15-ref">↩</a></p>
