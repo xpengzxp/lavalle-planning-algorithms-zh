@@ -153,7 +153,7 @@
 
 <h4>平衡点与 Lyapunov 稳定</h4>
 <p>最起码，状态到了 \(x_G\) 就应该停在那里：\(x_G\in X\) 称为向量场 \(f\) 的<b>平衡点 equilibrium point</b>（或不动点 fixed point），当且仅当 \(f(x_G) = 0\)。但这没说 \(x_G\) 附近的轨迹怎么走。记 \(x_I\in X\) 为初始状态，\(x(t)\) 为从 \(x_I = x(0)\) 积分 \(t\) 时间后的状态。</p>
-<div class="box def">
+<div class="box def" id="fig-15-1">
   <div class="box-title">定义：Lyapunov 稳定 Lyapunov stable（图 15.1）</div>
   <p>平衡点 \(x_G\) 是 Lyapunov 稳定的，如果对 \(x_G\) 的任意开邻域<span class="fn">（开邻域 open neighborhood 指包含该点的开集）</span> \(O_1\)，都存在 \(x_G\) 的另一个开邻域 \(O_2\)，使得 \(x_I\in O_2\) 蕴含对所有 \(t>0\) 有 \(x(t)\in O_1\)。</p>
   <p style="margin-bottom:0">在 \(X=\mathbb{R}^n\) 上有用欧氏度量的等价写法：对任意 \(\epsilon>0\)，存在 \(\delta>0\)，使得 \(\|x_I - x_G\|&lt;\delta\) 蕴含 \(\|x(t)-x_G\|&lt;\epsilon\)。也就是说，无论把 \(x_G\) 周围的球取得多小，只要从一个可能更小的半径 \(\delta\) 的球里出发，以后的状态都被困在半径 \(\epsilon\) 的球里。若同一个 \(\delta\) 能对所有 \(\epsilon\) 和 \(x\) 都适用，称为<b>一致 uniform</b> Lyapunov 稳定。</p>
@@ -176,7 +176,7 @@
   <li>「吸引但不稳定」：在 \(x_G\) 正上方 0.1 左右点一下——曲线先绕单位圆一大圈才回来。每条曲线都收敛，但 δ 不存在：这就是渐近稳定为什么要有第 1 条。</li>
 </ul></div>
 
-<p><b>对运动规划来说，指数收敛也可能不够。</b>8.4.1 节讨论过：实际上人们希望在<b>有限时间</b>内到达 \(x_G\)，而不只是「在极限下到达」。两种常见的补救：一是只要求渐近稳定，并宣布进入 \(x_G\) 周围一个预先定好的小球就算到达——渐近稳定时这个放大的目标一定能在有限时间内到达；二是要求更强的稳定性，让 \(x_G\) 在有限时间内被恰好到达，但这需要不连续的向量场，比如图 8.5b 的向内流。书中写道，大多数控制理论家对此很反感，因为执行这样的轨迹通常需要无穷大的能量；但在某些应用里，不连续向量场可能正是合适的表示（第 8 章）。没有反馈时这个问题就不那么要紧：第 14 章设计的状态轨迹本来就要在有限时间内到达目标，那里没有要求周围有一个保持连续或光滑的向量场。15.1.3 节的能控性基于「真正到达」目标——但它只要求<b>存在一条</b>轨迹，而不是给定向量场的一族轨迹。</p>
+<p><b>对运动规划来说，指数收敛也可能不够。</b>8.4.1 节讨论过：实际上人们希望在<b>有限时间</b>内到达 \(x_G\)，而不只是「在极限下到达」。两种常见的补救：一是只要求渐近稳定，并宣布进入 \(x_G\) 周围一个预先定好的小球就算到达——渐近稳定时这个放大的目标一定能在有限时间内到达；二是要求更强的稳定性，让 \(x_G\) 在有限时间内被恰好到达，但这需要不连续的向量场，比如<a class="figref" href="../part2/ch8-feedback-motion-planning.html#w-ch8-vfields">图 8.5b</a> 的向内流。书中写道，大多数控制理论家对此很反感，因为执行这样的轨迹通常需要无穷大的能量；但在某些应用里，不连续向量场可能正是合适的表示（第 8 章）。没有反馈时这个问题就不那么要紧：第 14 章设计的状态轨迹本来就要在有限时间内到达目标，那里没有要求周围有一个保持连续或光滑的向量场。15.1.3 节的能控性基于「真正到达」目标——但它只要求<b>存在一条</b>轨迹，而不是给定向量场的一族轨迹。</p>
 
 <h4>时变向量场与 Brockett 条件</h4>
 <p>这些稳定性概念通常在时变设定 \(\dot x = f(x,t)\) 下引入；本书的规划问题大多是时不变的，所以只讲了时不变的向量场。但寻找镇定反馈计划时有一个奇特的现象：<b>Brockett 条件 Brockett's condition</b> 表明，对某些时不变系统，存在连续的<b>时变</b>反馈计划，却不存在连续的<b>时不变</b>反馈计划。这包括一类无漂移控制系统，比如简单车和单轮车。也就是说，要保持向量场的连续性，必须引入时间依赖，让向量场在接近 \(x_G\) 时随时间变化！若不在乎向量场的连续性，这个顾虑就消失了。</p>
@@ -228,7 +228,7 @@
 </ul></div>
 
 <h4>规划里的 Lyapunov 函数</h4>
-<p>Lyapunov 函数与规划中的导航函数、最优代价到目标函数关系密切。2.3 节和 8.2 节的最优离散规划里，代价到目标的值可以看作一个<b>离散 Lyapunov 函数</b>：执行算出来的动作，就在搜索图上得到一种离散向量场，每走一个最优动作，最优代价到目标就下降一点，直到在目标处变成 0。最优代价到目标函数和 Lyapunov 函数都保证轨迹不会困在局部极小里。Lyapunov 函数更一般，因为它不要求最优——它更像第 8 章的导航函数：8.2.2 节离散导航函数的要求与这里的正定条件非常相似；可以把图 8.3 的导航函数想成 \(\mathbb{R}^2\) 上某个 Lyapunov 函数的离散近似。一般而言，Lyapunov 函数表示到 \(x_G\) 的某种距离，虽然可能不是最优的，但它是建立在单调地向 \(x_G\) 前进之上的。因此它可以在第 14 章许多采样规划算法里充当<b>距离函数</b>：它尊重系统施加的微分约束，比忽略这些约束的欧氏度量更能指示怎样才能真正前进。书中特别指出，Lyapunov 函数应当在 14.4.3 节的 RDT 方法里特别有价值，因为 RDT 非常依赖 \(X\) 上的距离函数。</p>
+<p>Lyapunov 函数与规划中的导航函数、最优代价到目标函数关系密切。2.3 节和 8.2 节的最优离散规划里，代价到目标的值可以看作一个<b>离散 Lyapunov 函数</b>：执行算出来的动作，就在搜索图上得到一种离散向量场，每走一个最优动作，最优代价到目标就下降一点，直到在目标处变成 0。最优代价到目标函数和 Lyapunov 函数都保证轨迹不会困在局部极小里。Lyapunov 函数更一般，因为它不要求最优——它更像第 8 章的导航函数：8.2.2 节离散导航函数的要求与这里的正定条件非常相似；可以把<a class="figref" href="../part2/ch8-feedback-motion-planning.html#w-ch8-grid-navfn">图 8.3</a> 的导航函数想成 \(\mathbb{R}^2\) 上某个 Lyapunov 函数的离散近似。一般而言，Lyapunov 函数表示到 \(x_G\) 的某种距离，虽然可能不是最优的，但它是建立在单调地向 \(x_G\) 前进之上的。因此它可以在第 14 章许多采样规划算法里充当<b>距离函数</b>：它尊重系统施加的微分约束，比忽略这些约束的欧氏度量更能指示怎样才能真正前进。书中特别指出，Lyapunov 函数应当在 14.4.3 节的 RDT 方法里特别有价值，因为 RDT 非常依赖 \(X\) 上的距离函数。</p>
 
 <h3 id="s15-1-3">15.1.3 能控性 <span class="en">Controllability</span></h3>
 <p>现在给定第 13 章定义、第 14 章大量使用的系统 \(\dot x = f(x,u)\)，\(X\) 是光滑流形。系统可以看作以 \(u\) 为参数的一族向量场。讨论稳定性时，这个参数被反馈计划固定成 \(\dot x = f(x)\)；这里讨论的<b>能控性</b>，问的是一个状态能否通过某条动作轨迹 \(\tilde u\) 从另一个状态到达。（可以先回顾 14.2.1 节可达集的定义。）</p>
@@ -251,9 +251,9 @@
 
 <h4>STLC：能应付障碍的能控性</h4>
 <p>上面的能控性完全不关心轨迹在到达 \(x_G\) 之前在 \(X\) 里跑了多远。这对欠驱动系统、对在障碍间规划都特别要紧。于是有一个很自然的问题：有没有一种能控性天然适合障碍？它应该说明：没有微分约束时能互相到达的两个状态，在给定的 \(\dot x = f(x,u)\) 下也能互相到达。这可以用<b>限时可达集</b>来表达：记 \(R(x,\mathcal U,t)\) 为从 \(x\) 出发、在<b>不超过</b> \(t\) 的时间内能到达的所有状态。系统称为在 \(x_I\) 处<b>小时间局部能控 small-time locally controllable（STLC）</b>，如果存在 \(t>0\)，使对所有 \(t'\in(0,t]\) 有 \(x_I\in\mathrm{int}(R(x_I,\mathcal U,t'))\)（int 是 4.1.1 节定义的内部）。若在每个 \(x_I\in X\) 处都 STLC，就说整个系统 STLC。</p>
-<p>用这个定义回答上面的问题：既然 \(\mathrm{int}(R(x_I,\mathcal U,t'))\) 是开集，就存在某个小 \(\epsilon>0\) 使开球 \(B(x_I,\epsilon)\) 是它的真子集（图 15.2）。\(B(x_I,\epsilon)\) 边界上的任何点都能到达，也就是说即使有微分约束，也能朝<b>任何方向</b>走一步 \(\epsilon\)。不过有障碍时还得小心：从 \(x_I\) 到 \(B(x_I,\epsilon)\) 表面的轨迹不能跑得太远。</p>
+<p>用这个定义回答上面的问题：既然 \(\mathrm{int}(R(x_I,\mathcal U,t'))\) 是开集，就存在某个小 \(\epsilon>0\) 使开球 \(B(x_I,\epsilon)\) 是它的真子集（<a class="figref" href="#w-stlc-reach">图 15.2</a>）。\(B(x_I,\epsilon)\) 边界上的任何点都能到达，也就是说即使有微分约束，也能朝<b>任何方向</b>走一步 \(\epsilon\)。不过有障碍时还得小心：从 \(x_I\) 到 \(B(x_I,\epsilon)\) 表面的轨迹不能跑得太远。</p>
 
-<div class="widget wide" data-widget="stlc-reach"></div>
+<div class="widget wide" data-widget="stlc-reach" id="w-stlc-reach"></div>
 <div class="box intuition"><div class="box-title">试一试</div><ul>
   <li>「Reeds–Shepp 车」：把 t 一路调小，可达集越来越小，但 \(x_I\) 始终在里面；注意 y 方向（侧向）的厚度大约是 \(t^2\)——横向只能靠「扭」出来，15.4 节的 Lie 括号会解释这个 \(t^2\)。</li>
   <li>「Dubins 车」：只能前进，所有终点的 x 都大于 0：再小的 t，\(x_I\) 都在可达集的边界上——不是 STLC。</li>
@@ -284,7 +284,7 @@
 <p>HJB 方程是最优控制理论的核心结果，许多原理和设计技巧都由它而来；它本身只是动态规划原理在连续时间下的表述。完整推导各种形式超出本书范围，这里给出与规划最相关的时不变形式，以及一个非正式的推导。</p>
 
 <h4>离散情形</h4>
-<p>先在离散规划里描述这些概念。回忆 2.3 节：若 \(X\)、\(U\) 和阶段都是离散的，最优规划可以用值迭代或 Dijkstra 算法完成；平稳的最优代价到目标函数 \(G^*\) 可以当作编码了最优反馈计划的导航函数（8.2.2 节，图 8.3）。设 \(G^*\) 已按 Formulation 8.1（或 2.3）算好，状态转移方程记作</p>
+<p>先在离散规划里描述这些概念。回忆 2.3 节：若 \(X\)、\(U\) 和阶段都是离散的，最优规划可以用值迭代或 Dijkstra 算法完成；平稳的最优代价到目标函数 \(G^*\) 可以当作编码了最优反馈计划的导航函数（8.2.2 节，<a class="figref" href="../part2/ch8-feedback-motion-planning.html#w-ch8-grid-navfn">图 8.3</a>）。设 \(G^*\) 已按 Formulation 8.1（或 2.3）算好，状态转移方程记作</p>
 <div class="eq">$$x' = f_d(x,u). \tag{15.5}$$</div>
 <p>\(G^*\) 的动态规划递推是</p>
 <div class="eq">$$G^*(x) = \min_{u\in U(x)}\big\{\,l(x,u) + G^*(x')\,\big\}, \tag{15.6}$$</div>
@@ -432,24 +432,24 @@
 <p>一旦 \(q_I\)（或 \(q_G\)）固定，\(\mathcal C\) 就可以划分成<b>单元</b>，每个单元对应 \(q_G\)（或 \(q_I\)）的一组位置；在每个单元内，最优曲线由一个固定的、带参数的运动原语序列描述。例如 Dubins 车的一个单元可能对应「左转」「直行」「右转」。这些曲线非常适合在采样规划算法里当 LPM。这一节主要介绍结果；证明它们正确相当复杂，部分基于 15.2.3 节的 Pontryagin 最小值原理，还有 Filippov 存在性定理和 Boltyanskii 的最优性充分条件（后者也证明了动态规划的正确性）。</p>
 
 <h3 id="s15-3-1">15.3.1 Dubins 曲线 <span class="en">Dubins Curves</span></h3>
-<p>回忆 13.1.2 节简单车的 Dubins 版本，系统由 (13.15) 给出。这里假设车以恒定的前进速度 \(u_s = 1\) 行驶。另一个重要约束是最大转向角 \(\phi_{max}\)，它导致最小转弯半径 \(\rho_{min}\)。车行驶时，考虑拴在后轴中心的一支笔在 \(\mathcal W = \mathbb{R}^2\) 中画出的曲线的长度（这个位置就是图 13.1 中车体坐标系的原点）。任务是在任意 \(q_I\)、\(q_G\) 之间使这条曲线的长度最小。由于 \(\rho_{min}\)，这可以看作一个<b>曲率有界的最短路</b>问题；若 \(\rho_{min} = 0\)，就没有曲率约束，最短路就是 \(\mathbb{R}^2\) 中的直线。用 (8.39) 形式的代价泛函，要优化的准则是</p>
+<p>回忆 13.1.2 节简单车的 Dubins 版本，系统由 (13.15) 给出。这里假设车以恒定的前进速度 \(u_s = 1\) 行驶。另一个重要约束是最大转向角 \(\phi_{max}\)，它导致最小转弯半径 \(\rho_{min}\)。车行驶时，考虑拴在后轴中心的一支笔在 \(\mathcal W = \mathbb{R}^2\) 中画出的曲线的长度（这个位置就是<a class="figref" href="ch13-differential-models.html#w-simple-car">图 13.1</a> 中车体坐标系的原点）。任务是在任意 \(q_I\)、\(q_G\) 之间使这条曲线的长度最小。由于 \(\rho_{min}\)，这可以看作一个<b>曲率有界的最短路</b>问题；若 \(\rho_{min} = 0\)，就没有曲率约束，最短路就是 \(\mathbb{R}^2\) 中的直线。用 (8.39) 形式的代价泛函，要优化的准则是</p>
 <div class="eq">$$L(\tilde q,\tilde u) = \int_0^{t_F}\sqrt{\dot x(t)^2 + \dot y(t)^2}\;dt, \tag{15.42}$$</div>
 <p>\(t_F\) 是到达 \(q_G\) 的时刻，位形记作 \(q = (x,y,\theta)\)；若到不了 \(q_G\)，就令 \(L(\tilde q,\tilde u) = \infty\)。因为速度恒定，系统可以化简为</p>
 <div class="eq">$$\dot x = \cos\theta,\qquad \dot y = \sin\theta,\qquad \dot\theta = u, \tag{15.43}$$</div>
 <p>\(u\) 取自区间 \(U = [-\tan\phi_{max}, \tan\phi_{max}]\)。这意味着 (15.42) 化为优化到达 \(q_G\) 的时间 \(t_F\)，因为被积函数恒为 1。为简单起见设 \(\tan\phi_{max} = 1\)<a class="fn" id="fn-tan-ref" href="#fn-tan">[注 2]</a>；下面的结果对任何 \(\phi_{max}\in(0,\pi/2)\) 都成立。</p>
-<p>Dubins 证明了：任意两个位形之间，Dubins 车的最短路总可以表示成<b>不超过三个</b>运动原语的组合。每个运动原语在一段时间内施加常值动作；而且走最短路只需要 \(u\in\{-1,0,1\}\)。原语及其符号见图 15.3：</p>
+<p>Dubins 证明了：任意两个位形之间，Dubins 车的最短路总可以表示成<b>不超过三个</b>运动原语的组合。每个运动原语在一段时间内施加常值动作；而且走最短路只需要 \(u\in\{-1,0,1\}\)。原语及其符号见<a class="figref" href="#w-dubins">图 15.3</a>：</p>
 <div class="table-wrap" style="max-width:360px"><table class="data">
   <tr><th>符号</th><th>转向 \(u\)</th><th>含义</th></tr>
   <tr><td>S</td><td>0</td><td>直行</td></tr>
   <tr><td>L</td><td>1</td><td>尽可能向左转</td></tr>
   <tr><td>R</td><td>−1</td><td>尽可能向右转</td></tr>
 </table></div>
-<p class="small muted">图 15.3 的重排：构造 Dubins 车全部最优曲线的三种运动原语。</p>
+<p class="small muted"><a class="figref" href="#w-dubins">图 15.3</a> 的重排：构造 Dubins 车全部最优曲线的三种运动原语。</p>
 <p>用这些符号，每一类最短路都可以记作一个三符号的序列，对应施加原语的顺序，称为一个<b>词 word</b>。不需要两个相同的原语相邻，因为它们可以合并成一个。在这个规则下，长度为三的词有十种可能。Dubins 证明只有下面六种可能是最优的：</p>
 <div class="eq">$$\{LRL,\ RLR,\ LSL,\ LSR,\ RSL,\ RSR\}. \tag{15.44}$$</div>
 <p>任意两个位形之间的最短路总可以用其中一个词来刻画，这些叫 <b>Dubins 曲线</b>。更精确地说，还要指定每个原语的持续时间：对 L 或 R，用下标表示施加该原语时累积的总转角；对 S，下标表示走过的总距离。于是 Dubins 曲线可以更精确地刻画为</p>
 <div class="eq">$$\{L_\alpha R_\beta L_\gamma,\ R_\alpha L_\beta R_\gamma,\ L_\alpha S_d L_\gamma,\ L_\alpha S_d R_\gamma,\ R_\alpha S_d L_\gamma,\ R_\alpha S_d R_\gamma\}, \tag{15.45}$$</div>
-<p>其中 \(\alpha,\gamma\in[0,2\pi)\)，\(\beta\in(\pi,2\pi)\)，\(d\ge0\)。图 15.4 画了两种情形。注意 \(\beta\) 必须大于 \(\pi\)（若小于 \(\pi\)，别的词会更优）。</p>
+<p>其中 \(\alpha,\gamma\in[0,2\pi)\)，\(\beta\in(\pi,2\pi)\)，\(d\ge0\)。<a class="figref" href="#w-dubins">图 15.4</a> 画了两种情形。注意 \(\beta\) 必须大于 \(\pi\)（若小于 \(\pi\)，别的词会更优）。</p>
 <p>为了把性质相近的路径归成一组，发明一种压缩记号会很方便，到 15.3.2 节 Reeds–Shepp 曲线有 46 种、而不是 6 种时尤其有用。令 C 表示「曲线 curve」，代表 R 或 L。用 C，(15.44) 的六个词可以压缩成只有两个<b>基本词 base words</b>：</p>
 <div class="eq">$$\{CCC,\ CSC\}. \tag{15.46}$$</div>
 <p>在压缩形式里要记住：两个相邻的 C 必须填成不同的转向（不允许 RR、LL 作为子序列）。压缩形式的基本词可以更精确地写成</p>
@@ -460,22 +460,22 @@
   <li>(15.45) 的六个词里，哪一个给出 \(q_I\) 到 \(q_G\) 的最短路？</li>
   <li>这个词的下标 \(\alpha,\beta,\gamma,d\) 取什么值？</li>
 </ol>
-<p>要把 Dubins 曲线用作 LPM，这两个问题必须高效回答。一种简单的办法是把六个词都试一遍，选最短的；每个词的参数可以通过从 \(q_I\)、\(q_G\) 画最小半径圆来确定，如图 14.23。另一种办法是利用「在哪些区域上哪个词最优」的精确刻画。</p>
+<p>要把 Dubins 曲线用作 LPM，这两个问题必须高效回答。一种简单的办法是把六个词都试一遍，选最短的；每个词的参数可以通过从 \(q_I\)、\(q_G\) 画最小半径圆来确定，如<a class="figref" href="ch14-sampling-based-planning-under-differential-constraints.html#w-plan-transform">图 14.23</a>。另一种办法是利用「在哪些区域上哪个词最优」的精确刻画。</p>
 
-<div class="widget wide" data-widget="dubins"></div>
+<div class="widget wide" data-widget="dubins" id="w-dubins"></div>
 <div class="box intuition"><div class="box-title">试一试</div><ul>
   <li>把 \(q_G\) 拖得离 \(q_I\) 很近、朝向相反：CSC 的直线段消失，最短的变成 RLR 或 LRL，中间那段的转角 β 总是大于 180°（表格里会标出）。</li>
   <li>拖远：只剩 CSC 四个词可行，CCC 两行显示「无解」。</li>
   <li>调大 \(\rho_{min}\)：同样两个位形，最短路越来越绕；调到很小，曲线逼近 \(q_I\)、\(q_G\) 之间的直线加两个原地转向。</li>
 </ul></div>
 
-<p>设 \(q_G\) 固定在 \((0,0,0)\)。按 \(q_I\) 的可能位置，C-space 可以划分成同一个词最优的单元；单元及其边界在 Souères–Boissonnat 的文献里有精确给出。作为例子，图 15.5 给出了 \(\theta = \pi\) 的切片上的单元分解：上方 LSL，下方 RSR，中间一带左边、右边分别是 LSR 和 RSL（上下两半相反），以原点为圆心的圆内上半 RLR、下半 LRL。</p>
-<p>除了用作 LPM，最短路的代价本身也可以当作许多采样规划算法里有用的距离函数。它有时被叫作 <b>Dubins 度量 Dubins metric</b>——但它不是真正的度量，因为违反对称公理。它可以看作最优代价到目标 \(G^*\)。它本可以用 14.5 节的动态规划近似算出来，但多亏仔细的分析，精确值是已知的。Dubins 度量一个有趣的性质是它<b>不连续</b>（图 15.6）：比较用 R 原语走 \(\pi/2\) 的代价，和去附近一个「需要比 R 原语更小的转弯半径」的点的代价——所需动作不在 \(U\) 中，那个点只能用更长的原语序列到达。\(G^*\) 的不连续性源于 Dubins 车<b>不具备</b> 15.1.3 节的 STLC 性质；对 STLC 系统，\(G^*\) 是连续的。</p>
+<p>设 \(q_G\) 固定在 \((0,0,0)\)。按 \(q_I\) 的可能位置，C-space 可以划分成同一个词最优的单元；单元及其边界在 Souères–Boissonnat 的文献里有精确给出。作为例子，<a class="figref" href="#w-dubins-map">图 15.5</a> 给出了 \(\theta = \pi\) 的切片上的单元分解：上方 LSL，下方 RSR，中间一带左边、右边分别是 LSR 和 RSL（上下两半相反），以原点为圆心的圆内上半 RLR、下半 LRL。</p>
+<p>除了用作 LPM，最短路的代价本身也可以当作许多采样规划算法里有用的距离函数。它有时被叫作 <b>Dubins 度量 Dubins metric</b>——但它不是真正的度量，因为违反对称公理。它可以看作最优代价到目标 \(G^*\)。它本可以用 14.5 节的动态规划近似算出来，但多亏仔细的分析，精确值是已知的。Dubins 度量一个有趣的性质是它<b>不连续</b>（<a class="figref" href="#w-dubins-map">图 15.6</a>）：比较用 R 原语走 \(\pi/2\) 的代价，和去附近一个「需要比 R 原语更小的转弯半径」的点的代价——所需动作不在 \(U\) 中，那个点只能用更长的原语序列到达。\(G^*\) 的不连续性源于 Dubins 车<b>不具备</b> 15.1.3 节的 STLC 性质；对 STLC 系统，\(G^*\) 是连续的。</p>
 
-<div class="widget wide" data-widget="dubins-map"></div>
+<div class="widget wide" data-widget="dubins-map" id="w-dubins-map"></div>
 <div class="box intuition"><div class="box-title">试一试</div><ul>
-  <li>「最优词」+ θ = 180°：就是图 15.5（虚线是半径 2 的圆和 y = ±2 两条线）。点一下某个单元，画出从那里出发的最短 Dubins 曲线；然后慢慢拖 θ，单元整体变形。</li>
-  <li>「Dubins 度量」、θ = −90°：在 (1, −1) 附近悬停——那里只需 π/2，往左挪一点点就要 7.8 以上（参考代码第 8 项）。红点标出数值跳变的地方。打开「θ 任意」，跳变集中在起点的两个转弯圆上，像图 15.6。</li>
+  <li>「最优词」+ θ = 180°：就是<a class="figref" href="#w-dubins-map">图 15.5</a>（虚线是半径 2 的圆和 y = ±2 两条线）。点一下某个单元，画出从那里出发的最短 Dubins 曲线；然后慢慢拖 θ，单元整体变形。</li>
+  <li>「Dubins 度量」、θ = −90°：在 (1, −1) 附近悬停——那里只需 π/2，往左挪一点点就要 7.8 以上（参考代码第 8 项）。红点标出数值跳变的地方。打开「θ 任意」，跳变集中在起点的两个转弯圆上，像<a class="figref" href="#w-dubins-map">图 15.6</a>。</li>
   <li>切到「Reeds–Shepp 度量」：等值线是连续的，没有红点——STLC 系统的 \(G^*\) 连续。</li>
 </ul></div>
 
@@ -485,8 +485,8 @@
 <p>其中 \(u_1\in\{-1,1\}\)，\(u_2\in[-\tan\phi_{max},\tan\phi_{max}]\)。第一个动作变量 \(u_1\) 选择挡位：前进（\(u_1 = 1\)）或倒车（\(u_1 = -1\)）。同样为了简单设 \(u_2\in[-1,1]\)，这里的结果对任何 \(\phi_{max}\in(0,\pi/2)\) 都适用。</p>
 <p>Reeds 与 Shepp 证明了：描述 Reeds–Shepp 车的最短路，不超过 48 个不同的词就够了。15.3.1 节的基本词记号可以扩展来漂亮地表达这些最短路：引入新符号「|」，表示在这里<b>换挡</b>（前进换倒车，或倒车换前进）。Reeds 和 Shepp 证明了，他们的车的最短路总能用下列基本词之一表示：</p>
 <div class="eq">$$\{C|C|C,\ CC|C,\ C|CC,\ CSC,\ CC_\beta|C_\beta C,\ C|C_\beta C_\beta|C,\ C|C_{\pi/2}SC,\ CSC_{\pi/2}|C,\ C|C_{\pi/2}SC_{\pi/2}|C\}. \tag{15.49}$$</div>
-<p>执行最短路可能需要多达<b>五个</b>原语。有些词里出现下标 \(\pi/2\)，因为那段曲线必须恰好走 \(\pi/2\) 弧度；另一些里用 \(\beta\) 作下标，表示它必须等于另一个原语的参数。(15.49) 的形式类似 Dubins 车的 (15.46)；也可以写出参数范围，得到类似 (15.47) 的形式，结果见图 15.7：</p>
-<div class="table-wrap"><table class="data words">
+<p>执行最短路可能需要多达<b>五个</b>原语。有些词里出现下标 \(\pi/2\)，因为那段曲线必须恰好走 \(\pi/2\) 弧度；另一些里用 \(\beta\) 作下标，表示它必须等于另一个原语的参数。(15.49) 的形式类似 Dubins 车的 (15.46)；也可以写出参数范围，得到类似 (15.47) 的形式，结果见<a class="figref" href="#fig-15-7">图 15.7</a>：</p>
+<div class="table-wrap" id="fig-15-7"><table class="data words">
   <tr><th>基本词</th><th>α</th><th>β</th><th>γ</th><th>d</th></tr>
   <tr><td>\(C_\alpha|C_\beta|C_\gamma\)</td><td>[0, π]</td><td>[0, π]</td><td>[0, π]</td><td>–</td></tr>
   <tr><td>\(C_\alpha|C_\beta C_\gamma\)</td><td>[0, β]</td><td>[0, π/2]</td><td>[0, β]</td><td>–</td></tr>
@@ -498,17 +498,17 @@
   <tr><td>\(C_\alpha|C_{\pi/2}S_dC_\gamma\)</td><td>[0, π/2]</td><td>–</td><td>[0, π/2]</td><td>(0, ∞)</td></tr>
   <tr><td>\(C_\alpha S_dC_{\pi/2}|C_\gamma\)</td><td>[0, π/2]</td><td>–</td><td>[0, π/2]</td><td>(0, ∞)</td></tr>
 </table></div>
-<p class="small muted">图 15.7 的重排：Reeds–Shepp 最优曲线每个运动原语参数的区间。</p>
-<p>现在把基本词具体化到运动原语上。设想列一个类似 Dubins 车 (15.44) 的词表：现在有六个原语（图 15.8），仍用 S、L、R，再用上标 + 和 − 表示前进挡、倒车挡：</p>
+<p class="small muted"><a class="figref" href="#fig-15-7">图 15.7</a> 的重排：Reeds–Shepp 最优曲线每个运动原语参数的区间。</p>
+<p>现在把基本词具体化到运动原语上。设想列一个类似 Dubins 车 (15.44) 的词表：现在有六个原语（<a class="figref" href="#w-reeds-shepp">图 15.8</a>），仍用 S、L、R，再用上标 + 和 − 表示前进挡、倒车挡：</p>
 <div class="table-wrap" style="max-width:420px"><table class="data">
   <tr><th>符号</th><th>挡位 \(u_1\)</th><th>转向 \(u_2\)</th></tr>
   <tr><td>S⁺</td><td>1</td><td>0</td></tr><tr><td>S⁻</td><td>−1</td><td>0</td></tr>
   <tr><td>L⁺</td><td>1</td><td>1</td></tr><tr><td>L⁻</td><td>−1</td><td>1</td></tr>
   <tr><td>R⁺</td><td>1</td><td>−1</td></tr><tr><td>R⁻</td><td>−1</td><td>−1</td></tr>
 </table></div>
-<p class="small muted">图 15.8 的重排。书中脚注说明这与 Souères–Boissonnat 的记号在概念上不同：那里的 \(r^-\) 对应这里的 \(L^-\)。这里的 L 表示方向盘打在左转的位置，但车在倒车（于是车身顺时针转，\(\dot\theta = u_1u_2 = -1\)）。这样写有助于执行「相邻的转向不能是同一个字母」的规则。</p>
-<p>把 (15.49) 里用 C、S、「|」表示的基本词解压，就得到图 15.10 的 48 个词。每条最短路都是长度不超过五的词。词比 Dubins 车多得多：(15.49) 的每个基本词按运动原语展开成四个或八个词<a class="fn" id="fn-rs-ref" href="#fn-rs">[注 3]</a>；解压时仍遵守「相邻的 C 不能是同一个字母」的规则。48 个词里有两个——第一行的 \(L^-R^+L^-\) 和 \(R^-L^+R^-\)——被 Sussmann 和 Tang 证明可以去掉；剩下的 46 个词都确实会作为最短路出现，称为 <b>Reeds–Shepp 曲线</b>。</p>
-<div class="table-wrap"><table class="data words">
+<p class="small muted"><a class="figref" href="#w-reeds-shepp">图 15.8</a> 的重排。书中脚注说明这与 Souères–Boissonnat 的记号在概念上不同：那里的 \(r^-\) 对应这里的 \(L^-\)。这里的 L 表示方向盘打在左转的位置，但车在倒车（于是车身顺时针转，\(\dot\theta = u_1u_2 = -1\)）。这样写有助于执行「相邻的转向不能是同一个字母」的规则。</p>
+<p>把 (15.49) 里用 C、S、「|」表示的基本词解压，就得到<a class="figref" href="#fig-15-10">图 15.10</a> 的 48 个词。每条最短路都是长度不超过五的词。词比 Dubins 车多得多：(15.49) 的每个基本词按运动原语展开成四个或八个词<a class="fn" id="fn-rs-ref" href="#fn-rs">[注 3]</a>；解压时仍遵守「相邻的 C 不能是同一个字母」的规则。48 个词里有两个——第一行的 \(L^-R^+L^-\) 和 \(R^-L^+R^-\)——被 Sussmann 和 Tang 证明可以去掉；剩下的 46 个词都确实会作为最短路出现，称为 <b>Reeds–Shepp 曲线</b>。</p>
+<div class="table-wrap" id="fig-15-10"><table class="data words">
   <tr><th>基本词</th><th>运动原语序列</th></tr>
   <tr><td>C|C|C</td><td>(L⁺R⁻L⁺)(L⁻R⁺L⁻)(R⁺L⁻R⁺)(R⁻L⁺R⁻)</td></tr>
   <tr><td>CC|C</td><td>(L⁺R⁺L⁻)(L⁻R⁻L⁺)(R⁺L⁺R⁻)(R⁻L⁻R⁺)</td></tr>
@@ -520,9 +520,9 @@
   <tr><td>CSC<sub>π/2</sub>|C</td><td>(L⁺S⁺L⁺<sub>π/2</sub>R⁻)(L⁻S⁻L⁻<sub>π/2</sub>R⁺)(R⁺S⁺R⁺<sub>π/2</sub>L⁻)(R⁻S⁻R⁻<sub>π/2</sub>L⁺)<br>(R⁺S⁺L⁺<sub>π/2</sub>R⁻)(R⁻S⁻L⁻<sub>π/2</sub>R⁺)(L⁺S⁺R⁺<sub>π/2</sub>L⁻)(L⁻S⁻R⁻<sub>π/2</sub>L⁺)</td></tr>
   <tr><td>C|C<sub>π/2</sub>SC<sub>π/2</sub>|C</td><td>(L⁺R⁻<sub>π/2</sub>S⁻L⁻<sub>π/2</sub>R⁺)(L⁻R⁺<sub>π/2</sub>S⁺L⁺<sub>π/2</sub>R⁻)<br>(R⁺L⁻<sub>π/2</sub>S⁻R⁻<sub>π/2</sub>L⁺)(R⁻L⁺<sub>π/2</sub>S⁺R⁺<sub>π/2</sub>L⁻)</td></tr>
 </table></div>
-<p class="small muted">图 15.10 的重排：Reeds 和 Shepp 的 48 条曲线。</p>
+<p class="small muted"><a class="figref" href="#fig-15-10">图 15.10</a> 的重排：Reeds 和 Shepp 的 48 条曲线。</p>
 
-<div class="widget wide" data-widget="reeds-shepp"></div>
+<div class="widget wide" data-widget="reeds-shepp" id="w-reeds-shepp"></div>
 <div class="box intuition"><div class="box-title">试一试</div><ul>
   <li>点「平行泊车」：目标在正左侧，最短路是 R⁺L⁻R⁻L⁺ 一类的四段（C|C<sub>β</sub>C<sub>β</sub>|C），两次换挡；同样两个位形，Dubins 车要绕一大圈（参考代码第 9 项：从 (0,0,0) 到 (0,1,0) 是 2.636 对 7.283）。</li>
   <li>点「原地掉头」：Reeds–Shepp 车要前后挪几次。在表格里点其它候选，虚线是最短的那条——同一对位形常有好几个可行的词，长度差别很大。</li>
@@ -532,11 +532,11 @@
 <p>要用作 LPM，又出现了确定给定 \(q_I\)、\(q_G\) 对应哪个词、什么参数的问题。对 Dubins 曲线这不难，但现在有 46 种可能，「每个词都试一遍再选最短」的朴素做法可能太费时（本页的实现正是这样做的，对一次查询来说足够快）。每个词适用的单元在 \(\mathcal C\) 中的精确边界由 Souères–Boissonnat 给出，可惜边界非常复杂，点定位算法很难实现。剪枝的一个简单办法是利用 \(\theta\) 的有效区间：对某些 \(\theta\) 值，某些压缩词不可能是最短路；Souères–Boissonnat 给了一张方便的表，列出在 \(\theta\) 的哪些区间上哪些词变得「活跃」。同样，最短路的长度可以在采样规划里充当距离函数；由此得到的 <b>Reeds–Shepp 度量</b>是<b>连续的</b>，因为 Reeds–Shepp 车是 STLC，这将在 15.4 节确立。</p>
 
 <h3 id="s15-3-3">15.3.3 Balkcom–Mason 曲线</h3>
-<p>近年来又确定了两族最优曲线。回忆 13.1.2 节的差速驱动系统，它出现在许多移动机器人系统里。在很多方面，差速驱动像是简单车的一个特例：(13.17) 给出的系统可以变得和 (15.48) 的 Reeds–Shepp 车系统一模一样，例如令 \(r = 1\)、\(L = 1\)，再设 \(u_\omega = u_1\)、\(u_\psi = u_1u_2\)。考虑用 (15.42) 衡量拴在差速驱动轴中心的一点走过的距离：对任意 \(q_I\)、\(q_G\) 最小化它是平凡的（13.1.2 节图 13.4）——中心点可以在 \(\mathcal W = \mathbb{R}^2\) 里走直线。若 \(\rho_{min} = 0\)（即 \(\phi_{max} = \pi/2\)），Reeds–Shepp 车也能这样。于是多年来人们以为差速驱动没有什么有趣的曲线。</p>
+<p>近年来又确定了两族最优曲线。回忆 13.1.2 节的差速驱动系统，它出现在许多移动机器人系统里。在很多方面，差速驱动像是简单车的一个特例：(13.17) 给出的系统可以变得和 (15.48) 的 Reeds–Shepp 车系统一模一样，例如令 \(r = 1\)、\(L = 1\)，再设 \(u_\omega = u_1\)、\(u_\psi = u_1u_2\)。考虑用 (15.42) 衡量拴在差速驱动轴中心的一点走过的距离：对任意 \(q_I\)、\(q_G\) 最小化它是平凡的（13.1.2 节<a class="figref" href="ch13-differential-models.html#w-diff-drive">图 13.4</a>）——中心点可以在 \(\mathcal W = \mathbb{R}^2\) 里走直线。若 \(\rho_{min} = 0\)（即 \(\phi_{max} = \pi/2\)），Reeds–Shepp 车也能这样。于是多年来人们以为差速驱动没有什么有趣的曲线。</p>
 <p>问题在于，用轴中心走过的距离来衡量时，<b>纯旋转不花代价</b>：两轮以相同速度、相反角速度转动时就是这样，中心不动，但所花的时间、能量和轮子的转动都被忽略了。把其中一项或几项纳入代价泛函，就得到一个有挑战性的优化问题。Balkcom 和 Mason 限制了差速驱动的速度，并最小化从 \(q_I\) 到 \(q_G\) 的总时间。用 (13.16)，动作集定义为 \(U = [-1,1]\times[-1,1]\)，每个轮子的最大转速为 1（也可以用别的上界，不失一般性）。要优化的准则是</p>
 <div class="eq">$$L(\tilde q,\tilde u) = \int_0^{t_F}\Big(\sqrt{\dot x(t)^2 + \dot y(t)^2} + |\dot\theta(t)|\Big)\,dt, \tag{15.50}$$</div>
 <p>它把 \(\theta\) 考虑进去了，而 (15.42) 忽略了它。这个准则再次等价于最小化到达 \(q_G\) 的时间<a class="fn" id="fn-bmu-ref" href="#fn-bmu">[补充]</a>。所得模型称为 <b>Balkcom–Mason 驱动</b>。另一种准则是轮子转动的总量，它导出另一族最优曲线。</p>
-<p>Balkcom–Mason 证明：表示差速驱动的时间最优路径只需要四种运动原语（图 15.11），每种原语对应在一段时间内把每个动作变量固定在它的极限值：</p>
+<p>Balkcom–Mason 证明：表示差速驱动的时间最优路径只需要四种运动原语（<a class="figref" href="#w-balkcom-mason">图 15.11</a>），每种原语对应在一段时间内把每个动作变量固定在它的极限值：</p>
 <div class="table-wrap" style="max-width:420px"><table class="data">
   <tr><th>符号</th><th>左轮 \(u_l\)</th><th>右轮 \(u_r\)</th><th>运动</th></tr>
   <tr><td class="sym">⇑</td><td>1</td><td>1</td><td>前进</td></tr>
@@ -544,18 +544,22 @@
   <tr><td class="sym">↶</td><td>−1</td><td>1</td><td>原地逆时针转</td></tr>
   <tr><td class="sym">↷</td><td>1</td><td>−1</td><td>原地顺时针转</td></tr>
 </table></div>
-<p>用这些符号可以写出描述最优路径的词。已经证明词长不超过五，所以任何最短路都可以表示成不超过五段的分段常值动作轨迹，每段对应图 15.11 的一个原语。对 Balkcom–Mason 驱动，基本词和原语的精确描述用同一套符号比较方便：对每个基本词施加对称变换，得到一族（八个）精确描述原语序列的词。下面九个基本词描述了最短路：</p>
+<p>用这些符号可以写出描述最优路径的词。已经证明词长不超过五，所以任何最短路都可以表示成不超过五段的分段常值动作轨迹，每段对应<a class="figref" href="#w-balkcom-mason">图 15.11</a> 的一个原语。对 Balkcom–Mason 驱动，基本词和原语的精确描述用同一套符号比较方便：对每个基本词施加对称变换，得到一族（八个）精确描述原语序列的词。下面九个基本词描述了最短路：</p>
 <div class="eq">$$\{\,↷,\ ⇓,\ ⇓↷,\ ↷⇓↷,\ ⇑↶_\pi⇓,\ ↶⇓↷,\ ⇓↷⇑,\ ↶⇓↷⇑,\ ⇑↶⇓↷⇑\,\}. \tag{15.51}$$</div>
-<p class="small">（第 7 个词按图 15.13 改正，原书印作 ⇓↷↷<a class="fn" id="fn-bm-ref" href="#fn-bm">[注 4]</a>。）这类似于压缩形式 (15.46)、(15.49)。图 15.12 画出了九个基本词对应的运动，其中最后两个只对小运动有效。图 15.13 给出对 (15.51) 的基本词施加对称变换得到的 40 种不同的 <b>Balkcom–Mason 曲线</b>：图中有 72 个格子，但很多是相同的。变换 \(T_1\) 表示把 ⇑ 与 ⇓ 的方向翻转；\(T_2\) 把运动原语的顺序倒过来；\(T_3\) 把 ↶ 与 ↷ 的方向翻转。这些变换可交换，有七种非平凡的组合方式，每一种是图 15.13 中的一列。</p>
+<p class="small">（第 7 个词按<a class="figref" href="#w-balkcom-mason">图 15.13</a> 改正，原书印作 ⇓↷↷<a class="fn" id="fn-bm-ref" href="#fn-bm">[注 4]</a>。）这类似于压缩形式 (15.46)、(15.49)。<a class="figref" href="#w-balkcom-mason">图 15.12</a> 画出了九个基本词对应的运动，其中最后两个只对小运动有效。<a class="figref" href="#w-balkcom-mason">图 15.13</a> 给出对 (15.51) 的基本词施加对称变换得到的 40 种不同的 <b>Balkcom–Mason 曲线</b>：图中有 72 个格子，但很多是相同的。变换 \(T_1\) 表示把 ⇑ 与 ⇓ 的方向翻转；\(T_2\) 把运动原语的顺序倒过来；\(T_3\) 把 ↶ 与 ↷ 的方向翻转。这些变换可交换，有七种非平凡的组合方式，每一种是<a class="figref" href="#w-balkcom-mason">图 15.13</a> 中的一列。</p>
 
-<div class="widget wide" data-widget="balkcom-mason"></div>
+<div class="widget wide" data-widget="balkcom-mason" id="w-balkcom-mason"></div>
 <div class="box intuition"><div class="box-title">试一试</div><ul>
   <li>看「这一行不同的词数」：A、B 行只有 2 种，C、H 行有 8 种，其余 4 种；全表去重后正好 40 种（参考代码第 10 项）。</li>
   <li>在同一行里依次点 Base、T₁、T₂、T₃：T₃ 让整条路径关于机器人的前进方向镜像，T₁ 把前进换成后退，T₂ 把路径倒着走。</li>
   <li>打开「G 行改用 (15.51) 原样印的 ⇓↷↷」：两个顺时针原地转连在一起，本该合并成一段——说明印错了。</li>
 </ul></div>
 
-<p>要构造 LPM 或距离函数，同样会遇到 Reeds–Shepp 车和 Dubins 车那样的问题。与其把 40 个词都试一遍，不如定义一些简单的测试，判断某个词在哪个单元上活跃。图 15.14 给出了 \(q_I = (x,y,\pi/4)\)、\(q_G = (0,0,0)\) 的一个切片上精确的单元分解，以及所得的最优代价到目标（可以叫 <b>Balkcom–Mason 度量</b>）的等值线。</p>
+<p>要构造 LPM 或距离函数，同样会遇到 Reeds–Shepp 车和 Dubins 车那样的问题。与其把 40 个词都试一遍，不如定义一些简单的测试，判断某个词在哪个单元上活跃。<a class="figref" href="#fig-15-14">图 15.14</a> 给出了 \(q_I = (x,y,\pi/4)\)、\(q_G = (0,0,0)\) 的一个切片上精确的单元分解，以及所得的最优代价到目标（可以叫 <b>Balkcom–Mason 度量</b>）的等值线。</p>
+<!-- bookfig 15.14 -->
+<figure class="bookfig" id="fig-15-14"><div class="bf-photo"><p>原书这张图是 x、y ∈ [−2, 2] 上的一张平面图：取 θ = π/4 这一层，画出最优代价到达 G* 的一圈圈等值线，并用几条粗线把平面分成若干单元，每个单元里标着在那里最优的 Balkcom–Mason 词（由 ⇑、⇓、↶、↷ 组成）。右上方一块单元涂成灰色。几条带箭头的粗线是从几个代表点出发的最优路径。这张图的数据来自 [8] 的精确单元分解，我们没有现成的 Balkcom–Mason 求解器能算出来，所以没有重画。</p><a href="https://lavalle.pl/planning/ch15.pdf#page=16" target="_blank" rel="noopener">在原书 PDF 里看这张图（ch15.pdf 第 16 页）↗</a></div><figcaption><b>图 15.14</b>（原书线图，未重绘）：对 q<sub>I</sub> = (x, y, π/4)、q<sub>G</sub> = (0, 0, 0) 取的最优曲线切片 [8]，图中画出最优代价到达 G* 的等值线。坐标对应 (13.16) 中 r = L = 1 的差速驱动机器人。</figcaption></figure>
+<!-- /bookfig 15.14 -->
+
 </section>
 
 <!-- ============================================================ 15.4 -->
@@ -572,7 +576,11 @@
 <p>控制仿射系统出现在许多机械系统里。C-space 上的速度约束往往是 Pfaffian 形式 (13.5)；13.1.1 节说明了在这种约束下可以推出位形转移方程 (13.6)，在 \(q\) 固定时它是线性的——这正是 \(X = \mathcal C\) 时的无漂移形式 (15.53)。13.1.2 节的大部分模型都能写成这种形式。位形上的 Pfaffian 约束常叫<b>运动学约束 kinematic constraints</b>，因为它来自接触物体的运动学，比如轮子滚动。更一般的、相空间 \(X\) 上的 (15.52) 来自<b>动力学约束 dynamic constraints</b>，它们由力学表述里的 Euler–Lagrange 方程 (13.118) 或 Hamilton 方程 (13.198) 得到；这些约束体现守恒律，漂移项通常来自动量。</p>
 <p><b>例 15.5（差速驱动和车的简化模型）</b>：13.1.2 节的简单车和差速驱动模型都可以在化简之后写成 (15.53) 的形式。简化模型 (15.48) 通过对 \(U\) 加不同的限制，可以方便地表示两者。(15.48) 的第三个方程可以化为 \(\dot\theta = u_2\) 而不影响能达到的速度集合。为了符合 (15.53)，方程可以写成线性代数形式</p>
 <div class="eq">$$\begin{pmatrix}\dot x\\ \dot y\\ \dot\theta\end{pmatrix} = \begin{pmatrix}\cos\theta\\ \sin\theta\\ 0\end{pmatrix}u_1 + \begin{pmatrix}0\\0\\1\end{pmatrix}u_2. \tag{15.54}$$</div>
-<p>这清楚地表明有两个系统向量场，通过选择标量 \(u_1\)、\(u_2\) 来组合：一个向量场只允许纯平移，另一个只允许纯旋转。对 \(U\) 不加限制，这个系统就像差速驱动（简单车不能纯旋转）。用 (15.54) 模拟简单车需要限制 \(U\)（例如像 15.3.2 节那样要求 \(u_1\) 为 1 或 −1）。这等价于图 13.5、(13.18) 的单轮车。注意 (15.54) 可以等价地写成</p>
+<p>这清楚地表明有两个系统向量场，通过选择标量 \(u_1\)、\(u_2\) 来组合：一个向量场只允许纯平移，另一个只允许纯旋转。对 \(U\) 不加限制，这个系统就像差速驱动（简单车不能纯旋转）。用 (15.54) 模拟简单车需要限制 \(U\)（例如像 15.3.2 节那样要求 \(u_1\) 为 1 或 −1）。这等价于<a class="figref" href="#fig-13-5">图 13.5</a>、(13.18) 的单轮车。注意 (15.54) 可以等价地写成</p>
+<!-- bookfig 13.5 -->
+<figure class="bookfig" id="fig-13-5" style="max-width:345px"><svg viewBox="0 0 300 230" role="img" aria-label="俯视的独轮车：动作 u_ω 改变轮子的朝向 θ" xmlns="http://www.w3.org/2000/svg"><line class="bf-ln" x1="120" y1="140" x2="270.2" y2="140"/><polygon class="bf-head" points="275,140 268.1,144 268.1,136"/><text class="bf-t bf-it" x="285" y="144" text-anchor="middle" dominant-baseline="middle">x</text><line class="bf-ln" x1="120" y1="140" x2="120" y2="18.8"/><polygon class="bf-head" points="120,14 124,20.9 116,20.9"/><text class="bf-t bf-it" x="132" y="16" text-anchor="middle" dominant-baseline="middle">y</text><polyline class="bf-ln bf-blue" points="157.5,75 82.5,205"style="stroke-width:8;stroke-linecap:butt"/><line class="bf-dash" x1="157.5" y1="75" x2="174" y2="46.5"/><path class="bf-ln" d="M162.0,140.0 A42,42 0 0 0 141.0,103.6"/><polygon class="bf-head" points="141,103.6 148,104 144.2,109.9"/><text class="bf-t bf-it" x="168.5" y="116" text-anchor="middle" dominant-baseline="middle">θ</text><line class="bf-thin" x1="120" y1="140" x2="98.3" y2="127.5"/><line class="bf-thin" x1="157.5" y1="75" x2="135.8" y2="62.5"/><line class="bf-ln" x1="104.8" y1="126.4" x2="138.1" y2="68.7"/><polygon class="bf-head" points="140.2,65 140.2,72 134.1,68.5"/><polygon class="bf-head" points="102.7,130 102.7,123 108.7,126.5"/><text class="bf-t bf-it" x="113.6" y="97" text-anchor="middle" dominant-baseline="middle">r</text></svg><figcaption><b>图 13.5</b>（据原书重绘）：从上往下看独轮车：动作 u<sub>ω</sub> 改变轮子的朝向 θ，r 是轮半径。<span class="bf-note">（第 13 章的图，放在这里方便对照）</span></figcaption></figure>
+<!-- /bookfig 13.5 -->
+
 <div class="eq">$$\begin{pmatrix}\dot x\\ \dot y\\ \dot\theta\end{pmatrix} = \begin{pmatrix}\cos\theta & 0\\ \sin\theta & 0\\ 0 & 1\end{pmatrix}\begin{pmatrix}u_1\\u_2\end{pmatrix}, \tag{15.55}$$</div>
 <p>即把向量场排成一个矩阵。一般地，向量场可以排成 \(n\times m\) 矩阵</p>
 <div class="eq">$$H(x) = \big[\,h_1(x)\ \ h_2(x)\ \cdots\ h_m(x)\,\big]. \tag{15.56}$$</div>
@@ -615,7 +623,7 @@
 <div class="eq">$$\triangle = \mathrm{span}\{h_1,h_2,\ldots,h_m\}. \tag{15.66}$$</div>
 <p>而且对常值动作 \(u\in\mathbb{R}^m\)，它<b>确实</b>是向量空间。对每个固定的 \(x\in X\)，得到的就是前面定义的向量空间 \(\triangle(x)\)。向量场 \(f\) 称为<b>属于</b>分布 \(\triangle\)，如果它能写成 (15.65) 的形式。若对所有 \(x\in X\)，\(\triangle(x)\) 的维数都是 \(m\)，\(\triangle\) 称为<b>非奇异分布 nonsingular distribution</b>（或正则分布）；否则称为<b>奇异分布 singular distribution</b>，\(\triangle(x)\) 的维数小于 \(m\) 的点称为<b>奇异点 singular points</b>。若 \(\triangle(x)\) 的维数在整个 \(X\) 上是常数 \(c\)，就称 \(c\) 为分布的维数，记作 \(\dim(\triangle)\)。若向量场光滑、且限制 \(\pi\) 光滑，就得到<b>光滑分布</b>，它是原分布的子集。</p>
 
-<svg class="fig" viewBox="0 0 420 210" role="img" aria-label="图 15.15 的示意：分布是切丛的一个切片" style="max-width:420px">
+<svg id="fig-15-15" class="fig" viewBox="0 0 420 210" role="img" aria-label="图 15.15 的示意：分布是切丛的一个切片" style="max-width:420px">
   <rect x="40" y="10" width="330" height="170" fill="var(--surface)" stroke="var(--border-strong)"/>
   <path d="M40 70 Q205 40 370 70 L370 125 Q205 95 40 125 Z" fill="color-mix(in srgb, var(--accent) 22%, transparent)" stroke="var(--accent)"/>
   <line x1="250" y1="10" x2="250" y2="180" stroke="var(--text-2)" stroke-width="1.2"/>
@@ -627,9 +635,9 @@
   <text x="205" y="200" font-size="12.5" text-anchor="middle" fill="var(--muted)">X（底空间）</text>
   <circle cx="250" cy="180" r="3.5" fill="var(--text)"/><text x="250" y="196" font-size="12" text-anchor="middle" fill="var(--text)">x</text>
 </svg>
-<p class="small muted" style="text-align:center">图 15.15 的示意：分布 △ 可以想象成切丛 T(X) 的一个切片，在每个 x 处限制切空间。</p>
+<p class="small muted" style="text-align:center"><a class="figref" href="#fig-15-15">图 15.15</a> 的示意：分布 △ 可以想象成切丛 T(X) 的一个切片，在每个 x 处限制切空间。</p>
 
-<p>如图 15.15 所示，分布可以用光滑流形的<b>切丛 tangent bundle</b> 很好地解释。切丛在 (8.9) 里对 \(X = \mathbb{R}^n\) 定义过，可以推广到任何光滑流形 \(X\)：</p>
+<p>如<a class="figref" href="#fig-15-15">图 15.15</a> 所示，分布可以用光滑流形的<b>切丛 tangent bundle</b> 很好地解释。切丛在 (8.9) 里对 \(X = \mathbb{R}^n\) 定义过，可以推广到任何光滑流形 \(X\)：</p>
 <div class="eq">$$T(X) = \bigcup_{x\in X} T_x(X). \tag{15.67}$$</div>
 <p>切丛是 \(2n\) 维流形，\(n\) 是 \(X\) 的维数。\(x = (q,\dot q)\) 的相空间其实就是 \(T(\mathcal C)\)。在当前设定下，\(T(X)\) 的每个元素给出一个状态和一个速度 \((x,\dot x)\)。对无漂移控制仿射系统，哪些组合是可能的？每个 \(\triangle(x)\) 表示固定 \(x\) 时 \(\dot x\) 的可能取值集合。点 \(x\) 有时叫<b>底 base</b>，\(\triangle(x)\) 叫 \(T(X)\) 中 \(x\) 上方的<b>纤维 fiber</b>。分布 \(\triangle\) 只是对每个 \(x\in X\) 指定 \(T_x(X)\) 的一个子集。向量场 \(f\) 要属于 \(\triangle\)，必须对所有 \(x\in X\) 满足 \(f(x)\in\triangle(x)\)——这只是限制在 \(T(X)\) 的一个子集上。若 \(m = n\) 且系统向量场独立，那么任何向量场都是允许的，\(\triangle\) 包含能由 \(T(X)\) 中向量构造的任何向量场。</p>
 <p><b>例 15.7（差速驱动的分布）</b>：(15.54) 的系统给出一个二维分布：</p>
@@ -652,10 +660,10 @@
 <h4>Lie 括号 Lie brackets</h4>
 <p>判断系统是否非完整的关键，是构造<b>组合两个动作变量效果</b>的运动，它们可能产生从系统分布看似乎不可能的方向上的运动。为了引出下面的想法，考虑 (15.54) 的差速驱动模型，在区间 \([0,4\Delta t]\) 上施加如下分段常值的动作轨迹：</p>
 <div class="eq">$$u(t) = \begin{cases}(1,0) & t\in[0,\Delta t)\\ (0,1) & t\in[\Delta t,2\Delta t)\\ (-1,0) & t\in[2\Delta t,3\Delta t)\\ (0,-1) & t\in[3\Delta t,4\Delta t].\end{cases} \tag{15.71}$$</div>
-<p>这是四个运动原语的序列：1) 向前平移；2) 正向旋转；3) 向后平移；4) 反向旋转。从 \(q_I = (0,0,0)\) 依次施加这四个原语的结果见图 15.16。书中说在家里用一根轴和两个轮子（比如 Tinkertoys 积木）试一试很有趣：差速驱动<b>横着</b>移动了！（脚注：它也稍微向前移动了一点，这可以通过延长第三个原语的时间、或取 \(\Delta\to0\) 的极限来消除。）从状态转移方程 (15.54) 看，这样的运动似乎不可能。这是非线性系统的一个美妙性质：状态可能「扭」着到达看似不可能的方向。一个更熟悉的例子是平行泊车：众所周知车不能直接横移，但可以做一些扭动把它横着挪进窄车位；平行泊车时做的动作就类似于 (15.71) 的原语。</p>
+<p>这是四个运动原语的序列：1) 向前平移；2) 正向旋转；3) 向后平移；4) 反向旋转。从 \(q_I = (0,0,0)\) 依次施加这四个原语的结果见<a class="figref" href="#w-commutator">图 15.16</a>。书中说在家里用一根轴和两个轮子（比如 Tinkertoys 积木）试一试很有趣：差速驱动<b>横着</b>移动了！（脚注：它也稍微向前移动了一点，这可以通过延长第三个原语的时间、或取 \(\Delta\to0\) 的极限来消除。）从状态转移方程 (15.54) 看，这样的运动似乎不可能。这是非线性系统的一个美妙性质：状态可能「扭」着到达看似不可能的方向。一个更熟悉的例子是平行泊车：众所周知车不能直接横移，但可以做一些扭动把它横着挪进窄车位；平行泊车时做的动作就类似于 (15.71) 的原语。</p>
 <p>在代数上，(15.71) 的运动像是在检查<b>可交换性</b>。回忆 4.2.1 节：若对任意 \(a,b\in G\) 有 \(ab = ba\)，群 \(G\) 称为可交换的（Abel 的）。<b>换位子 commutator</b> 是形如 \(aba^{-1}b^{-1}\) 的群元素。若群可交换，则对任意 \(a,b\in G\) 有 \(aba^{-1}b^{-1} = e\)（单位元）；若换位子产生了非单位元，群就不可交换。类似地，若 (15.71) 产生的轨迹不构成回路（不回到起点），这些运动原语就不可交换。因此 (15.71) 那样的运动原语序列称为<b>换位运动 commutator motion</b>。可以证明，如果换位运动产生不出系统分布不允许的速度，系统就是完全可积的；也就是说，若被困在某个曲面上，用换位运动是不可能离开这个曲面的。</p>
 
-<div class="widget wide" data-widget="commutator"></div>
+<div class="widget wide" data-widget="commutator" id="w-commutator"></div>
 <div class="box intuition"><div class="box-title">试一试</div><ul>
   <li>「差速驱动」：点「播放」，看四段动作后机器人横向挪了一小段（红箭头），紫箭头是预测的 \(\Delta t^2[f,g]\)。把 Δt 从 1 拖到 0.05，最后一栏 |误差|/Δt² 趋于 0（参考代码第 12 项：Δt = 0.1 时净位移 (0.000500, −0.009983, 0)）。</li>
   <li>打开「换个顺序」：侧移方向反过来——\([g,f] = -[f,g]\)。</li>
@@ -664,7 +672,7 @@
 
 <p>现在把差速驱动推广到任何有两个动作变量的无漂移控制仿射系统：</p>
 <div class="eq">$$\dot x = f(x)u_1 + g(x)u_2. \tag{15.72}$$</div>
-<p>按 (15.53) 的记号这两个向量场应写成 \(h_1\)、\(h_2\)，这里改用 \(f\)、\(g\)，是为了在后面的解释里能用下标表示向量场的分量。设把换位运动 (15.71) 施加到 (15.72) 上，如图 15.17。确定所得运动需要一些一般性的计算，而不是差速驱动那样简单的几何论证。如果能得到 \(\Delta t\to0\) 极限下速度的表达式会很方便，这可以用 Taylor 级数论证得到；由于动作历史是分段常值的，论证会简化一些。</p>
+<p>按 (15.53) 的记号这两个向量场应写成 \(h_1\)、\(h_2\)，这里改用 \(f\)、\(g\)，是为了在后面的解释里能用下标表示向量场的分量。设把换位运动 (15.71) 施加到 (15.72) 上，如<a class="figref" href="#w-commutator">图 15.17</a>。确定所得运动需要一些一般性的计算，而不是差速驱动那样简单的几何论证。如果能得到 \(\Delta t\to0\) 极限下速度的表达式会很方便，这可以用 Taylor 级数论证得到；由于动作历史是分段常值的，论证会简化一些。</p>
 <p>下面的推导需要施加常值动作时 \(\ddot x\) 的表达式。对每个动作，得到形如 \(\dot x = h(x)\) 的向量场。求导得</p>
 <div class="eq">$$\ddot x = \frac{dh}{dt} = \frac{\partial h}{\partial x}\frac{dx}{dt} = \frac{\partial h}{\partial x}\dot x = \frac{\partial h}{\partial x}h(x). \tag{15.73}$$</div>
 <p>这由链式法则得到，因为 \(h\) 是 \(x\) 的函数，而 \(x\) 又是 \(t\) 的函数。导数 \(\partial h/\partial x\) 其实是一个 \(n\times n\) 的 Jacobi 矩阵，乘以向量 \(\dot x\)。为了进一步说明 (15.73)，每个分量可以写成</p>
@@ -686,7 +694,7 @@
 <p>Lie 括号在许多学科里都是重要的运算，与物理和数学里出现的 Poisson 括号、Jacobi 括号相关。</p>
 <p><b>例 15.9（差速驱动的 Lie 括号）</b>：Lie 括号应当表明差速驱动可以横向运动。取 (15.54) 的两个向量场的 Lie 括号。令 \(f = [\cos\theta\ \sin\theta\ 0]^T\)、\(g = [0\ 0\ 1]^T\)。按 (15.81)：</p>
 <div class="eq">$$\begin{aligned}[f,g]_1 &= f_1\frac{\partial g_1}{\partial x} - g_1\frac{\partial f_1}{\partial x} + f_2\frac{\partial g_1}{\partial y} - g_2\frac{\partial f_1}{\partial y} + f_3\frac{\partial g_1}{\partial\theta} - g_3\frac{\partial f_1}{\partial\theta} = \sin\theta\\ [f,g]_2 &= f_1\frac{\partial g_2}{\partial x} - g_1\frac{\partial f_2}{\partial x} + f_2\frac{\partial g_2}{\partial y} - g_2\frac{\partial f_2}{\partial y} + f_3\frac{\partial g_2}{\partial\theta} - g_3\frac{\partial f_2}{\partial\theta} = -\cos\theta\\ [f,g]_3 &= f_1\frac{\partial g_3}{\partial x} - g_1\frac{\partial f_3}{\partial x} + f_2\frac{\partial g_3}{\partial y} - g_2\frac{\partial f_3}{\partial y} + f_3\frac{\partial g_3}{\partial\theta} - g_3\frac{\partial f_3}{\partial\theta} = 0.\end{aligned} \tag{15.82}$$</div>
-<p>得到的向量场 \([f,g] = [\sin\theta\ \ -\cos\theta\ \ 0]^T\) 表示横向运动，正如所愿。在 \(q = (0,0,0)\) 处取值得到向量 \([0\ -1\ 0]^T\)：做短的换位运动会让差速驱动向 \(-y\) 方向扭动，这在图 15.16 里已经知道了。</p>
+<p>得到的向量场 \([f,g] = [\sin\theta\ \ -\cos\theta\ \ 0]^T\) 表示横向运动，正如所愿。在 \(q = (0,0,0)\) 处取值得到向量 \([0\ -1\ 0]^T\)：做短的换位运动会让差速驱动向 \(-y\) 方向扭动，这在<a class="figref" href="#w-commutator">图 15.16</a> 里已经知道了。</p>
 <p><b>例 15.10（线性向量场的 Lie 括号）</b>：设每个向量场都是 \(x\) 的线性函数，于是 \(n\times n\) 的 Jacobi 矩阵 \(\partial f/\partial x\)、\(\partial g/\partial x\) 是常数。举个简单的例子，回忆非完整积分器 (13.43)，写成线性代数形式：</p>
 <div class="eq">$$\begin{pmatrix}\dot x_1\\ \dot x_2\\ \dot x_3\end{pmatrix} = \begin{pmatrix}1\\0\\-x_2\end{pmatrix}u_1 + \begin{pmatrix}0\\1\\x_1\end{pmatrix}u_2. \tag{15.83}$$</div>
 <p>令 \(f = h_1\)、\(g = h_2\)，Jacobi 矩阵是</p>
@@ -1091,7 +1099,7 @@
   <li><b>例 15.4 改用 \(l(x,u) = u^2\)</b>：哈密顿量对 u 变成二次的，\(\partial H/\partial u = 0\) 给出 u* 关于 \(\lambda_2\) 的线性表达式；注意 \(|u|\le1\) 的截断，以及「最短时间」不再是目标（要固定终端时间）。</li>
   <li><b>三重积分器 \(q^{(3)} = u\)、\(U = [-1,1]\)</b>：伴随方程给出 \(\lambda_3\) 是 t 的二次函数，于是最多切换两次。</li>
   <li><b>例 15.4 四种情形的精确条件与时间最优反馈计划</b>：（互动：「例 15.4」图里拖 x_I）条件由过 \(x_G\) 的两条末段抛物线划分；反馈计划就是「在切换曲线哪一侧」。</li>
-  <li><b>哪些 Dubins 词不会出现在 Reeds–Shepp 里</b>：比较 (15.44) 与图 15.10：没有换挡的 CCC。想想为什么可以倒车时，中段转角 β &gt; π 的 CCC 总能被带尖点的 C|C|C 之类缩短。（互动：Reeds–Shepp 图里找一对「Dubins 用 RLR」的位形。）</li>
+  <li><b>哪些 Dubins 词不会出现在 Reeds–Shepp 里</b>：比较 (15.44) 与<a class="figref" href="#fig-15-10">图 15.10</a>：没有换挡的 CCC。想想为什么可以倒车时，中段转角 β &gt; π 的 CCC 总能被带尖点的 C|C|C 之类缩短。（互动：Reeds–Shepp 图里找一对「Dubins 用 RLR」的位形。）</li>
   <li><b>重做 Lie 括号的 Taylor 级数推导</b>：关键是每一步都把 \(f(x(\Delta t))\) 之类在 \(x(0)\) 处再展开一次，二阶项逐个记账；对照 (15.75)–(15.79)。</li>
   <li><b>(15.166) 是否非完整、是否 STLC</b>：先算 \([h_1,h_2]\)，再算两层嵌套括号，看什么时候凑满 5 维；注意有的括号只在部分点上非零。（互动：把它输入「Lie 括号计算器」核对，深度 4。）</li>
   <li><b>线性系统 \(\dot x = Ax + Bu\) 不可能是非完整的</b>：把 \(Ax\) 看作漂移项、\(B\) 的列看作常值向量场，算它们的 Lie 括号；所得的都是常值向量场的线性组合——想想这对应什么样的叶状结构（与 Kalman 矩阵的列空间有什么关系）。</li>
@@ -1122,9 +1130,9 @@
   <p id="fn-lin" style="margin:0 0 6px"><b>补充</b>　书中的条件「实部为零的特征值是特征多项式的互异根」是 Lyapunov 稳定的<b>充分</b>条件，不是必要条件：\(A = 0\) 的特征值 0 是二重根，系统却稳定（每个点都不动）。精确的条件是零实部的特征值<b>半单</b>（代数重数 = 几何重数）；\(A = [[0,1],[0,0]]\) 的 0 是二重根且不可对角化，解 \(x_1(t) = x_1(0) + x_2(0)t\) 线性增长（参考代码第 2 项）。<a href="#fn-lin-ref">↩</a></p>
   <p id="fn-R" style="margin:0 0 6px"><sup>1</sup> 原书 15.2.2 节写「\(R\) 是正定的 \(n\times n\) 矩阵」。\(u\in\mathbb{R}^m\)，\(B\) 是 \(n\times m\)，所以 \(R\) 应是 \(m\times m\)（本页已改）。同一节的脚注 4 写「非负定指对所有 \(x\in\mathbb{R}\) 有 \(x^TQx\ge0\)，正定指对所有 \(x\in\mathbb{R}^n\) 有 \(x^TRx&gt;0\)」：前者应为 \(\mathbb{R}^n\)，后者应排除 \(x = 0\)（且 \(R\) 作用在 \(\mathbb{R}^m\) 上）。<a href="#fn-R-ref">↩</a></p>
   <p id="fn-tan" style="margin:0 0 6px"><sup>2</sup> 原书写「For simplicity, assume that \(\tan\phi = 1\)」，按上下文应为 \(\tan\phi_{max} = 1\)（于是 \(U = [-1,1]\)、\(\rho_{min} = 1\)）。<a href="#fn-tan-ref">↩</a></p>
-  <p id="fn-rs" style="margin:0 0 6px"><sup>3</sup> 原书接着说「这对前六个压缩词各给出四种可能；剩下三个含中间的 S 原语，各允许八种 R、L 序列」。对照图 15.10，展开成 8 个词的是 CSC（第 4 个）、C|C<sub>π/2</sub>SC、CSC<sub>π/2</sub>|C，而含 S 的 C|C<sub>π/2</sub>SC<sub>π/2</sub>|C（第 9 个）只有 4 个；总数恰好仍是 6×4 + 3×8 = 4+4+4+8+4+4+8+8+4 = 48（参考代码第 9 项）。<a href="#fn-rs-ref">↩</a></p>
-  <p id="fn-bm" style="margin:0 0 6px"><sup>4</sup> 原书 (15.51) 的第 7 个词印作 ⇓↷↷：两个同向的原地转相邻，本应合并成一段。图 15.13 的 G 行 Base 列是 ⇓↷⇑，按它施加 T₁、T₂、T₃ 生成的 8 个词与图中 G 行逐格一致，全表去重后恰为书中说的 40 种（参考代码第 10 项）。<a href="#fn-bm-ref">↩</a></p>
-  <p id="fn-bmu" style="margin:0 0 6px"><b>补充</b>　按 (13.16)，\(r = 1\)、轮距 \(L\) 时原地转的角速度是 \(2/L\)。只有当 \(L = 2\)（半轴距为 1，Balkcom–Mason 原文的归一化）时，(15.50) 的被积函数 \(|v| + |\dot\theta|\) 在四个原语上都等于 1，代价才恰好等于时间；本页的 Balkcom–Mason 图采用这个归一化。图 15.14 的图注写的是「\(r = L = 1\)」，我们无法从图上判断原图用的是哪种归一化。<a href="#fn-bmu-ref">↩</a></p>
+  <p id="fn-rs" style="margin:0 0 6px"><sup>3</sup> 原书接着说「这对前六个压缩词各给出四种可能；剩下三个含中间的 S 原语，各允许八种 R、L 序列」。对照<a class="figref" href="#fig-15-10">图 15.10</a>，展开成 8 个词的是 CSC（第 4 个）、C|C<sub>π/2</sub>SC、CSC<sub>π/2</sub>|C，而含 S 的 C|C<sub>π/2</sub>SC<sub>π/2</sub>|C（第 9 个）只有 4 个；总数恰好仍是 6×4 + 3×8 = 4+4+4+8+4+4+8+8+4 = 48（参考代码第 9 项）。<a href="#fn-rs-ref">↩</a></p>
+  <p id="fn-bm" style="margin:0 0 6px"><sup>4</sup> 原书 (15.51) 的第 7 个词印作 ⇓↷↷：两个同向的原地转相邻，本应合并成一段。<a class="figref" href="#w-balkcom-mason">图 15.13</a> 的 G 行 Base 列是 ⇓↷⇑，按它施加 T₁、T₂、T₃ 生成的 8 个词与图中 G 行逐格一致，全表去重后恰为书中说的 40 种（参考代码第 10 项）。<a href="#fn-bm-ref">↩</a></p>
+  <p id="fn-bmu" style="margin:0 0 6px"><b>补充</b>　按 (13.16)，\(r = 1\)、轮距 \(L\) 时原地转的角速度是 \(2/L\)。只有当 \(L = 2\)（半轴距为 1，Balkcom–Mason 原文的归一化）时，(15.50) 的被积函数 \(|v| + |\dot\theta|\) 在四个原语上都等于 1，代价才恰好等于时间；本页的 Balkcom–Mason 图采用这个归一化。<a class="figref" href="#fig-15-14">图 15.14</a> 的图注写的是「\(r = L = 1\)」，我们无法从图上判断原图用的是哪种归一化。<a href="#fn-bmu-ref">↩</a></p>
   <p id="fn-1585" style="margin:0 0 6px"><sup>5</sup> 原书 (15.85) 第二个乘积里把 \(g\) 印成 \((0,1,-x_1)^T\)；按 (15.83) 应为 \((0,1,x_1)^T\)。因为 \(\partial f/\partial x\) 只取 \(g\) 的第二个分量，结果 \((0,0,2)^T\) 不受影响。<a href="#fn-1585-ref">↩</a></p>
   <p id="fn-1592" style="margin:0 0 6px"><sup>6</sup> 原书 (15.92) 把 \(H'(x)\) 按<b>行</b>写成 \(f\)、\(g\)、\([f,g]\)：\(\begin{pmatrix}x_2&-x_1&0\\x_3&0&-x_1\\0&x_3&-x_2\end{pmatrix}\)，与 (15.87)(15.88) 按<b>列</b>排列的约定相反；本页按列写出。两者互为转置，行列式相同（恒为 0），结论不变。<a href="#fn-1592-ref">↩</a></p>
   <p id="fn-1514" style="margin:0 0 6px"><sup>7</sup> 原书写「which lies outside of \(V\) if the product is nonzero」。\(V = \mathbb{R}^3\) 本身就包含 \(\hat k\)，应为「在 \(W\) 之外」。<a href="#fn-1514-ref">↩</a></p>
